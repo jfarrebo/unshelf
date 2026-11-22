@@ -33,6 +33,7 @@ Route::middleware(['auth:sanctum', 'not.blocked'])->group(function () {
     // Exemplars (F2.01). Middleware can: la CopyPolicy comprova que sigui el propietari (403)
     Route::get('/me/copies', [CopyController::class, 'mine']);
     Route::post('/copies', [CopyController::class, 'store']);
+    Route::get('/copies/{copy}', [CopyController::class, 'show'])->can('update', 'copy');   // per editar-lo: només el propietari
     Route::put('/copies/{copy}', [CopyController::class, 'update'])->can('update', 'copy');
     Route::patch('/copies/{copy}/status', [CopyController::class, 'updateStatus'])->can('update', 'copy');
     Route::post('/copies/{copy}/photo', [CopyController::class, 'uploadPhoto'])->can('update', 'copy');

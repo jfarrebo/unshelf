@@ -1,0 +1,36 @@
+@use 'abstracts' as *;
+
+// Llibre trobat per ISBN: portada petita + títol, autor i gènere
+.publish__found {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.publish__found-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  color: var(--color-text-secondary);
+}
+
+.publish__found-title {
+  @include type('body-medium', 700);
+  color: var(--color-text);
+}
+
+.publish__found-meta {
+  @include type('label-small');
+}
+
+// Ciutat del perfil: icona + ciutat + enllaç per canviar-la
+.publish__location {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-12);
+
+  p {
+    @include type('body-small');
+    color: var(--color-text-secondary);
+  }
+}

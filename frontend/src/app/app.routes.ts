@@ -21,6 +21,19 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/book-detail/book-detail').then((m) => m.BookDetail),
   },
   {
+    path: 'publicar',
+    title: 'Publica un llibre · Unshelf',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/publish/publish').then((m) => m.Publish),
+  },
+  {
+    // Que l'exemplar sigui de l'usuari ho comprova l'API (403); la pàgina ho explica
+    path: 'exemplars/:id/editar',
+    title: "Edita l'exemplar · Unshelf",
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/copy-edit/copy-edit').then((m) => m.CopyEdit),
+  },
+  {
     path: 'acces',
     title: 'Accés · Unshelf',
     canActivate: [guestGuard],

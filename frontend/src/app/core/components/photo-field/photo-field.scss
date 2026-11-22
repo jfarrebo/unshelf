@@ -1,0 +1,43 @@
+@use 'abstracts' as *;
+
+// Zona de la foto (Figma «Foto del llibre»): requadre amb vora discontínua
+.photo-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-24) var(--space-16);
+  border: 1px dashed var(--color-input-border);
+  border-radius: var(--radius-12);
+  background-color: var(--color-surface);
+  text-align: center;
+
+  // Error: vora contínua i més gruixuda, a més del missatge de text
+  &.is-invalid {
+    border-style: solid;
+    border-color: var(--color-input-error);
+    box-shadow: inset 0 0 0 1px var(--color-input-error);
+  }
+
+  // El focus és de l'input amagat: l'anell es dibuixa al botó
+  &:has(.photo-field__input:focus-visible) .photo-field__button {
+    @include focus-ring;
+  }
+}
+
+.photo-field__input {
+  @include visually-hidden;
+}
+
+.photo-field__preview {
+  width: rem(96px);
+  height: rem(125px);
+  border-radius: var(--radius-4);
+  object-fit: cover;
+}
+
+.photo-field__hint {
+  @include type('caption');
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere; // noms de fitxer llargs
+}

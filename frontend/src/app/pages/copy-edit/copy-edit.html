@@ -1,0 +1,190 @@
+<div class="page">
+  <p>
+    <a routerLink="/perfil" class="back-link">
+      <span class="icon icon--sm icon--chevron-left" aria-hidden="true"></span>
+      Tornar als meus llibres
+    </a>
+  </p>
+
+  @if (deleted()) {
+    <!-- Després d'eliminar-lo: confirmació a la mateixa pàgina -->
+    <div class="empty-state empty-state--surface">
+      <span class="icon icon--check-circle" aria-hidden="true"></span>
+      <div class="empty-state__text">
+        <h1 tabindex="-1">Has eliminat l'exemplar</h1>
+        <p>Ja no apareix al catàleg i les sol·licituds pendents s'han rebutjat.</p>
+      </div>
+      <div class="actions">
+        <a routerLink="/publicar" class="btn btn--primary btn--block">Publica un altre llibre</a>
+        <a routerLink="/llibres" class="btn btn--tertiary btn--block">Anar al catàleg</a>
+      </div>
+    </div>
+  } @else if (loading()) {
+    <p class="visually-hidden" role="status">Carregant l'exemplar…</p>
+    <div class="stack stack--lg" aria-hidden="true">
+      <span class="skeleton skeleton--heading"></span>
+      <span class="skeleton skeleton--short"></span>
+      <span class="skeleton skeleton--box"></span>
+      <span class="skeleton skeleton--box"></span>
+    </div>
+  } @else if (notFound() || forbidden()) {
+    <div class="empty-state empty-state--surface">
+      <div class="empty-state__text">
+        @if (forbidden()) {
+          <h1>No pots editar aquest exemplar</h1>
+          <p>Només el pot editar la persona que l'ha publicat.</p>
+        } @else {
+          <h1>No hem trobat aquest exemplar</h1>
+          <p>Potser l'enllaç és incorrecte o ja l'has eliminat.</p>
+        }
+      </div>
+      <a routerLink="/llibres" class="btn btn--primary btn--block">Anar al catàleg</a>
+    </div>
+  } @else if (failed()) {
+    <div class="notice notice--error" role="alert">
+      <span class="icon icon--alert-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">No hem pogut carregar l'exemplar</p>
+        <p>Comprova la connexió i torna-ho a provar.</p>
+      </div>
+      <button type="button" class="btn btn--tertiary" (click)="retry()">Torna-ho a provar</button>
+    </div>
+  } @else if (copy(); as copy) {
+    <div class="page-header">
+      <h1>Edita l'exemplar</h1>
+      @if (copy.book; as book) {
+        <p>
+          <a [routerLink]="['/llibres', book.slug]">{{ book.title }}</a> · {{ book.author }}
+        </p>
+      }
+    </div>
+
+    @if (pendingRequests() > 0) {
+      <div class="notice notice--info">
+        <span class="icon icon--inbox" aria-hidden="true"></span>
+        <div class="notice__content">
+          <p class="notice__title">
+            {{ pendingRequests() === 1 ? 'Tens 1 sol·licitud pendent' : 'Tens ' + pendingRequests() + ' sol·licituds pendents' }}
+          </p>
+          <p>Algú t'ha demanat aquest exemplar. Continua disponible fins que acceptis una petició.</p>
+        </div>
+      </div>
+    }
+
+    @if (!editable()) {
+      <div class="notice notice--warning">
+        <span class="icon icon--alert-triangle" aria-hidden="true"></span>
+        <div class="notice__content">
+          <p class="notice__title">Ara no el pots editar</p>
+          <p>L'exemplar està {{ statusLabel() }}. Només es pot editar quan està disponible o pausat.</p>
+        </div>
+      </div>
+    }
+
+    <form class="form-page" novalidate (submit)="save($event)">
+      <p class="form__required-note">* Camps obligatoris</p>
+
+      <section class="form-section" aria-labelledby="copy-title">
+        <div class="form-section__intro">
+          <h2 id="copy-title">El teu exemplar</h2>
+          <p>Com el comparteixes i en quin estat és.</p>
+        </div>
+        <div class="form-section__fields">
+          <app-copy-fields [form]="copyForm" [serverErrors]="serverErrors()" />
+          @if (editable()) {
+            <app-photo-field label="Foto de l'exemplar" [currentUrl]="copy.photo_url" [(file)]="photo" />
+          }
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="location-title">
+        <div class="form-section__intro">
+          <h2 id="location-title">On el poden recollir?</h2>
+          <p>No publiquis l'adreça exacta. Acordareu el punt de trobada al xat.</p>
+        </div>
+        <div class="form-section__fields">
+          <div class="info-box">
+            <strong>{{ city() }}</strong>
+            <span>És la ciutat del teu perfil. <a routerLink="/perfil">Canvia-la al perfil</a></span>
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" [formControl]="available" aria-describedby="available-help" />
+            Mostra l'exemplar com a disponible
+          </label>
+          <p class="field__help" id="available-help">Si el desmarques, deixarà de sortir al catàleg fins que el tornis a marcar.</p>
+        </div>
+      </section>
+
+      <div class="form-page__footer">
+        <!-- Resultat de desar: s'anuncia sense moure el focus -->
+        <div role="status">
+          @if (saved()) {
+            <div class="notice notice--success">
+              <span class="icon icon--check-circle" aria-hidden="true"></span>
+              <div class="notice__content">
+                <p class="notice__title">S'han desat els canvis</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        @if (error()) {
+          <div class="notice notice--error" role="alert">
+            <span class="icon icon--alert-circle" aria-hidden="true"></span>
+            <div class="notice__content">
+              <p class="notice__title">No s'ha pogut completar l'acció</p>
+              <p>{{ error() }}</p>
+            </div>
+          </div>
+        }
+
+        @if (editable()) {
+          <div class="actions">
+            <button class="btn btn--primary btn--block" type="submit" [disabled]="saving()" [attr.aria-busy]="saving()">
+              {{ saving() ? 'Desant…' : 'Desa els canvis' }}
+            </button>
+            @if (copy.book; as book) {
+              <a class="btn btn--tertiary btn--block" [routerLink]="['/llibres', book.slug]">Cancel·la</a>
+            }
+          </div>
+
+          <div class="stack">
+            <div>
+              <button type="button" class="link-button link-button--destructive" (click)="openDelete()">
+                <span class="icon icon--sm icon--trash-2" aria-hidden="true"></span>
+                Elimina l'exemplar
+              </button>
+            </div>
+            <p class="field__help">Si l'elimines, ja no apareixerà al catàleg i es rebutjaran les sol·licituds pendents.</p>
+          </div>
+        }
+      </div>
+    </form>
+
+    <!-- Confirmació abans d'eliminar (és irreversible) -->
+    <dialog #deleteDialog class="sheet" aria-labelledby="delete-title" aria-describedby="delete-text">
+      <div class="sheet__header">
+        <div class="sheet__title-row">
+          <h2 id="delete-title">Vols eliminar l'exemplar?</h2>
+          <button type="button" class="icon-button" (click)="closeDelete()">
+            <span class="icon icon--x" aria-hidden="true"></span>
+            <span class="visually-hidden">Tanca</span>
+          </button>
+        </div>
+      </div>
+      <div class="sheet__body">
+        <p id="delete-text">
+          Ja no apareixerà al catàleg i es rebutjaran les sol·licituds pendents. No es pot desfer.
+        </p>
+      </div>
+      <div class="sheet__footer actions">
+        <button type="button" class="btn btn--destructive btn--block" (click)="confirmDelete()"
+                [disabled]="deleting()" [attr.aria-busy]="deleting()">
+          {{ deleting() ? 'Eliminant…' : "Sí, elimina l'exemplar" }}
+        </button>
+        <button type="button" class="btn btn--tertiary btn--block" (click)="closeDelete()">Cancel·la</button>
+      </div>
+    </dialog>
+  }
+</div>

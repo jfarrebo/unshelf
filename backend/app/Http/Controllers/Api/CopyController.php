@@ -35,6 +35,19 @@ class CopyController extends Controller
     }
 
     /**
+     * GET /api/copies/{copy} – un exemplar propi, per omplir el formulari d'edició.
+     * Inclou el llibre i el nombre de sol·licituds pendents (avís «Tens 1 sol·licitud pendent»).
+     * La ruta comprova amb la policy que l'usuari en sigui el propietari (si no, 403).
+     */
+    public function show(Copy $copy): CopyResource
+    {
+        $copy->load('book.genre')
+            ->loadCount(['requests as pending_requests_count' => fn ($requests) => $requests->where('status', 'pendent')]);
+
+        return new CopyResource($copy);
+    }
+
+    /**
      * POST /api/copies – F2.01: publicar un exemplar d'un llibre existent o d'un de nou.
      */
     public function store(StoreCopyRequest $request): JsonResponse

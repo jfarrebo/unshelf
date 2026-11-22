@@ -57,6 +57,15 @@ class StoreCopyRequest extends FormRequest
             'book.required_without' => "Indica un llibre existent o les dades d'un llibre nou.",
             'id_book.prohibits' => 'Indica un llibre existent o un de nou, però no tots dos.',
             'book.isbn.regex' => "L'ISBN ha de tenir 10 o 13 caràcters (dígits i, al final, X).",
+            'book.title.required_with' => 'Introdueix el títol.',
+            'book.title.max' => 'El títol pot tenir com a màxim 255 caràcters.',
+            'book.author.required_with' => "Introdueix l'autor o autora.",
+            'book.author.max' => "L'autor pot tenir com a màxim 255 caràcters.",
+            'book.id_genre.required_with' => 'Tria el gènere del llibre.',
+            'book.id_genre.exists' => 'El gènere triat no existeix.',
+            'book.language.required_with' => "Tria l'idioma del llibre.",
+            'book.language.in' => "L'idioma ha de ser català, castellà, anglès o francès.",
+            'book.synopsis.max' => 'La sinopsi pot tenir com a màxim 2.000 caràcters.',
         ];
     }
 }

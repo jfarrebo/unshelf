@@ -1,0 +1,63 @@
+<div class="form__fields" [formGroup]="form()">
+  <!-- Préstec o donació: botons d'opció amb aspecte de xip (un sol valor) -->
+  <fieldset class="fieldset">
+    <legend>Com el vols compartir? <span aria-hidden="true">*</span></legend>
+    <div class="chip-group">
+      @for (option of modeOptions; track option[0]) {
+        <label class="chip">
+          <input type="radio" formControlName="mode" [value]="option[0]" required
+                 [attr.aria-invalid]="showError('mode')" aria-describedby="mode-help mode-error" />
+          <span class="icon icon--sm icon--check" aria-hidden="true"></span>
+          {{ option[1] }}
+        </label>
+      }
+    </div>
+    <p class="field__help" id="mode-help">El préstec es retorna. En una donació, el llibre canvia de mans per sempre.</p>
+    @if (showError('mode')) {
+      <p class="field__error" id="mode-error">{{ serverError('mode') ?? 'Tria si el deixes o el regales.' }}</p>
+    }
+  </fieldset>
+
+  <div class="field-row">
+    @if (form().controls.max_loan_weeks.enabled) {
+      <div class="field">
+        <label class="field__label" for="max-loan-weeks">Durada màxima del préstec <span aria-hidden="true">*</span></label>
+        <select class="select select--block" id="max-loan-weeks" formControlName="max_loan_weeks" required
+                [attr.aria-invalid]="showError('max_loan_weeks')" aria-describedby="weeks-help weeks-error">
+          <option [ngValue]="null" disabled>Selecciona la durada</option>
+          @for (weeks of loanWeeks; track weeks) {
+            <option [ngValue]="weeks">{{ weeks }} setmanes</option>
+          }
+        </select>
+        <p class="field__help" id="weeks-help">El termini comença el dia de l'entrega.</p>
+        @if (showError('max_loan_weeks')) {
+          <p class="field__error" id="weeks-error">{{ serverError('max_loan_weeks') ?? 'Tria fins quan el pots deixar.' }}</p>
+        }
+      </div>
+    }
+
+    <div class="field">
+      <label class="field__label" for="condition">Estat de l'exemplar <span aria-hidden="true">*</span></label>
+      <select class="select select--block" id="condition" formControlName="condition" required
+              [attr.aria-invalid]="showError('condition')" aria-describedby="condition-error">
+        <option [ngValue]="null" disabled>Selecciona l'estat</option>
+        @for (option of conditionOptions; track option[0]) {
+          <option [ngValue]="option[0]">{{ option[1] }}</option>
+        }
+      </select>
+      @if (showError('condition')) {
+        <p class="field__error" id="condition-error">{{ serverError('condition') ?? "Tria l'estat de l'exemplar." }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="notes">Notes de l'exemplar (opcional)</label>
+    <textarea class="field__control" id="notes" formControlName="notes" maxlength="1000"
+              placeholder="Indica si té marques, anotacions o algun desperfecte"
+              [attr.aria-invalid]="showError('notes')" aria-describedby="notes-error"></textarea>
+    @if (showError('notes')) {
+      <p class="field__error" id="notes-error">{{ serverError('notes') ?? 'Les notes poden tenir com a màxim 1.000 caràcters.' }}</p>
+    }
+  </div>
+</div>

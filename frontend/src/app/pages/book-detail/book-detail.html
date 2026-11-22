@@ -1,6 +1,6 @@
 <div class="page">
   <p>
-    <a routerLink="/llibres" class="book-detail__back">
+    <a routerLink="/llibres" class="back-link">
       <span class="icon icon--sm icon--chevron-left" aria-hidden="true"></span>
       Tornar al catàleg
     </a>
@@ -61,6 +61,22 @@
       <button type="button" class="btn btn--tertiary" (click)="retry()">Torna-ho a provar</button>
     </div>
   } @else if (book(); as book) {
+    @if (published.published) {
+      <div class="notice" [class.notice--success]="!published.photoFailed"
+           [class.notice--warning]="published.photoFailed" role="status">
+        <span class="icon" [class.icon--check-circle]="!published.photoFailed"
+              [class.icon--alert-triangle]="published.photoFailed" aria-hidden="true"></span>
+        <div class="notice__content">
+          <p class="notice__title">Has publicat el teu exemplar</p>
+          @if (published.photoFailed) {
+            <p>No hem pogut pujar la foto. Pots afegir-la des de «Edita l'exemplar».</p>
+          } @else {
+            <p>Ja apareix al catàleg i qualsevol persona el pot sol·licitar.</p>
+          }
+        </div>
+      </div>
+    }
+
     <!-- Dades del llibre -->
     <section class="book-detail__summary" aria-labelledby="titol-llibre">
       <h1 id="titol-llibre" class="book-detail__title">{{ book.title }}</h1>

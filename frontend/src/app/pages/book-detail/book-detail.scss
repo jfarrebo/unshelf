@@ -1,14 +1,5 @@
 @use 'abstracts' as *;
 
-// Enllaç de text «Tornar al catàleg» (Figma «Text Link»), amb la fletxa dins de l'enllaç
-.book-detail__back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding-block: var(--space-8);
-  @include type('label-medium');
-}
-
 .book-detail__skeleton {
   display: flex;
   flex-direction: column;

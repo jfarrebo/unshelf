@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Subject, catchError, combineLatest, map, of, startWith, switchMap } from 'rxjs';
 import { BookCover } from '../../core/components/book-cover/book-cover';
 import { Book } from '../../core/models/book';
@@ -32,6 +32,16 @@ export class BookDetail {
   private readonly title = inject(Title);
 
   readonly slug = input.required<string>();
+
+  /**
+   * En arribar des de «Publica un llibre», la pàgina ho rep a l'estat de la navegació
+   * i mostra l'avís de confirmació (photoFailed: l'exemplar s'ha publicat però la foto no).
+   * Es llegeix de la navegació en curs: si l'usuari recarrega la pàgina, l'avís ja no surt.
+   */
+  protected readonly published = (inject(Router).currentNavigation()?.extras.state ?? {}) as {
+    published?: boolean;
+    photoFailed?: boolean;
+  };
 
   private readonly retry$ = new Subject<void>();
 

@@ -1,0 +1,39 @@
+<div class="field">
+  <span class="field__label" id="photo-label">
+    {{ label() }}
+    @if (required()) {
+      <span aria-hidden="true">*</span>
+    } @else {
+      (opcional)
+    }
+  </span>
+
+  <div class="photo-field" [class.is-invalid]="error()">
+    @if (shownUrl(); as url) {
+      <img class="photo-field__preview" [src]="url" alt="" />
+    } @else {
+      <span class="icon icon--upload" aria-hidden="true"></span>
+    }
+
+    <input class="photo-field__input" id="photo" type="file" accept="image/jpeg,image/png"
+           [required]="required()" [attr.aria-invalid]="!!error()"
+           aria-labelledby="photo-label photo-button" aria-describedby="photo-hint photo-help photo-error"
+           (change)="onSelect($event)" />
+    <label class="btn btn--tertiary photo-field__button" id="photo-button" for="photo">
+      {{ shownUrl() ? 'Canvia la foto' : 'Afegeix una foto' }}
+    </label>
+
+    <p class="photo-field__hint" id="photo-hint">
+      @if (file(); as selected) {
+        {{ selected.name }}
+      } @else {
+        JPG o PNG · màxim 10 MB
+      }
+    </p>
+  </div>
+
+  <p class="field__help" id="photo-help">Mostra la portada i l'estat real del teu exemplar.</p>
+  @if (error()) {
+    <p class="field__error" id="photo-error">{{ error() }}</p>
+  }
+</div>
