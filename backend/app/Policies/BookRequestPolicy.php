@@ -24,6 +24,25 @@ class BookRequestPolicy
     }
 
     /**
+     * Acceptar, rebutjar, entregar i retornar: només el propietari de l'exemplar.
+     */
+    public function respond(User $user, BookRequest $bookRequest): Response
+    {
+        return $user->id_user === $bookRequest->id_user_owner
+            ? Response::allow()
+            : Response::deny("Només el propietari de l'exemplar pot fer aquesta acció.");
+    }
+
+    /**
+     * Cancel·lar: qualsevol de les dues persones. En quin estat ho pot fer cadascuna
+     * (el lector, pendent o acceptada; el propietari, acceptada) ho decideix el controlador (409).
+     */
+    public function cancel(User $user, BookRequest $bookRequest): Response
+    {
+        return $this->view($user, $bookRequest);
+    }
+
+    /**
      * No es pot sol·licitar un exemplar propi.
      */
     public function create(User $user, Copy $copy): Response

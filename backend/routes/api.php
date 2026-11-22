@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BookController;
+use App\Http\Controllers\Api\BookRequestActionController;
 use App\Http\Controllers\Api\BookRequestController;
 use App\Http\Controllers\Api\CopyController;
 use App\Http\Controllers\Api\GenreController;
@@ -44,6 +45,15 @@ Route::middleware(['auth:sanctum', 'not.blocked'])->group(function () {
     Route::get('/requests', [BookRequestController::class, 'index']);
     Route::post('/requests', [BookRequestController::class, 'store']);
     Route::get('/requests/{bookRequest}', [BookRequestController::class, 'show'])->can('view', 'bookRequest');
+
+    // Canvis d'estat: el propietari accepta, rebutja, entrega i confirma el retorn; tots dos poden cancel·lar
+    Route::prefix('/requests/{bookRequest}')->controller(BookRequestActionController::class)->group(function () {
+        Route::post('/accept', 'accept')->can('respond', 'bookRequest');
+        Route::post('/reject', 'reject')->can('respond', 'bookRequest');
+        Route::post('/deliver', 'deliver')->can('respond', 'bookRequest');
+        Route::post('/return', 'return')->can('respond', 'bookRequest');
+        Route::post('/cancel', 'cancel')->can('cancel', 'bookRequest');
+    });
 
     // Administració
     Route::middleware('admin')->prefix('admin')->group(function () {
