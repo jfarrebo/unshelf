@@ -118,12 +118,18 @@ class DemoCatalogSeeder extends Seeder
             return;
         }
 
-        BookRequest::create([
+        // Com fa l'API: la sol·licitud, el primer esdeveniment de l'historial i el primer missatge
+        $bookRequest = BookRequest::create([
             'id_copy' => $copy->id_copy,
             'id_user_requester' => $requester->id_user,
             'id_user_owner' => $owner->id_user,
             'mode' => $copy->mode,
             'loan_weeks' => $copy->mode === 'prestec' ? $copy->max_loan_weeks : null,
+        ]);
+        $bookRequest->events()->create(['status' => 'pendent', 'is_automatic' => false]);
+        $bookRequest->messages()->create([
+            'id_user_sender' => $requester->id_user,
+            'body' => "Hola, {$owner->name}! M'agradaria llegir-lo. Quan et va bé quedar?",
         ]);
     }
 }

@@ -7,6 +7,7 @@ use App\Http\Requests\CatalogRequest;
 use App\Http\Requests\LookupBookRequest;
 use App\Http\Resources\BookResource;
 use App\Models\Book;
+use App\Models\BookRequest;
 use App\Models\Genre;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -103,7 +104,7 @@ class BookController extends Controller
                 ->with('owner')
                 ->when($user, fn ($q) => $q->with(['requests' => fn ($requests) => $requests
                     ->where('id_user_requester', $user->id_user)
-                    ->whereIn('status', ['pendent', 'acceptada', 'en_prestec'])
+                    ->whereIn('status', BookRequest::ACTIVE_STATUSES)
                     ->latest()]))
                 ->latest(),
         ]);

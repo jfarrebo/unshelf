@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BookController;
+use App\Http\Controllers\Api\BookRequestController;
 use App\Http\Controllers\Api\CopyController;
 use App\Http\Controllers\Api\GenreController;
 use Illuminate\Support\Facades\Route;
@@ -38,6 +39,11 @@ Route::middleware(['auth:sanctum', 'not.blocked'])->group(function () {
     Route::patch('/copies/{copy}/status', [CopyController::class, 'updateStatus'])->can('update', 'copy');
     Route::post('/copies/{copy}/photo', [CopyController::class, 'uploadPhoto'])->can('update', 'copy');
     Route::delete('/copies/{copy}', [CopyController::class, 'destroy'])->can('delete', 'copy');
+
+    // Sol·licituds: crear-les i consultar-les (només el lector i el propietari les poden veure)
+    Route::get('/requests', [BookRequestController::class, 'index']);
+    Route::post('/requests', [BookRequestController::class, 'store']);
+    Route::get('/requests/{bookRequest}', [BookRequestController::class, 'show'])->can('view', 'bookRequest');
 
     // Administració
     Route::middleware('admin')->prefix('admin')->group(function () {

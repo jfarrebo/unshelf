@@ -13,6 +13,12 @@ class BookRequest extends Model
 {
     protected $primaryKey = 'id_book_request';
 
+    /** Tots els estats possibles (els mateixos que l'enum de la taula). */
+    public const STATUSES = ['pendent', 'acceptada', 'rebutjada', 'cancellada', 'en_prestec', 'finalitzada'];
+
+    /** Sol·licituds en curs: les altres ja s'han tancat. */
+    public const ACTIVE_STATUSES = ['pendent', 'acceptada', 'en_prestec'];
+
     /**
      * 'status' i 'due_date' NO hi són: els canvien les accions
      * de canvi d'estat (accept, reject, deliver, return, cancel).
