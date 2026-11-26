@@ -149,7 +149,7 @@
 
       <ul class="card-grid">
         @for (copy of copies(); track copy.id_copy) {
-          <li><app-copy-card [copy]="copy" [currentUserId]="currentUserId()" /></li>
+          <li><app-copy-card [copy]="copy" [currentUserId]="currentUserId()" [bookSlug]="book.slug" /></li>
         }
       </ul>
 

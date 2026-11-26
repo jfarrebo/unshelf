@@ -132,6 +132,18 @@ textarea.field__control {
   }
 }
 
+// Botó d'opció (Figma «Radio»: p. ex. la durada del préstec): la mateixa fila de 44 px que
+// la casella, però rodó; seleccionat, punt blau al centre (forma, no només color)
+.checkbox--radio input {
+  border-radius: var(--radius-full);
+
+  &:checked {
+    border: 2px solid var(--color-action-primary);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 4px var(--color-surface), inset 0 0 0 10px var(--color-action-primary);
+  }
+}
+
 // Grup de camps amb títol (fieldset + legend): p. ex. cada bloc de filtres
 .fieldset {
   display: flex;

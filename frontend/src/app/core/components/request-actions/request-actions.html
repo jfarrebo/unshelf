@@ -1,0 +1,99 @@
+@if (actions().length) {
+  <div class="actions">
+    @for (action of actions(); track action) {
+      <button type="button" class="btn btn--block" [class]="configs()[action].buttonClass" (click)="open(action)">
+        {{ configs()[action].button }}
+      </button>
+    }
+  </div>
+}
+
+<!-- Resultat de l'última acció: s'anuncia sense moure el focus -->
+<div role="status">
+  @if (success()) {
+    <div class="notice notice--success">
+      <span class="icon icon--check-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">{{ success() }}</p>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Diàleg de confirmació: explica com quedarà la sol·licitud abans de fer el canvi -->
+<dialog #dialog class="sheet" aria-labelledby="action-title" aria-describedby="action-text">
+  @if (currentConfig(); as config) {
+    <form class="sheet__form" (submit)="$event.preventDefault(); confirm()">
+      <div class="sheet__header">
+        <div class="sheet__title-row">
+          <h2 id="action-title">{{ config.title }}</h2>
+          <button type="button" class="icon-button" (click)="close()">
+            <span class="icon icon--x" aria-hidden="true"></span>
+            <span class="visually-hidden">Tanca</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sheet__body">
+        <p id="action-text">
+          @switch (current()) {
+            @case ('accept') {
+              L'exemplar quedarà reservat per a {{ other() }}. Si hi ha altres sol·licituds pendents
+              d'aquest exemplar, es rebutjaran automàticament. Després, acordeu l'entrega al xat.
+            }
+            @case ('reject') {
+              {{ other() }} veurà que l'has rebutjada. L'exemplar continua disponible per a altres persones.
+            }
+            @case ('deliver') {
+              @if (request().mode === 'prestec') {
+                El préstec comença avui. {{ other() }} l'haurà de retornar com a tard el
+                {{ dueIfDeliveredToday() | date: 'longDate' }}.
+              } @else {
+                L'exemplar passarà a ser de {{ other() }} i deixarà de sortir al catàleg. No es pot desfer.
+              }
+            }
+            @case ('return') {
+              El préstec es tancarà i l'exemplar tornarà a estar disponible al catàleg.
+            }
+            @case ('cancel') {
+              @if (request().status === 'acceptada') {
+                L'exemplar deixarà d'estar reservat i tornarà a estar disponible al catàleg.
+                @if (request().role === 'propietari') {
+                  Fes-ho, per exemple, si {{ other() }} no s'ha presentat.
+                }
+              } @else {
+                La sol·licitud es tancarà i {{ other() }} ja no la veurà com a pendent.
+              }
+            }
+          }
+        </p>
+
+        @if (config.withMessage) {
+          <div class="field">
+            <label class="field__label" for="action-message">Missatge per a {{ other() }} (opcional)</label>
+            <textarea class="field__control" id="action-message" [formControl]="message" maxlength="1000"
+                      placeholder="Explica-li el motiu, si vols" aria-describedby="action-message-help"></textarea>
+            <p class="field__help" id="action-message-help">Es desarà a la conversa de la sol·licitud.</p>
+          </div>
+        }
+
+        @if (error()) {
+          <div class="notice notice--error" role="alert">
+            <span class="icon icon--alert-circle" aria-hidden="true"></span>
+            <div class="notice__content">
+              <p>{{ error() }}</p>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="sheet__footer actions">
+        <button type="submit" class="btn btn--block" [class]="config.confirmClass"
+                [disabled]="busy()" [attr.aria-busy]="busy()">
+          {{ busy() ? 'Un moment…' : config.confirm }}
+        </button>
+        <button type="button" class="btn btn--tertiary btn--block" (click)="close()">Torna enrere</button>
+      </div>
+    </form>
+  }
+</dialog>

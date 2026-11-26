@@ -31,7 +31,6 @@
       <span>Estat: {{ conditionLabel() }}</span>
     </div>
 
-    <!-- Les rutes de sol·licitud i d'edició es construeixen a la setmana 3 -->
     @if (isOwn()) {
       <a class="btn btn--tertiary btn--block" [routerLink]="['/exemplars', copy().id_copy, 'editar']">
         <span class="icon icon--sm icon--edit" aria-hidden="true"></span>
@@ -44,7 +43,7 @@
       </a>
     } @else if (canRequest()) {
       <a class="btn btn--primary btn--block" routerLink="/sollicituds/nova"
-         [queryParams]="{ exemplar: copy().id_copy }">
+         [queryParams]="{ llibre: bookSlug(), exemplar: copy().id_copy }">
         Sol·licitar<span class="visually-hidden"> l'exemplar de {{ ownerName() }}</span>
         <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
       </a>

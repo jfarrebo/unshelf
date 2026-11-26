@@ -34,6 +34,19 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/copy-edit/copy-edit').then((m) => m.CopyEdit),
   },
   {
+    // Abans de 'sollicituds/:id': si no, «nova» es prendria com un identificador
+    path: 'sollicituds/nova',
+    title: 'Sol·licita un exemplar · Unshelf',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/request-new/request-new').then((m) => m.RequestNew),
+  },
+  {
+    path: 'sollicituds/:id',
+    title: 'Sol·licitud · Unshelf',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/request-detail/request-detail').then((m) => m.RequestDetail),
+  },
+  {
     path: 'acces',
     title: 'Accés · Unshelf',
     canActivate: [guestGuard],

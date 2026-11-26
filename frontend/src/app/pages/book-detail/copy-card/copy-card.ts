@@ -20,6 +20,8 @@ export class CopyCard {
   readonly copy = input.required<Copy>();
   /** Usuari amb la sessió iniciada (null si és un visitant). */
   readonly currentUserId = input<number | null>(null);
+  /** Slug del llibre, per a l'enllaç «Sol·licitar» (/sollicituds/nova?llibre=…&exemplar=…). */
+  readonly bookSlug = input<string>('');
 
   protected readonly isOwn = computed(() => this.copy().owner?.id_user === this.currentUserId());
   protected readonly isLoggedIn = computed(() => this.currentUserId() !== null);

@@ -1,0 +1,166 @@
+<div class="page">
+  <p>
+    <a class="back-link" [routerLink]="llibre() ? ['/llibres', llibre()] : ['/llibres']">
+      <span class="icon icon--sm icon--chevron-left" aria-hidden="true"></span>
+      Tornar al detall del llibre
+    </a>
+  </p>
+
+  @if (loading()) {
+    <p class="visually-hidden" role="status">Carregant l'exemplar…</p>
+    <div class="stack stack--lg" aria-hidden="true">
+      <span class="skeleton skeleton--heading"></span>
+      <span class="skeleton skeleton--box"></span>
+      <span class="skeleton skeleton--box"></span>
+    </div>
+  } @else if (notFound()) {
+    <div class="empty-state empty-state--surface">
+      <div class="empty-state__text">
+        <h1>No hem trobat aquest exemplar</h1>
+        <p>Potser l'enllaç és incorrecte o el propietari ja l'ha retirat.</p>
+      </div>
+      <a routerLink="/llibres" class="btn btn--primary btn--block">Anar al catàleg</a>
+    </div>
+  } @else if (failed()) {
+    <div class="notice notice--error" role="alert">
+      <span class="icon icon--alert-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">No hem pogut carregar l'exemplar</p>
+        <p>Comprova la connexió i torna-ho a provar.</p>
+      </div>
+    </div>
+  } @else if (copy(); as copy) {
+    <div class="page-header">
+      <h1>Sol·licitud</h1>
+      <p>Ja queda poc per demanar «{{ book()?.title }}».</p>
+    </div>
+
+    @switch (blocked()) {
+      @case ('own') {
+        <div class="notice notice--info">
+          <span class="icon icon--info" aria-hidden="true"></span>
+          <div class="notice__content">
+            <p class="notice__title">És el teu exemplar</p>
+            <p>No pots sol·licitar un exemplar teu.</p>
+            <a class="btn btn--tertiary notice__action" [routerLink]="['/exemplars', copy.id_copy, 'editar']">Edita l'exemplar</a>
+          </div>
+        </div>
+      }
+      @case ('requested') {
+        <div class="notice notice--info">
+          <span class="icon icon--info" aria-hidden="true"></span>
+          <div class="notice__content">
+            <p class="notice__title">Ja l'has sol·licitat</p>
+            <p>Tens una sol·licitud en curs per a aquest exemplar.</p>
+            <a class="btn btn--secondary notice__action" [routerLink]="['/sollicituds', copy.my_request!.id_book_request]">
+              Veure la sol·licitud
+              <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      }
+      @case ('unavailable') {
+        <div class="notice notice--warning">
+          <span class="icon icon--alert-triangle" aria-hidden="true"></span>
+          <div class="notice__content">
+            <p class="notice__title">Ara no està disponible</p>
+            <p>Aquest exemplar està reservat o en préstec. Mira si n'hi ha altres a la fitxa del llibre.</p>
+          </div>
+        </div>
+      }
+      @default {
+        <form class="form-page" novalidate [formGroup]="form" (submit)="submit($event)">
+          <p class="form__required-note">* Camps obligatoris</p>
+
+          <!-- 1. L'exemplar -->
+          <section class="form-section" aria-labelledby="copy-title">
+            <div class="form-section__intro">
+              <h2 id="copy-title">L'exemplar</h2>
+              <p>L'entrega es fa en persona. Acordareu el lloc i l'hora al xat.</p>
+            </div>
+            <div class="form-section__fields">
+              <app-copy-card [copy]="copy" />
+            </div>
+          </section>
+
+          <!-- 2. Durada (només préstec) -->
+          @if (isLoan()) {
+            <section class="form-section" aria-labelledby="weeks-title">
+              <div class="form-section__intro">
+                <h2 id="weeks-title">Durada del préstec</h2>
+                <p>La durada màxima és de {{ copy.max_loan_weeks }} setmanes. El termini comença el dia de l'entrega.</p>
+              </div>
+              <div class="form-section__fields">
+                <fieldset class="fieldset">
+                  <legend>Selecciona la durada <span aria-hidden="true">*</span></legend>
+                  @for (weeks of weekOptions(); track weeks) {
+                    <label class="checkbox checkbox--radio">
+                      <input type="radio" formControlName="loan_weeks" [value]="weeks" required
+                             [attr.aria-invalid]="showError('loan_weeks')" aria-describedby="weeks-error" />
+                      {{ weeks }} setmanes
+                    </label>
+                  }
+                  @if (showError('loan_weeks')) {
+                    <p class="field__error" id="weeks-error">{{ serverError('loan_weeks') ?? 'Tria quantes setmanes el vols.' }}</p>
+                  }
+                </fieldset>
+              </div>
+            </section>
+          }
+
+          <!-- 3. Primer missatge -->
+          <section class="form-section" aria-labelledby="message-title">
+            <div class="form-section__intro">
+              <h2 id="message-title">Missatge</h2>
+              <p>Presenta't i proposa quan us podríeu trobar. Serà el primer missatge del vostre xat.</p>
+            </div>
+            <div class="form-section__fields">
+              <div class="field">
+                <label class="field__label" for="message">
+                  Comença a parlar amb {{ ownerName() }} per enviar la teva sol·licitud <span aria-hidden="true">*</span>
+                </label>
+                <textarea class="field__control" id="message" formControlName="message" maxlength="1000" required
+                          [placeholder]="messagePlaceholder()"
+                          [attr.aria-invalid]="showError('message')" aria-describedby="message-error"></textarea>
+                @if (showError('message')) {
+                  <p class="field__error" id="message-error">{{ serverError('message') ?? 'Escriu un missatge per presentar-te.' }}</p>
+                }
+              </div>
+            </div>
+          </section>
+
+          <div class="form-page__footer">
+            <div class="notice notice--info">
+              <span class="icon icon--info" aria-hidden="true"></span>
+              <div class="notice__content">
+                <p class="notice__title">Gratuït i en persona</p>
+                <p>
+                  No hi ha pagaments ni enviaments. Si {{ ownerName() }} accepta, acordareu el lloc i l'hora al xat.
+                  Enviar la petició encara no reserva el llibre.
+                </p>
+              </div>
+            </div>
+
+            @if (error()) {
+              <div class="notice notice--error" role="alert">
+                <span class="icon icon--alert-circle" aria-hidden="true"></span>
+                <div class="notice__content">
+                  <p class="notice__title">No s'ha pogut enviar</p>
+                  <p>{{ error() }}</p>
+                </div>
+              </div>
+            }
+
+            <div class="actions">
+              <button class="btn btn--primary btn--block" type="submit" [disabled]="saving()" [attr.aria-busy]="saving()">
+                {{ saving() ? 'Enviant…' : 'Envia la sol·licitud' }}
+                <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
+              </button>
+              <a class="btn btn--tertiary btn--block" [routerLink]="['/llibres', llibre()]">Cancel·la</a>
+            </div>
+          </div>
+        </form>
+      }
+    }
+  }
+</div>

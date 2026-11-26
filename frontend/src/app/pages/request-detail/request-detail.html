@@ -1,0 +1,150 @@
+<div class="page">
+  <p>
+    <a routerLink="/sollicituds" class="back-link">
+      <span class="icon icon--sm icon--chevron-left" aria-hidden="true"></span>
+      Tornar a les sol·licituds
+    </a>
+  </p>
+
+  @if (loading()) {
+    <p class="visually-hidden" role="status">Carregant la sol·licitud…</p>
+    <div class="stack stack--lg" aria-hidden="true">
+      <span class="skeleton skeleton--heading"></span>
+      <span class="skeleton skeleton--box"></span>
+      <span class="skeleton skeleton--box"></span>
+    </div>
+  } @else if (unavailable()) {
+    <div class="empty-state empty-state--surface">
+      <div class="empty-state__text">
+        <h1>No hem trobat aquesta sol·licitud</h1>
+        <p>Potser l'enllaç és incorrecte o la sol·licitud no és teva.</p>
+      </div>
+      <a routerLink="/sollicituds" class="btn btn--primary btn--block">Les meves sol·licituds</a>
+    </div>
+  } @else if (failed()) {
+    <div class="notice notice--error" role="alert">
+      <span class="icon icon--alert-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">No hem pogut carregar la sol·licitud</p>
+        <p>Comprova la connexió i torna-ho a provar.</p>
+      </div>
+    </div>
+  } @else if (request(); as request) {
+    <div class="page-header">
+      @if (sent) {
+        <h1>Sol·licitud enviada!</h1>
+        <p>Ara cal que {{ otherFirstName() }} l'accepti.</p>
+      } @else {
+        <h1>{{ request.copy?.book?.title }}</h1>
+        <p>{{ isOwner() ? 'Sol·licitud de ' : 'Sol·licitud a ' }}{{ other()?.name }}</p>
+      }
+    </div>
+
+    <div class="request-detail">
+      <div class="request-detail__main">
+        <!-- Resum: llibre, l'altra persona, estat i dates -->
+        <section class="card request-summary" aria-labelledby="summary-title">
+          <div class="request-summary__book">
+            <app-book-cover [src]="request.copy?.book?.cover_url ?? null" size="sm" />
+            <div class="request-summary__text">
+              <h2 id="summary-title" class="request-summary__title">
+                @if (request.copy?.book; as book) {
+                  <a [routerLink]="['/llibres', book.slug]">{{ book.title }}</a>
+                }
+              </h2>
+              <p>
+                {{ isOwner() ? 'Sol·licitat per ' : 'Exemplar de ' }}{{ other()?.name }} · {{ other()?.city }}
+              </p>
+              <ul class="badges">
+                <li class="badge" [class]="statusTone()"><span class="visually-hidden">Estat: </span>{{ statusLabel() }}</li>
+                <li class="badge badge--secondary">{{ terms() }}</li>
+              </ul>
+            </div>
+          </div>
+
+          <dl class="request-summary__dates">
+            <div>
+              <dt>{{ isOwner() ? 'Rebuda el' : 'Enviada el' }}</dt>
+              <dd>{{ request.created_at | date: 'longDate' }}</dd>
+            </div>
+            @if (request.due_date) {
+              <div>
+                <dt>Retorn previst</dt>
+                <dd>{{ request.due_date | date: 'longDate' }}</dd>
+              </div>
+            }
+          </dl>
+        </section>
+
+        <!-- Què passa ara (segons l'estat i el paper) -->
+        <p class="request-detail__explanation">
+          @switch (request.status) {
+            @case ('pendent') {
+              @if (isOwner()) {
+                {{ otherFirstName() }} espera la teva resposta. Si l'acceptes, l'exemplar quedarà reservat.
+              } @else {
+                L'exemplar encara no està reservat. Quan {{ otherFirstName() }} respongui, veuràs l'actualització aquí i a les teves sol·licituds.
+              }
+            }
+            @case ('acceptada') {
+              @if (isOwner()) {
+                L'exemplar està reservat per a {{ otherFirstName() }}. Quan li l'entreguis, marca-ho aquí.
+              } @else {
+                {{ otherFirstName() }} l'ha acceptada: l'exemplar està reservat per a tu. Acordeu el lloc i l'hora de l'entrega al xat.
+              }
+            }
+            @case ('en_prestec') {
+              @if (isOwner()) {
+                {{ otherFirstName() }} te l'ha de retornar com a tard el {{ request.due_date | date: 'longDate' }}. Quan el recuperis, confirma el retorn.
+              } @else {
+                Gaudeix de la lectura! Retorna'l com a tard el {{ request.due_date | date: 'longDate' }}.
+              }
+            }
+            @case ('finalitzada') {
+              {{ request.mode === 'prestec' ? 'El préstec ha finalitzat.' : "La donació s'ha completat." }} Gràcies per compartir!
+            }
+            @case ('rebutjada') {
+              Aquesta sol·licitud s'ha rebutjat.
+            }
+            @case ('cancellada') {
+              Aquesta sol·licitud s'ha cancel·lat.
+            }
+          }
+        </p>
+
+        <app-request-actions [request]="request" (changed)="onChanged($event)" />
+
+        @if (sent) {
+          <div class="actions">
+            <a routerLink="/sollicituds" class="btn btn--secondary btn--block">
+              Altres sol·licituds
+              <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
+            </a>
+            <a routerLink="/llibres" class="btn btn--tertiary btn--block">Continua explorant</a>
+          </div>
+        }
+      </div>
+
+      <!-- Seguiment: historial de canvis d'estat -->
+      <section class="request-detail__aside" aria-labelledby="timeline-title">
+        <h2 id="timeline-title">Seguiment</h2>
+        <ol class="timeline">
+          @for (event of timeline(); track $index) {
+            <li class="timeline__item">
+              <p class="timeline__label">{{ event.label }}</p>
+              <p class="timeline__date">
+                <time [attr.datetime]="event.created_at">{{ event.created_at | date: 'dd/MM/yyyy · HH:mm' }}</time>
+              </p>
+            </li>
+          }
+          @if (request.status === 'pendent') {
+            <li class="timeline__item timeline__item--next">
+              <p class="timeline__label">Estat</p>
+              <p class="timeline__date">Encara sense confirmació</p>
+            </li>
+          }
+        </ol>
+      </section>
+    </div>
+  }
+</div>

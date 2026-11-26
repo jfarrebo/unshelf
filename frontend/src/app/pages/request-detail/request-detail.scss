@@ -1,0 +1,117 @@
+@use 'abstracts' as *;
+
+// Mòbil: una columna. Escriptori: resum i accions (2/3) + seguiment (1/3)
+.request-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+
+  @include from(lg) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.request-detail__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.request-detail__explanation {
+  color: var(--color-text-secondary);
+}
+
+.request-detail__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+
+  // A escriptori, en una targeta com la resta de seccions
+  @include from(lg) {
+    padding: var(--space-24);
+    border-radius: var(--radius-16);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+// Targeta de resum (Figma «Card» de la confirmació)
+.request-summary {
+  gap: var(--space-16);
+  padding: var(--space-16);
+}
+
+.request-summary__book {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.request-summary__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  @include type('body-small');
+  color: var(--color-text-secondary);
+}
+
+.request-summary__title {
+  @include type('heading-small');
+
+  a {
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.request-summary__dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-24);
+  margin: 0;
+  @include type('body-small');
+
+  dt {
+    color: var(--color-text-secondary);
+  }
+
+  dd {
+    margin: 0;
+    @include type('label-medium');
+  }
+}
+
+// Seguiment (Figma: elements amb una línia blava a l'esquerra)
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__item {
+  padding: var(--space-4) 0 var(--space-4) var(--space-12);
+  border-left: 2px solid var(--color-action-primary);
+}
+
+// Pas pendent: línia més clara
+.timeline__item--next {
+  border-left-color: var(--color-border-subtle);
+}
+
+.timeline__label {
+  @include type('label-medium');
+}
+
+.timeline__date {
+  @include type('body-small');
+  color: var(--color-text-secondary);
+}
