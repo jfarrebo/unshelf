@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * Sol·licitud d'un exemplar (préstec o donació) d'un lector a un propietari.
@@ -78,6 +79,17 @@ class BookRequest extends Model
     public function events(): HasMany
     {
         return $this->hasMany(RequestEvent::class, 'id_book_request')->oldest();
+    }
+
+    /**
+     * Primer missatge: el que escriu el lector en sol·licitar l'exemplar per presentar-se.
+     * Es mostra a les targetes de sol·licituds rebudes (Figma «Sol·licituds · Rebudes»).
+     *
+     * @return HasOne<Message, $this>
+     */
+    public function firstMessage(): HasOne
+    {
+        return $this->hasOne(Message::class, 'id_book_request')->oldestOfMany('id_message');
     }
 
     /**

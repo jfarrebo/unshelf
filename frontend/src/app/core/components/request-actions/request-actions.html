@@ -3,14 +3,17 @@
     @for (action of actions(); track action) {
       <button type="button" class="btn btn--block" [class]="configs()[action].buttonClass" (click)="open(action)">
         {{ configs()[action].button }}
+        @if (context()) {
+          <span class="visually-hidden"> {{ context() }}</span>
+        }
       </button>
     }
   </div>
 }
 
-<!-- Resultat de l'última acció: s'anuncia sense moure el focus -->
+<!-- Resultat de l'última acció: s'anuncia sense moure el focus (a la llista ho fa la pàgina) -->
 <div role="status">
-  @if (success()) {
+  @if (showStatus() && success()) {
     <div class="notice notice--success">
       <span class="icon icon--check-circle" aria-hidden="true"></span>
       <div class="notice__content">

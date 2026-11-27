@@ -41,6 +41,12 @@ export class RequestActions {
 
   readonly request = input.required<BookRequest>();
   readonly changed = output<BookRequest>();
+  /** Text de confirmació de l'acció feta (la llista l'anuncia ella mateixa, perquè la targeta canvia de secció). */
+  readonly succeeded = output<string>();
+  /** Si el component anuncia el resultat (fitxa) o ho fa la pàgina (llista). */
+  readonly showStatus = input(true);
+  /** Context per als lectors de pantalla quan hi ha diversos botons iguals (p. ex. «de La plaça del Diamant»). */
+  readonly context = input('');
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
@@ -145,6 +151,7 @@ export class RequestActions {
           this.busy.set(false);
           this.close();
           this.success.set(config.success);
+          this.succeeded.emit(config.success);
           this.changed.emit(updated);
         },
         error: (e: HttpErrorResponse) => {

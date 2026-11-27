@@ -36,13 +36,21 @@ class BookRequestController extends Controller
                 fn (Builder $mine) => $mine->where('id_user_requester', $userId)->orWhere('id_user_owner', $userId),
             ))
             ->when($request->validated('status'), fn (Builder $q, array $statuses) => $q->whereIn('status', $statuses))
-            ->with(['copy.book', 'requester', 'owner'])
+            ->with(['copy.book', 'requester', 'owner', 'firstMessage'])
             ->orderByDesc('updated_at')
             ->orderByDesc('id_book_request') // desempat estable per a la paginació
             ->paginate(20)
             ->withQueryString();
 
-        return BookRequestResource::collection($requests);
+        // Comptadors per a les pestanyes: enviades en curs i rebudes pendents de resposta
+        return BookRequestResource::collection($requests)->additional([
+            'counts' => [
+                'enviades' => BookRequest::where('id_user_requester', $userId)
+                    ->whereIn('status', BookRequest::ACTIVE_STATUSES)->count(),
+                'rebudes' => BookRequest::where('id_user_owner', $userId)
+                    ->where('status', 'pendent')->count(),
+            ],
+        ]);
     }
 
     /**
@@ -106,7 +114,7 @@ class BookRequestController extends Controller
 
     private function loadDetail(BookRequest $bookRequest): BookRequest
     {
-        return $bookRequest->load(['copy.book.genre', 'requester', 'owner', 'events']);
+        return $bookRequest->load(['copy.book.genre', 'requester', 'owner', 'events', 'firstMessage']);
     }
 
     private function conflict(string $message): JsonResponse

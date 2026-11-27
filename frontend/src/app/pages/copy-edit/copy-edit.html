@@ -67,6 +67,7 @@
             {{ pendingRequests() === 1 ? 'Tens 1 sol·licitud pendent' : 'Tens ' + pendingRequests() + ' sol·licituds pendents' }}
           </p>
           <p>Algú t'ha demanat aquest exemplar. Continua disponible fins que acceptis una petició.</p>
+          <a class="notice__action" routerLink="/sollicituds" [queryParams]="{ tipus: 'rebudes' }">Revisa les sol·licituds</a>
         </div>
       </div>
     }

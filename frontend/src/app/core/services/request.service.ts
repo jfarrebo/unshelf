@@ -1,8 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { BookRequest, RequestAction } from '../models/book-request';
+import { RequestStatus } from '../models/book';
+import { BookRequest, RequestAction, RequestList, RequestTab } from '../models/book-request';
 
 /** Dades per sol·licitar un exemplar (POST /api/requests). */
 export interface NewRequestData {
@@ -24,6 +25,15 @@ export class RequestService {
     return this.http
       .post<{ data: BookRequest }>(`${this.api}/requests`, data)
       .pipe(map((response) => response.data));
+  }
+
+  /** GET /api/requests?type=…&status[]=…&page=…: enviades o rebudes, filtrades per estat. */
+  list(type: RequestTab, statuses: RequestStatus[], page = 1): Observable<RequestList> {
+    let params = new HttpParams().set('type', type).set('page', page);
+    for (const status of statuses) {
+      params = params.append('status[]', status);
+    }
+    return this.http.get<RequestList>(`${this.api}/requests`, { params });
   }
 
   get(id: number): Observable<BookRequest> {

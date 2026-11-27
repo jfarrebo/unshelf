@@ -1,0 +1,60 @@
+<article class="card request-card">
+  <h3 class="request-card__title">{{ title() }}</h3>
+
+  @if (isOwner()) {
+    <!-- Rebuda: qui la fa -->
+    <div class="request-card__person">
+      <span class="avatar avatar--sm" aria-hidden="true">
+        @if (other()?.avatar_url; as avatar) {
+          <img [src]="avatar" alt="" />
+        } @else {
+          {{ otherInitials() }}
+        }
+      </span>
+      <div>
+        <p class="request-card__name">{{ other()?.name }}</p>
+        <p class="request-card__meta">{{ other()?.city }}</p>
+      </div>
+    </div>
+  } @else {
+    <p class="request-card__meta">Exemplar de {{ other()?.name }} · {{ other()?.city }}</p>
+  }
+
+  <ul class="badges">
+    <li class="badge" [class]="statusTone()"><span class="visually-hidden">Estat: </span>{{ statusLabel() }}</li>
+    <li class="badge badge--secondary">{{ terms() }}</li>
+  </ul>
+
+  <p class="request-card__meta">
+    {{ isOwner() ? 'Rebuda el' : 'Enviada el' }} {{ request().created_at | date: 'dd/MM/yyyy' }}
+    @if (request().status === 'en_prestec' && request().due_date) {
+      · Retorn previst el {{ request().due_date | date: 'dd/MM/yyyy' }}
+    }
+  </p>
+
+  @if (showMessage()) {
+    <blockquote class="request-card__message">
+      <p>{{ request().message }}</p>
+    </blockquote>
+  }
+
+  <div class="request-card__actions">
+    @if (!isOwner()) {
+      <a class="btn btn--secondary btn--block" [routerLink]="['/sollicituds', request().id_book_request]">
+        Veure la sol·licitud<span class="visually-hidden"> de {{ title() }}</span>
+        <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
+      </a>
+    }
+
+    <app-request-actions [request]="request()" [showStatus]="false" [context]="'de ' + title()"
+                         (changed)="changed.emit($event)" (succeeded)="succeeded.emit($event)" />
+
+    @if (isOwner()) {
+      <p>
+        <a class="request-card__link" [routerLink]="['/sollicituds', request().id_book_request]">
+          Veure la sol·licitud<span class="visually-hidden"> de {{ title() }}</span>
+        </a>
+      </p>
+    }
+  </div>
+</article>

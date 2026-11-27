@@ -1,4 +1,4 @@
-import { Copy, CopyMode, PublicUser, RequestStatus } from './book';
+import { Copy, CopyMode, Paginated, PublicUser, RequestStatus } from './book';
 
 /** Paper de l'usuari actual en una sol·licitud (el calcula l'API). */
 export type RequestRole = 'lector' | 'propietari';
@@ -17,6 +17,8 @@ export interface BookRequest {
   loan_weeks: number | null;
   status: RequestStatus;
   due_date: string | null;
+  /** Missatge de presentació del lector (el primer del xat). */
+  message?: string | null;
   role: RequestRole;
   created_at: string;
   updated_at: string;
@@ -24,6 +26,18 @@ export interface BookRequest {
   requester?: PublicUser;
   owner?: PublicUser;
   events?: RequestEvent[];
+}
+
+/** Pestanyes de «Les meves sol·licituds»: les que he fet o les que he rebut. */
+export type RequestTab = 'enviades' | 'rebudes';
+
+/** Sol·licituds en curs i tancades (agrupen la llista en seccions). */
+export const IN_PROGRESS_STATUSES: RequestStatus[] = ['acceptada', 'en_prestec'];
+export const CLOSED_STATUSES: RequestStatus[] = ['finalitzada', 'rebutjada', 'cancellada'];
+
+/** GET /api/requests: pàgina de sol·licituds + comptadors de les pestanyes. */
+export interface RequestList extends Paginated<BookRequest> {
+  counts: Record<RequestTab, number>;
 }
 
 /** Accions de canvi d'estat (rutes POST /requests/{id}/<acció>). */
@@ -53,6 +67,14 @@ export function availableActions(request: BookRequest): RequestAction[] {
     }
   }
   return request.status === 'pendent' || request.status === 'acceptada' ? ['cancel'] : [];
+}
+
+/** Color de l'etiqueta d'estat: pendent (avís), en curs (informació), tancada (neutra). */
+export function requestStatusTone(status: RequestStatus): string {
+  if (status === 'pendent') {
+    return 'badge--warning';
+  }
+  return CLOSED_STATUSES.includes(status) ? 'badge--secondary' : 'badge--info';
 }
 
 /** «Préstec · 2 setmanes» o «Donació». */

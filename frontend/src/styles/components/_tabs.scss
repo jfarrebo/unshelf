@@ -1,0 +1,35 @@
+@use '../abstracts' as *;
+
+// Pestanyes de navegació (Figma «Tipus de sol·licitud»: Enviades / Rebudes).
+// Són enllaços (cada pestanya és una URL), no un tablist: «enrere» i compartir funcionen.
+// La pestanya actual porta aria-current="page" i es distingeix per la vora, no només pel color.
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabs__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid transparent;
+  border-radius: var(--radius-8);
+  background-color: var(--color-surface);
+  @include type('label-medium');
+  color: var(--color-text);
+  text-decoration: none;
+
+  &:hover {
+    background-color: var(--color-selection);
+  }
+
+  &[aria-current='page'] {
+    border: 2px solid var(--color-action-primary);
+    background-color: var(--color-selection);
+  }
+}

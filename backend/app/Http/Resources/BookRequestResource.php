@@ -20,6 +20,8 @@ class BookRequestResource extends JsonResource
             'loan_weeks' => $this->loan_weeks,
             'status' => $this->status,
             'due_date' => $this->due_date?->toDateString(),
+            // Missatge de presentació del lector (primer missatge del xat)
+            'message' => $this->whenLoaded('firstMessage', fn () => $this->firstMessage?->body),
             'role' => $request->user()?->id_user === $this->id_user_owner ? 'propietari' : 'lector',
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

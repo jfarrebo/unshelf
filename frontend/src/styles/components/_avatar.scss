@@ -22,3 +22,9 @@
     object-fit: cover;
   }
 }
+
+// Variant petita (Figma: llista de sol·licituds rebudes, 40 px). És decorativa: no és un objectiu tàctil.
+.avatar--sm {
+  width: rem(40px);
+  height: rem(40px);
+}

@@ -1,0 +1,159 @@
+<div class="page">
+  <p>
+    <a routerLink="/perfil" class="back-link">
+      <span class="icon icon--sm icon--chevron-left" aria-hidden="true"></span>
+      Tornar al meu espai
+    </a>
+  </p>
+
+  <div class="page-header">
+    <h1>Les meves sol·licituds</h1>
+    <p>Consulta les peticions que has enviat i les que has rebut.</p>
+  </div>
+
+  <nav aria-label="Tipus de sol·licitud">
+    <ul class="tabs">
+      <li>
+        <a class="tabs__link" routerLink="/sollicituds" [queryParams]="{ tipus: 'enviades' }"
+           [attr.aria-current]="tab() === 'enviades' ? 'page' : null">
+          Enviades ({{ counts().enviades }}<span class="visually-hidden"> en curs</span>)
+        </a>
+      </li>
+      <li>
+        <a class="tabs__link" routerLink="/sollicituds" [queryParams]="{ tipus: 'rebudes' }"
+           [attr.aria-current]="tab() === 'rebudes' ? 'page' : null">
+          Rebudes ({{ counts().rebudes }}<span class="visually-hidden"> per revisar</span>)
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Confirmació de l'última acció; rep el focus perquè la targeta pot haver canviat de secció -->
+  <div role="status">
+    @if (lastAction()) {
+      <div #notice class="notice notice--success" tabindex="-1">
+        <span class="icon icon--check-circle" aria-hidden="true"></span>
+        <div class="notice__content">
+          <p class="notice__title">{{ lastAction() }}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (loading()) {
+    <p class="visually-hidden" role="status">Carregant les sol·licituds…</p>
+    <ul class="card-grid" aria-hidden="true">
+      @for (item of [1, 2, 3]; track item) {
+        <li>
+          <div class="card">
+            <span class="skeleton skeleton--title"></span>
+            <span class="skeleton skeleton--short"></span>
+            <span class="skeleton skeleton--box"></span>
+            <span class="skeleton skeleton--button"></span>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else if (failed()) {
+    <div class="notice notice--error" role="alert">
+      <span class="icon icon--alert-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">No hem pogut carregar les sol·licituds</p>
+        <p>Comprova la connexió i torna-ho a provar.</p>
+      </div>
+      <button type="button" class="btn btn--tertiary" (click)="retry()">Torna-ho a provar</button>
+    </div>
+  } @else if (isEmpty()) {
+    <div class="empty-state empty-state--surface">
+      <div class="empty-state__text">
+        @if (tab() === 'rebudes') {
+          <h2>Encara no t'han sol·licitat cap llibre</h2>
+          <p>Quan algú demani un dels teus exemplars, ho veuràs aquí.</p>
+        } @else {
+          <h2>Encara no has sol·licitat cap llibre</h2>
+          <p>Troba un llibre al catàleg i demana'l a qui el comparteix.</p>
+        }
+      </div>
+      @if (tab() === 'rebudes') {
+        <a routerLink="/publicar" class="btn btn--primary btn--block">Publica un llibre</a>
+      } @else {
+        <a routerLink="/llibres" class="btn btn--primary btn--block">Explora el catàleg</a>
+      }
+    </div>
+  } @else {
+    <!-- Pendents -->
+    @if (pending().length) {
+      <section class="stack" aria-labelledby="pending-title">
+        <div class="page-header">
+          <h2 id="pending-title">{{ tab() === 'rebudes' ? 'Per revisar' : 'Esperant resposta' }}</h2>
+          <p>{{ pendingDescription() }}</p>
+        </div>
+        <ul class="card-grid">
+          @for (request of pending(); track request.id_book_request) {
+            <li><app-request-card [request]="request" (succeeded)="onSucceeded($event)" /></li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- En curs: acceptades o en préstec -->
+    @if (inProgress().length) {
+      <section class="stack" aria-labelledby="progress-title">
+        <div class="page-header">
+          <h2 id="progress-title">En curs</h2>
+          <p>
+            {{ tab() === 'rebudes'
+              ? "Exemplars reservats o deixats. Quan l'entreguis o el recuperis, marca-ho."
+              : 'Exemplars reservats per a tu o en préstec. Recorda la data de retorn.' }}
+          </p>
+        </div>
+        <ul class="card-grid">
+          @for (request of inProgress(); track request.id_book_request) {
+            <li><app-request-card [request]="request" (succeeded)="onSucceeded($event)" /></li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- Historial: tancades, paginat -->
+    @if (closed().length) {
+      <section class="stack" aria-labelledby="history-title">
+        <div class="page-header">
+          <h2 id="history-title" #historyTitle tabindex="-1">Historial</h2>
+          <p>Sol·licituds finalitzades, rebutjades o cancel·lades.</p>
+        </div>
+        <ul class="card-grid">
+          @for (request of closed(); track request.id_book_request) {
+            <li><app-request-card [request]="request" /></li>
+          }
+        </ul>
+        @if (history(); as page) {
+          @if (page.meta.last_page > 1) {
+            <app-pagination [current]="page.meta.current_page" [last]="page.meta.last_page"
+                            [paramsFor]="paramsForPage" (pageChange)="onPageChange()" />
+          }
+        }
+      </section>
+    }
+  }
+
+  <!-- Avís de Figma per a cada pestanya -->
+  <div class="notice notice--info">
+    <span class="icon icon--info" aria-hidden="true"></span>
+    <div class="notice__content">
+      @if (tab() === 'rebudes') {
+        <p class="notice__title">Gratuït i en persona</p>
+        <p>Quan acceptis, l'exemplar quedarà reservat. Acordeu el lloc i l'hora de l'entrega al xat.</p>
+      } @else {
+        <p class="notice__title">Encara no estan reservats</p>
+        <p>Enviar una petició no reserva el llibre. Si l'accepten, acordareu l'entrega al xat.</p>
+      }
+    </div>
+  </div>
+
+  @if (tab() === 'enviades') {
+    <div class="actions">
+      <a routerLink="/llibres" class="btn btn--primary btn--block">Continua explorant</a>
+    </div>
+  }
+</div>

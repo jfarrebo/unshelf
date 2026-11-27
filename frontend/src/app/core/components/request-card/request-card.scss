@@ -1,0 +1,57 @@
+@use 'abstracts' as *;
+
+// A la graella, totes les targetes d'una fila tenen la mateixa alçada
+:host {
+  display: flex;
+}
+
+.request-card {
+  flex: 1;
+  gap: var(--space-12);
+  padding: var(--space-16);
+}
+
+.request-card__title {
+  @include type('heading-small');
+}
+
+.request-card__person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.request-card__name {
+  @include type('body-small');
+  color: var(--color-text);
+}
+
+.request-card__meta {
+  @include type('caption');
+  color: var(--color-text-secondary);
+}
+
+// Missatge de presentació del lector (Figma: text sota la data)
+.request-card__message {
+  margin: 0;
+  padding-left: var(--space-12);
+  border-left: 2px solid var(--color-border-subtle);
+  @include type('body-small');
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+// Les accions queden a baix de la targeta encara que el contingut sigui de mida diferent
+.request-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: auto;
+}
+
+// «Veure la sol·licitud» en format d'enllaç (Figma «Anar al xat»), amb àrea tàctil de 44 px
+.request-card__link {
+  display: inline-block;
+  padding-block: var(--space-12);
+  @include type('label-medium');
+}
