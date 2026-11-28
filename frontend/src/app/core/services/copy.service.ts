@@ -42,6 +42,11 @@ export class CopyService {
       .pipe(map((response) => response.data));
   }
 
+  /** GET /api/me/copies: tots els exemplars de l'usuari (amb el llibre), del més recent al més antic. */
+  mine(): Observable<Copy[]> {
+    return this.http.get<{ data: Copy[] }>(`${this.api}/me/copies`).pipe(map((response) => response.data));
+  }
+
   /** GET /api/copies/{id}: un exemplar propi, amb el llibre i les sol·licituds pendents. */
   get(id: number): Observable<Copy> {
     return this.http.get<{ data: Copy }>(`${this.api}/copies/${id}`).pipe(map((response) => response.data));

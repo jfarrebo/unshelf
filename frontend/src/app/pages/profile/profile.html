@@ -1,0 +1,198 @@
+<div class="page">
+  <div class="page-header">
+    <h1>El meu espai</h1>
+    <p>Les teves lectures, els teus llibres i tot el que estàs compartint.</p>
+  </div>
+
+  <!-- Qui sóc -->
+  @if (auth.user(); as user) {
+    <div class="profile-person">
+      <span class="avatar" aria-hidden="true">
+        @if (user.avatar_url) {
+          <img [src]="user.avatar_url" alt="" />
+        } @else {
+          {{ userInitials() }}
+        }
+      </span>
+      <div>
+        <p class="profile-person__name">{{ user.name }}</p>
+        <p class="profile-person__city">{{ user.city }}</p>
+      </div>
+    </div>
+    <p><a routerLink="/perfil/editar" class="profile-link">Edita el perfil</a></p>
+  }
+
+  @if (loading()) {
+    <p class="visually-hidden" role="status">Carregant el teu espai…</p>
+    <div class="stack stack--lg" aria-hidden="true">
+      <span class="skeleton skeleton--box"></span>
+      <span class="skeleton skeleton--box"></span>
+      <span class="skeleton skeleton--box"></span>
+    </div>
+  } @else if (failed()) {
+    <div class="notice notice--error" role="alert">
+      <span class="icon icon--alert-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">No hem pogut carregar el teu espai</p>
+        <p>Comprova la connexió i torna a carregar la pàgina.</p>
+      </div>
+    </div>
+  } @else {
+    <div class="profile-overview">
+      <!-- Comptadors: el número primer, com a Figma; el lector de pantalla llegeix «1 En préstec» -->
+      <section aria-labelledby="stats-title">
+        <h2 id="stats-title" class="visually-hidden">Resum</h2>
+        <ul class="profile-stats">
+          <li class="card profile-stats__item">
+            <span class="profile-stats__value">{{ borrowed().length }}</span>
+            <span class="profile-stats__label">En préstec</span>
+          </li>
+          <li class="card profile-stats__item">
+            <span class="profile-stats__value">{{ lent().length }}</span>
+            <span class="profile-stats__label">Prestat</span>
+          </li>
+          <li class="card profile-stats__item">
+            <span class="profile-stats__value">{{ copies().length }}</span>
+            <span class="profile-stats__label">Llibres teus</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Sol·licituds pendents: porten a cada pestanya de «Les meves sol·licituds» -->
+      <section class="card profile-pending" aria-labelledby="pending-title">
+        <h2 id="pending-title" class="profile-card__title">Sol·licituds pendents</h2>
+        <ul class="profile-pending__links">
+          <li>
+            <a routerLink="/sollicituds" [queryParams]="{ tipus: 'enviades' }" class="profile-link">
+              Enviades · {{ sentPending() }} esperant resposta
+            </a>
+          </li>
+          <li>
+            <a routerLink="/sollicituds" [queryParams]="{ tipus: 'rebudes' }" class="profile-link">
+              Rebudes · {{ receivedPending() }} per revisar
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="profile-loans">
+      <!-- Tinc en préstec: llibres d'altres que estic llegint -->
+      <section class="stack" aria-labelledby="borrowed-title">
+        <h2 id="borrowed-title">Tinc en préstec</h2>
+        @for (request of borrowed(); track request.id_book_request) {
+          <article class="card profile-loan">
+            <h3 class="profile-card__title">{{ request.copy?.book?.title }}</h3>
+            <p class="profile-meta">Exemplar de {{ request.owner?.name }} · {{ request.owner?.city }}</p>
+            <ul class="badges">
+              <li class="badge badge--info"><span class="visually-hidden">Estat: </span>En préstec</li>
+              <li class="badge badge--secondary">Préstec</li>
+            </ul>
+            <p class="profile-meta">
+              Retorn: {{ request.due_date | date: 'dd/MM/yyyy' }} · {{ request.loan_weeks }} setmanes
+            </p>
+            <a class="btn btn--secondary btn--block" [routerLink]="['/sollicituds', request.id_book_request]">
+              Anar al xat<span class="visually-hidden"> amb {{ firstName(request.owner) }} sobre {{ request.copy?.book?.title }}</span>
+              <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
+            </a>
+          </article>
+        } @empty {
+          <p class="profile-empty">
+            Ara mateix no tens cap llibre en préstec. <a routerLink="/llibres">Explora el catàleg</a>
+          </p>
+        }
+      </section>
+
+      <!-- He deixat: els meus exemplars que llegeix algú altre -->
+      <section class="stack" aria-labelledby="lent-title">
+        <h2 id="lent-title">He deixat</h2>
+        @for (request of lent(); track request.id_book_request) {
+          <article class="card profile-loan">
+            <h3 class="profile-card__title">{{ request.copy?.book?.title }}</h3>
+            <p class="profile-meta">Prestat a {{ request.requester?.name }} · {{ request.requester?.city }}</p>
+            <ul class="badges">
+              <li class="badge badge--info"><span class="visually-hidden">Estat: </span>Prestat</li>
+              <li class="badge badge--secondary">Préstec</li>
+            </ul>
+            <p class="profile-meta">
+              Retorn: {{ request.due_date | date: 'dd/MM/yyyy' }} · {{ request.loan_weeks }} setmanes
+            </p>
+            <a class="btn btn--secondary btn--block" [routerLink]="['/sollicituds', request.id_book_request]">
+              Anar al xat<span class="visually-hidden"> amb {{ firstName(request.requester) }} sobre {{ request.copy?.book?.title }}</span>
+              <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
+            </a>
+          </article>
+        } @empty {
+          <p class="profile-empty">Ara mateix no has deixat cap llibre.</p>
+        }
+      </section>
+    </div>
+
+    <!-- Els meus llibres -->
+    <section class="stack" aria-labelledby="copies-title">
+      <div class="page-header">
+        <h2 id="copies-title">Els meus llibres</h2>
+        <p>{{ copiesSummary() }}</p>
+      </div>
+
+      <ul class="card-grid">
+        <li>
+          <div class="profile-add">
+            <span class="icon icon--book-open" aria-hidden="true"></span>
+            <a routerLink="/publicar" class="btn btn--secondary btn--block">
+              <span class="icon icon--sm icon--plus" aria-hidden="true"></span>
+              Afegeix un exemplar
+            </a>
+          </div>
+        </li>
+
+        @for (copy of copies(); track copy.id_copy) {
+          <li>
+            <article class="card profile-copy">
+              <div class="profile-copy__body">
+                <app-book-cover [src]="copy.photo_url ?? copy.book?.cover_url ?? null" />
+                <div class="profile-copy__text">
+                  <h3 class="profile-copy__title">
+                    @if (copy.book; as book) {
+                      <a [routerLink]="['/llibres', book.slug]">{{ book.title }}</a>
+                    }
+                  </h3>
+                  <p class="profile-meta">{{ copy.book?.author }} · {{ modeLabels[copy.mode] }}</p>
+                  <ul class="badges">
+                    @if (copy.book; as book) {
+                      <li class="badge"><span class="visually-hidden">Idioma: </span>{{ languageLabels[book.language] }}</li>
+                    }
+                    <li class="badge" [class]="statusTone(copy.status)">
+                      <span class="visually-hidden">Estat: </span>{{ statusLabel(copy.status) }}
+                    </li>
+                    @if (copy.pending_requests_count; as pending) {
+                      <li class="badge badge--warning">
+                        {{ pending === 1 ? '1 sol·licitud pendent' : pending + ' sol·licituds pendents' }}
+                      </li>
+                    }
+                  </ul>
+                </div>
+              </div>
+
+              @if (canEdit(copy)) {
+                <a class="btn btn--secondary btn--block" [routerLink]="['/exemplars', copy.id_copy, 'editar']">
+                  Edita l'exemplar<span class="visually-hidden"> de {{ copy.book?.title }}</span>
+                  <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
+                </a>
+              } @else if (requestFor(copy); as request) {
+                <a class="btn btn--secondary btn--block" [routerLink]="['/sollicituds', request.id_book_request]">
+                  {{ request.status === 'en_prestec' ? 'Veure el préstec' : 'Veure la reserva' }}<span class="visually-hidden"> de {{ copy.book?.title }}</span>
+                  <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
+                </a>
+              }
+            </article>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <p>
+    <button type="button" class="link-button" (click)="logout()">Tanca la sessió</button>
+  </p>
+</div>

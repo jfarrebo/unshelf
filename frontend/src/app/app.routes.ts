@@ -72,7 +72,7 @@ export const routes: Routes = [
   },
   {
     path: 'perfil',
-    title: 'El meu perfil · Unshelf',
+    title: 'El meu espai · Unshelf',
     canActivate: [authGuard],
     loadComponent: () => import('./pages/profile/profile').then((m) => m.Profile),
   },

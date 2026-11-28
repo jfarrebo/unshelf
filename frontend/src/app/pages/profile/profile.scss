@@ -1,0 +1,149 @@
+@use 'abstracts' as *;
+
+// Enllaços de text de la pàgina (Figma «Text Link»): «Edita el perfil», sol·licituds pendents
+.profile-link {
+  display: inline-block;
+  padding-block: var(--space-8);
+  @include type('label-medium');
+}
+
+// Avatar + nom + ciutat
+.profile-person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.profile-person__name {
+  @include type('heading-small');
+}
+
+.profile-person__city,
+.profile-meta {
+  @include type('body-small');
+  color: var(--color-text-secondary);
+}
+
+.profile-card__title {
+  @include type('heading-small');
+}
+
+// Comptadors i sol·licituds pendents: un sota l'altre al mòbil; al costat a escriptori
+.profile-overview {
+  display: grid;
+  gap: var(--space-16);
+
+  @include from(lg) {
+    grid-template-columns: 3fr 2fr;
+    align-items: stretch;
+  }
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  height: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-stats__item {
+  gap: var(--space-4);
+}
+
+.profile-stats__value {
+  @include type('heading-large');
+  color: var(--color-action-primary);
+}
+
+.profile-stats__label {
+  @include type('caption');
+  color: var(--color-text-secondary);
+}
+
+.profile-pending {
+  padding: var(--space-16);
+}
+
+.profile-pending__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+// Tinc en préstec / He deixat: dues columnes a partir de tauleta
+.profile-loans {
+  display: grid;
+  gap: var(--space-24);
+
+  @include from(md) {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+}
+
+.profile-loan {
+  padding: var(--space-16);
+}
+
+.profile-empty {
+  @include type('body-small');
+  color: var(--color-text-secondary);
+}
+
+// «Afegeix un exemplar» (Figma: requadre amb vora discontínua)
+.profile-add {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border: 1px dashed var(--color-input-border); // el gris dels camps: contrast 3:1 amb el fons
+  border-radius: var(--radius-16);
+  color: var(--color-text);
+}
+
+// Targeta d'exemplar propi: portada + text, i l'acció a baix
+.profile-copy {
+  padding: var(--space-16);
+}
+
+.profile-copy__body {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.profile-copy__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+
+  .badges {
+    margin-top: var(--space-4);
+  }
+}
+
+.profile-copy__title {
+  @include type('body-medium', 600);
+  overflow-wrap: anywhere;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// L'acció sempre a baix de la targeta, encara que el text sigui de mida diferent
+.profile-copy > .btn {
+  margin-top: auto;
+}
