@@ -1,0 +1,226 @@
+<div class="page">
+  <p>
+    <a routerLink="/perfil" class="back-link">
+      <span class="icon icon--sm icon--chevron-left" aria-hidden="true"></span>
+      Tornar al meu espai
+    </a>
+  </p>
+
+  <div class="page-header">
+    <h1>Edita el perfil</h1>
+    <p>Mantén les teves dades al dia per compartir llibres a prop teu.</p>
+  </div>
+
+  <!-- Contrasenya canviada: avís amb el focus (el diàleg ja s'ha tancat) -->
+  @if (passwordChanged()) {
+    <div class="notice notice--success" id="password-changed" tabindex="-1" role="status">
+      <span class="icon icon--check-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">S'ha canviat la contrasenya</p>
+        <p>Si tenies la sessió oberta en altres dispositius, s'hi ha tancat.</p>
+      </div>
+    </div>
+  }
+
+  <!-- Foto: es puja en triar-la, independentment del formulari -->
+  <section class="profile-photo" aria-labelledby="photo-title">
+    <h2 id="photo-title" class="visually-hidden">Foto del perfil</h2>
+    <span class="avatar avatar--lg" aria-hidden="true">
+      @if (user()?.avatar_url; as avatar) {
+        <img [src]="avatar" alt="" />
+      } @else {
+        {{ userInitials() }}
+      }
+    </span>
+    <div class="profile-photo__text">
+      <button type="button" class="link-button" (click)="chooseAvatar()"
+              [disabled]="uploading()" [attr.aria-busy]="uploading()" aria-describedby="photo-help">
+        {{ uploading() ? 'Pujant la foto…' : 'Canvia la foto' }}
+      </button>
+      <p class="field__help" id="photo-help">JPG o PNG, fins a 5 MB.</p>
+      <input #avatarInput class="visually-hidden" type="file" accept="image/jpeg,image/png"
+             tabindex="-1" aria-hidden="true" (change)="onAvatarSelected($event)" />
+      <div role="status">
+        @if (avatarMessage()) {
+          <p class="profile-photo__ok">{{ avatarMessage() }}</p>
+        }
+      </div>
+      @if (avatarError()) {
+        <p class="field__error" role="alert">{{ avatarError() }}</p>
+      }
+    </div>
+  </section>
+
+  <form class="form-page" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <p class="form__required-note">* Camps obligatoris</p>
+
+    <section class="form-section" aria-labelledby="data-title">
+      <div class="form-section__intro">
+        <h2 id="data-title">Les teves dades</h2>
+        <p>Només es mostrarà la teva zona, mai l'adreça exacta ni el correu electrònic.</p>
+      </div>
+
+      <div class="form-section__fields">
+        <div class="field">
+          <label class="field__label" for="name">Nom i cognoms <span aria-hidden="true">*</span></label>
+          <input class="field__control" id="name" type="text" formControlName="name" autocomplete="name" required
+                 [attr.aria-invalid]="showError('name')" aria-describedby="name-error" />
+          @if (showError('name')) {
+            <p class="field__error" id="name-error">{{ serverError('name') ?? 'Escriu el teu nom.' }}</p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="email">Correu electrònic <span aria-hidden="true">*</span></label>
+          <input class="field__control" id="email" type="email" formControlName="email" autocomplete="email" required
+                 [attr.aria-invalid]="showError('email')" aria-describedby="email-help email-error" />
+          <p class="field__help" id="email-help">És el correu amb què inicies la sessió.</p>
+          @if (showError('email')) {
+            <p class="field__error" id="email-error">
+              {{ serverError('email') ?? 'Escriu un correu electrònic vàlid, com nom@exemple.cat.' }}
+            </p>
+          }
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field__label" for="city">Ciutat <span aria-hidden="true">*</span></label>
+            <input class="field__control" id="city" type="text" formControlName="city" autocomplete="address-level2" required
+                   [attr.aria-invalid]="showError('city')" aria-describedby="city-error" />
+            @if (showError('city')) {
+              <p class="field__error" id="city-error">{{ serverError('city') ?? 'Escriu la teva ciutat.' }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="postal_code">Codi postal (opcional)</label>
+            <input class="field__control" id="postal_code" type="text" formControlName="postal_code"
+                   autocomplete="postal-code" inputmode="numeric"
+                   [attr.aria-invalid]="showError('postal_code')" aria-describedby="postal-help postal-error" />
+            <p class="field__help" id="postal-help">Serveix per trobar llibres a prop teu.</p>
+            @if (showError('postal_code')) {
+              <p class="field__error" id="postal-error">
+                {{ serverError('postal_code') ?? 'El codi postal no pot superar els 10 caràcters.' }}
+              </p>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="form-page__footer">
+      <!-- Resultat de desar: s'anuncia sense moure el focus -->
+      <div role="status">
+        @if (saved()) {
+          <div class="notice notice--success">
+            <span class="icon icon--check-circle" aria-hidden="true"></span>
+            <div class="notice__content">
+              <p class="notice__title">S'han desat els canvis</p>
+            </div>
+          </div>
+        }
+      </div>
+
+      @if (error()) {
+        <div class="notice notice--error" role="alert">
+          <span class="icon icon--alert-circle" aria-hidden="true"></span>
+          <div class="notice__content">
+            <p class="notice__title">No s'ha pogut completar l'acció</p>
+            <p>{{ error() }}</p>
+          </div>
+        </div>
+      }
+
+      <div class="actions">
+        <button class="btn btn--primary btn--block" type="submit" [disabled]="saving()" [attr.aria-busy]="saving()">
+          {{ saving() ? 'Desant…' : 'Desa els canvis' }}
+        </button>
+        <a class="btn btn--tertiary btn--block" routerLink="/perfil">Cancel·la</a>
+      </div>
+
+      <div>
+        <button type="button" class="link-button" (click)="openPassword()">Canvia la contrasenya</button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Canviar la contrasenya -->
+  <dialog #passwordDialog class="sheet" aria-labelledby="password-title">
+    <form class="sheet__form" [formGroup]="passwordForm" (ngSubmit)="changePassword()" novalidate>
+      <div class="sheet__header">
+        <div class="sheet__title-row">
+          <h2 id="password-title">Canvia la contrasenya</h2>
+          <button type="button" class="icon-button" (click)="closePassword()">
+            <span class="icon icon--x" aria-hidden="true"></span>
+            <span class="visually-hidden">Tanca</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sheet__body">
+        <div class="field">
+          <label class="field__label" for="current_password">Contrasenya actual</label>
+          <div class="field__group">
+            <input #currentPwd class="field__control" id="current_password" type="password"
+                   formControlName="current_password" autocomplete="current-password" required
+                   [attr.aria-invalid]="showPasswordError('current_password')" aria-describedby="current-password-error" />
+            <app-password-toggle [input]="currentPwd" />
+          </div>
+          @if (showPasswordError('current_password')) {
+            <p class="field__error" id="current-password-error">
+              {{ passwordServerError('current_password') ?? 'Escriu la contrasenya actual.' }}
+            </p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="new_password">Contrasenya nova</label>
+          <div class="field__group">
+            <input #newPwd class="field__control" id="new_password" type="password"
+                   formControlName="password" autocomplete="new-password" required
+                   [attr.aria-invalid]="showPasswordError('password')" aria-describedby="new-password-hint new-password-error" />
+            <app-password-toggle [input]="newPwd" />
+          </div>
+          <p class="field__help" id="new-password-hint">Fes servir com a mínim 12 caràcters.</p>
+          @if (showPasswordError('password')) {
+            <p class="field__error" id="new-password-error">
+              {{ passwordServerError('password') ?? 'La contrasenya nova ha de tenir com a mínim 12 caràcters.' }}
+            </p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="password_confirmation">Repeteix la contrasenya nova</label>
+          <div class="field__group">
+            <input #confirmPwd class="field__control" id="password_confirmation" type="password"
+                   formControlName="password_confirmation" autocomplete="new-password" required
+                   [attr.aria-invalid]="showPasswordError('password_confirmation')" aria-describedby="confirm-password-error" />
+            <app-password-toggle [input]="confirmPwd" />
+          </div>
+          @if (showPasswordError('password_confirmation')) {
+            <p class="field__error" id="confirm-password-error">
+              {{ passwordsDiffer() ? 'Les dues contrasenyes noves no coincideixen.' : 'Repeteix la contrasenya nova.' }}
+            </p>
+          }
+        </div>
+
+        @if (passwordError()) {
+          <div class="notice notice--error" role="alert">
+            <span class="icon icon--alert-circle" aria-hidden="true"></span>
+            <div class="notice__content">
+              <p>{{ passwordError() }}</p>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="sheet__footer actions">
+        <button type="submit" class="btn btn--primary btn--block"
+                [disabled]="changingPassword()" [attr.aria-busy]="changingPassword()">
+          {{ changingPassword() ? 'Canviant…' : 'Canvia la contrasenya' }}
+        </button>
+        <button type="button" class="btn btn--tertiary btn--block" (click)="closePassword()">Cancel·la</button>
+      </div>
+    </form>
+  </dialog>
+</div>

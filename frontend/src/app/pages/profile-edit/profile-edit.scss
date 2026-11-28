@@ -1,0 +1,20 @@
+@use 'abstracts' as *;
+
+// Avatar + «Canvia la foto» (Figma: a dalt del formulari)
+.profile-photo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.profile-photo__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.profile-photo__ok {
+  @include type('body-small');
+  color: var(--color-success-text);
+}

@@ -28,3 +28,10 @@
   width: rem(40px);
   height: rem(40px);
 }
+
+// Variant gran (Figma «Edita el perfil»: foto del perfil, 64 px)
+.avatar--lg {
+  width: rem(64px);
+  height: rem(64px);
+  @include type('label-medium');
+}

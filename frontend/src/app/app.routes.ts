@@ -77,6 +77,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/profile/profile').then((m) => m.Profile),
   },
   {
+    path: 'perfil/editar',
+    title: 'Edita el perfil · Unshelf',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/profile-edit/profile-edit').then((m) => m.ProfileEdit),
+  },
+  {
     path: 'admin',
     title: 'Administració · Unshelf',
     canActivate: [authGuard, adminGuard],
