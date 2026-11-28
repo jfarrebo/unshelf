@@ -6,7 +6,7 @@ import { Router, RouterLink } from '@angular/router';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
 import { BookCover } from '../../core/components/book-cover/book-cover';
 import { RequestActions } from '../../core/components/request-actions/request-actions';
-import { RequestStatus } from '../../core/models/book';
+import { ACTIVE_REQUEST_STATUSES, RequestStatus } from '../../core/models/book';
 import {
   BookRequest,
   REQUEST_STATUS_LABELS,
@@ -17,6 +17,7 @@ import {
 } from '../../core/models/book-request';
 import { LoadState } from '../../core/models/load-state';
 import { RequestService } from '../../core/services/request.service';
+import { Chat } from './chat/chat';
 
 /** Estats tancats: ja no hi ha cap acció possible. */
 const CLOSED: RequestStatus[] = ['finalitzada', 'rebutjada', 'cancellada'];
@@ -26,11 +27,11 @@ const CLOSED: RequestStatus[] = ['finalitzada', 'rebutjada', 'cancellada'];
  * (en arribar del formulari: «Sol·licitud enviada!») i la capçalera del xat.
  *
  * Mostra el llibre i l'altra persona, l'estat, les accions possibles segons el paper
- * (RequestActions) i el seguiment (historial de request_events). El xat s'hi afegirà a la setmana 4.
+ * (RequestActions), el xat amb l'altra persona (Chat) i el seguiment (historial de request_events).
  */
 @Component({
   selector: 'app-request-detail',
-  imports: [RouterLink, DatePipe, BookCover, RequestActions],
+  imports: [RouterLink, DatePipe, BookCover, RequestActions, Chat],
   templateUrl: './request-detail.html',
   styleUrl: './request-detail.scss',
 })
@@ -77,6 +78,11 @@ export class RequestDetail {
   });
   protected readonly otherFirstName = computed(() => firstName(this.other()));
   protected readonly isOwner = computed(() => this.request()?.role === 'propietari');
+  /** El xat només admet missatges nous mentre la sol·licitud és activa. */
+  protected readonly chatOpen = computed(() => {
+    const status = this.request()?.status;
+    return !!status && ACTIVE_REQUEST_STATUSES.includes(status);
+  });
   protected readonly terms = computed(() => {
     const request = this.request();
     return request ? requestTerms(request) : '';

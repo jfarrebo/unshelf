@@ -23,6 +23,12 @@
   <ul class="badges">
     <li class="badge" [class]="statusTone()"><span class="visually-hidden">Estat: </span>{{ statusLabel() }}</li>
     <li class="badge badge--secondary">{{ terms() }}</li>
+    @if (request().unread_count; as unread) {
+      <li class="badge badge--info">
+        <span class="icon icon--sm icon--message-circle" aria-hidden="true"></span>
+        {{ unread === 1 ? '1 missatge nou' : unread + ' missatges nous' }}
+      </li>
+    }
   </ul>
 
   <p class="request-card__meta">

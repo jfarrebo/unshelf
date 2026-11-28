@@ -19,6 +19,8 @@ export interface BookRequest {
   due_date: string | null;
   /** Missatge de presentació del lector (el primer del xat). */
   message?: string | null;
+  /** Missatges de l'altra persona que encara no he llegit (només a la llista). */
+  unread_count?: number;
   role: RequestRole;
   created_at: string;
   updated_at: string;

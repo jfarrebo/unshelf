@@ -1,0 +1,74 @@
+<section class="chat" aria-labelledby="chat-title">
+  <h2 id="chat-title">Conversa amb {{ otherName() }}</h2>
+
+  <!-- Missatges nous de l'altra persona: s'anuncien sense moure el focus -->
+  <p class="visually-hidden" aria-live="polite">{{ announcement() }}</p>
+
+  @if (loadError()) {
+    <div class="notice notice--error" role="alert">
+      <span class="icon icon--alert-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">No hem pogut carregar la conversa</p>
+      </div>
+      <button type="button" class="btn btn--tertiary" (click)="retry()">Torna-ho a provar</button>
+    </div>
+  } @else if (!loaded()) {
+    <p class="chat__loading" role="status">Carregant la conversa…</p>
+  } @else {
+    @for (group of groups(); track group.key) {
+      <div class="chat__day">
+        <h3 class="chat__day-label">{{ group.label }}</h3>
+        <ol class="chat__list">
+          @for (message of group.messages; track message.id_message) {
+            <li class="chat__message" [class.chat__message--mine]="message.is_mine">
+              <div class="chat__bubble">
+                <p class="visually-hidden">{{ message.is_mine ? 'Tu:' : otherName() + ':' }}</p>
+                <p class="chat__body">{{ message.body }}</p>
+                <p class="chat__meta">
+                  <time [attr.datetime]="message.created_at">{{ message.created_at | date: 'HH:mm' }}</time>
+                  @if (message.is_mine && message.read_at) {
+                    · Llegit
+                  }
+                </p>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+    } @empty {
+      <p class="chat__empty">Encara no hi ha missatges.</p>
+    }
+  }
+
+  @if (open()) {
+    <form class="chat__composer" novalidate (submit)="send($event)">
+      <div class="field">
+        <label class="field__label" for="chat-message">Missatge per a {{ otherName() }}</label>
+        <div class="chat__input-row">
+          <textarea class="field__control chat__input" id="chat-message" rows="2" maxlength="1000"
+                    placeholder="Escriu un missatge…" [formControl]="draft"
+                    [attr.aria-invalid]="!!sendError()" aria-describedby="chat-help chat-error"
+                    (keydown)="onKeydown($event)"></textarea>
+          <button type="submit" class="icon-button chat__send" [disabled]="sending()" [attr.aria-busy]="sending()">
+            <span class="icon icon--send" aria-hidden="true"></span>
+            <span class="visually-hidden">{{ sending() ? 'Enviant…' : 'Envia el missatge' }}</span>
+          </button>
+        </div>
+        @if (sendError()) {
+          <p class="field__error" id="chat-error" role="alert">{{ sendError() }}</p>
+        }
+        <p class="field__help" id="chat-help">
+          Comparteix només les dades necessàries i queda en un lloc públic del barri. Ctrl + Retorn per enviar.
+        </p>
+      </div>
+    </form>
+  } @else {
+    <div class="notice notice--info">
+      <span class="icon icon--info" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">Conversa tancada</p>
+        <p>La sol·licitud ja ha acabat. Pots llegir els missatges, però no n'hi pots enviar de nous.</p>
+      </div>
+    </div>
+  }
+</section>

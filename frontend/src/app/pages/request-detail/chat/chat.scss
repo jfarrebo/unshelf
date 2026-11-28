@@ -1,0 +1,106 @@
+@use 'abstracts' as *;
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.chat__loading,
+.chat__empty {
+  @include type('body-small');
+  color: var(--color-text-secondary);
+}
+
+.chat__day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+// Separador de dia (Figma: «Avui, 1 de novembre de 2026», centrat i petit)
+.chat__day-label {
+  @include type('caption');
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.chat__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat__message {
+  display: flex;
+}
+
+// Bombolla de l'altra persona: blanca, a l'esquerra
+.chat__bubble {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-width: min(80%, rem(480px));
+  padding: var(--space-12);
+  border-radius: var(--radius-16);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+// Bombolla pròpia: a la dreta i en gris blavós (Figma)
+.chat__message--mine {
+  justify-content: flex-end;
+
+  .chat__bubble {
+    background-color: var(--color-selection);
+    box-shadow: none;
+  }
+}
+
+.chat__body {
+  @include type('body-small');
+  white-space: pre-line; // respecta els salts de línia
+  overflow-wrap: anywhere;
+}
+
+.chat__meta {
+  align-self: flex-end;
+  @include type('caption');
+  color: var(--color-text-secondary);
+}
+
+// Redacció: camp de text + botó d'enviar de 44 px (Figma «Compositor»)
+.chat__composer {
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.chat__input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+
+.chat__input {
+  flex: 1;
+  min-height: var(--touch-target);
+  resize: vertical;
+}
+
+.chat__send {
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-action-primary);
+  color: var(--color-on-primary);
+
+  &:hover {
+    background-color: var(--color-action-primary-pressed);
+  }
+
+  &:disabled {
+    opacity: var(--opacity-disabled);
+  }
+}

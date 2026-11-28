@@ -114,6 +114,8 @@
 
         <app-request-actions [request]="request" (changed)="onChanged($event)" />
 
+        <app-chat [requestId]="request.id_book_request" [otherName]="otherFirstName()" [open]="chatOpen()" />
+
         @if (sent) {
           <div class="actions">
             <a routerLink="/sollicituds" class="btn btn--secondary btn--block">
