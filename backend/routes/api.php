@@ -32,6 +32,9 @@ Route::middleware(['auth:sanctum', 'not.blocked'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
     Route::put('/me', [AuthController::class, 'updateMe']);
+    Route::post('/me/avatar', [AuthController::class, 'uploadAvatar']);
+    // Màxim 6 intents per minut: no es pot endevinar la contrasenya actual provant-ne moltes
+    Route::put('/me/password', [AuthController::class, 'updatePassword'])->middleware('throttle:6,1');
 
     // Exemplars (F2.01). Middleware can: la CopyPolicy comprova que sigui el propietari (403)
     Route::get('/me/copies', [CopyController::class, 'mine']);

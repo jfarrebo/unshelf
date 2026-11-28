@@ -5,13 +5,16 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
+use App\Http\Requests\UpdatePasswordRequest;
 use App\Http\Requests\UpdateProfileRequest;
+use App\Http\Requests\UploadAvatarRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -89,5 +92,38 @@ class AuthController extends Controller
         $user->update($request->validated());
 
         return new UserResource($user);
+    }
+
+    /**
+     * POST /api/me/avatar – foto del perfil. Substitueix l'anterior (i n'esborra el fitxer).
+     */
+    public function uploadAvatar(UploadAvatarRequest $request): UserResource
+    {
+        $user = $request->user();
+        $disk = Storage::disk('public');
+
+        if ($user->avatar_path) {
+            $disk->delete($user->avatar_path);
+        }
+
+        // avatar_path no és a $fillable: s'assigna explícitament
+        $user->avatar_path = $request->file('avatar')->store('avatars', 'public');
+        $user->save();
+
+        return new UserResource($user);
+    }
+
+    /**
+     * PUT /api/me/password – canviar la contrasenya.
+     * Tanca la sessió als altres dispositius (esborra els altres tokens), però no en aquest.
+     */
+    public function updatePassword(UpdatePasswordRequest $request): Response
+    {
+        $user = $request->user();
+        $user->update(['password' => $request->validated('password')]);   // el cast 'hashed' la xifra
+
+        $user->tokens()->whereKeyNot($user->currentAccessToken()->getKey())->delete();
+
+        return response()->noContent();
     }
 }
