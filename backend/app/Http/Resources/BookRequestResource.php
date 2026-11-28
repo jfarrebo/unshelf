@@ -22,6 +22,7 @@ class BookRequestResource extends JsonResource
             'due_date' => $this->due_date?->toDateString(),
             // Missatge de presentació del lector (primer missatge del xat)
             'message' => $this->whenLoaded('firstMessage', fn () => $this->firstMessage?->body),
+            'unread_count' => $this->whenCounted('unread_count'),
             'role' => $request->user()?->id_user === $this->id_user_owner ? 'propietari' : 'lector',
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

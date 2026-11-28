@@ -4,6 +4,7 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -31,6 +32,16 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json(['message' => "No s'ha trobat el recurs."], 404);
+            }
+        });
+        // Límit de peticions (throttle): es manté Retry-After perquè el client sàpiga quan pot tornar-hi
+        $exceptions->render(function (ThrottleRequestsException $e, Request $request) {
+            if ($request->is('api/*')) {
+                return response()->json(
+                    ['message' => "Has fet massa peticions seguides. Espera un moment i torna-ho a provar."],
+                    429,
+                    $e->getHeaders(),
+                );
             }
         });
         $exceptions->render(function (AuthenticationException $e, Request $request) {

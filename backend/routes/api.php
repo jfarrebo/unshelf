@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\BookRequestActionController;
 use App\Http\Controllers\Api\BookRequestController;
 use App\Http\Controllers\Api\CopyController;
 use App\Http\Controllers\Api\GenreController;
+use App\Http\Controllers\Api\MessageController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -53,6 +54,13 @@ Route::middleware(['auth:sanctum', 'not.blocked'])->group(function () {
         Route::post('/deliver', 'deliver')->can('respond', 'bookRequest');
         Route::post('/return', 'return')->can('respond', 'bookRequest');
         Route::post('/cancel', 'cancel')->can('cancel', 'bookRequest');
+    });
+
+    // Xat de la sol·licitud: només el lector i el propietari (com veure-la)
+    Route::prefix('/requests/{bookRequest}/messages')->controller(MessageController::class)->group(function () {
+        Route::get('/', 'index')->can('view', 'bookRequest');
+        Route::post('/', 'store')->can('view', 'bookRequest')->middleware('throttle:30,1'); // màxim 30 per minut
+        Route::post('/read', 'markRead')->can('view', 'bookRequest');
     });
 
     // Administració

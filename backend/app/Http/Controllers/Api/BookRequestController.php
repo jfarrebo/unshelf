@@ -37,6 +37,10 @@ class BookRequestController extends Controller
             ))
             ->when($request->validated('status'), fn (Builder $q, array $statuses) => $q->whereIn('status', $statuses))
             ->with(['copy.book', 'requester', 'owner', 'firstMessage'])
+            // Missatges de l'altra persona que encara no he llegit (avís a la targeta)
+            ->withCount(['messages as unread_count' => fn (Builder $messages) => $messages
+                ->where('id_user_sender', '!=', $userId)
+                ->whereNull('read_at')])
             ->orderByDesc('updated_at')
             ->orderByDesc('id_book_request') // desempat estable per a la paginació
             ->paginate(20)
