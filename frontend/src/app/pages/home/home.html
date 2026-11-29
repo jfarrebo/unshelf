@@ -1,0 +1,220 @@
+@if (auth.user(); as user) {
+  <!-- ===== Amb sessió ===== -->
+  <div class="page">
+    <div class="page-header">
+      <h1>Hola, {{ greetingName() }}!</h1>
+      <p>Quina serà la teva pròxima lectura? Troba llibres a prop de casa.</p>
+    </div>
+
+    <div class="home-personal">
+      <!-- Llibres a prop -->
+      <section class="stack" aria-labelledby="near-title">
+        <div class="page-header">
+          <h2 id="near-title">A prop teu</h2>
+          <p>Llibres disponibles a {{ user.city }}. Compartir és gratuït, l'entrega es fa en persona.</p>
+        </div>
+
+        @if (books(); as books) {
+          @if (books.length) {
+            <ul class="card-grid home-books">
+              @for (book of books; track book.id_book) {
+                <li><app-book-card [book]="book" [headingLevel]="3" /></li>
+              }
+            </ul>
+          } @else {
+            <p class="home-empty">Encara no hi ha llibres disponibles a la teva zona.</p>
+          }
+        } @else {
+          <p class="visually-hidden" role="status">Carregant els llibres…</p>
+          <div class="card-grid home-books" aria-hidden="true">
+            @for (item of [1, 2, 3]; track item) {
+              <span class="skeleton skeleton--box"></span>
+            }
+          </div>
+        }
+
+        <a routerLink="/llibres" class="btn btn--tertiary btn--block home-more">Explora tot el catàleg</a>
+      </section>
+
+      <div class="home-aside">
+        <!-- Sol·licituds per revisar: només si n'hi ha -->
+        @if (pending(); as pending) {
+          @if (pending.total > 0) {
+            <section class="card home-pending" aria-labelledby="pending-title">
+              <h2 id="pending-title" class="home-pending__title">
+                {{ pending.total === 1 ? 'Tens 1 sol·licitud per revisar' : 'Tens ' + pending.total + ' sol·licituds per revisar' }}
+              </h2>
+              <p>{{ pendingText() }}</p>
+              <p>
+                <a routerLink="/sollicituds" [queryParams]="{ tipus: 'rebudes' }" class="home-link">
+                  Veure les sol·licituds rebudes
+                </a>
+              </p>
+            </section>
+          }
+        }
+
+        <!-- Crida a publicar -->
+        <section class="stack" aria-labelledby="publish-title">
+          <div class="page-header">
+            <h2 id="publish-title">Fes circular la teva prestatgeria</h2>
+            <p>Tens un llibre que ja has llegit? Deixa'l o regala'l a algú del barri.</p>
+          </div>
+          <a routerLink="/publicar" class="btn btn--primary btn--block">Publica un llibre</a>
+        </section>
+      </div>
+    </div>
+  </div>
+} @else {
+  <!-- ===== Visitant ===== -->
+  <div class="page home">
+    <!-- Presentació -->
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="home-hero__text">
+        <h1 id="hero-title" class="home-hero__title">Dona una segona vida als teus llibres</h1>
+        <p class="home-hero__lead">Deixa, regala i troba llibres a prop de casa. Sense pagar res.</p>
+        <div class="actions home-hero__actions">
+          <a routerLink="/registre" class="btn btn--primary btn--block">
+            Crea un compte
+            <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
+          </a>
+          <a routerLink="/llibres" class="btn btn--tertiary btn--block">Explora el catàleg</a>
+        </div>
+        <p class="text-link">Ja tens compte? <a routerLink="/inici-sessio">Inicia la sessió</a></p>
+      </div>
+
+      <!-- Fotos decoratives (alt buit): el text ja explica què és Unshelf -->
+      <ul class="home-hero__photos" aria-hidden="true">
+        @for (photo of heroPhotos; track photo) {
+          <li><img [src]="photo" alt="" width="360" height="480" /></li>
+        }
+      </ul>
+    </section>
+
+    <!-- Tres maneres de compartir -->
+    <section class="stack stack--lg" aria-labelledby="ways-title">
+      <div class="page-header">
+        <p class="home-eyebrow">Tria el mètode que et vagi bé</p>
+        <h2 id="ways-title">Tres maneres de compartir</h2>
+        <p>Cada llibre el comparteixes com vulguis.</p>
+      </div>
+
+      <ul class="home-ways">
+        <li class="home-way">
+          <div class="home-way__text">
+            <h3 class="home-way__title">Préstec</h3>
+            <p>Deixa'l i et torna. Tu decideixes durant quant de temps.</p>
+          </div>
+          <img class="home-way__photo" src="/images/home/prestec.jpg" alt="" width="360" height="270" loading="lazy" />
+        </li>
+        <li class="home-way">
+          <div class="home-way__text">
+            <h3 class="home-way__title">Donació</h3>
+            <p>El llibre canvia de mans per sempre.</p>
+          </div>
+          <img class="home-way__photo" src="/images/home/donacio.jpg" alt="" width="360" height="270" loading="lazy" />
+        </li>
+        <li class="home-way">
+          <div class="home-way__text">
+            <div class="home-way__title-row">
+              <h3 class="home-way__title">Intercanvi</h3>
+              <span class="badge">Properament</span>
+            </div>
+            <p>Un llibre per un altre. Tots dos hi sortiu guanyant.</p>
+          </div>
+          <img class="home-way__photo" src="/images/home/intercanvi.jpg" alt="" width="360" height="270" loading="lazy" />
+        </li>
+      </ul>
+    </section>
+
+    <!-- Com funciona -->
+    <section class="stack stack--lg" aria-labelledby="how-title">
+      <div class="page-header">
+        <h2 id="how-title">Com funciona?</h2>
+        <p>Publica els teus llibres o explora els de la teva comunitat lectora.</p>
+      </div>
+
+      <div class="home-how">
+        <section class="stack" aria-labelledby="how-read-title">
+          <h3 id="how-read-title" class="home-how__title">Busques una nova lectura?</h3>
+          <ol class="home-steps">
+            <li class="home-step">
+              <p class="home-step__title">Troba el llibre</p>
+              <p>Explora el catàleg i filtra per gènere, idioma o ciutat.</p>
+            </li>
+            <li class="home-step">
+              <p class="home-step__title">Sol·licita'l</p>
+              <p>Envia una petició a la persona que el té i espera que l'accepti.</p>
+            </li>
+            <li class="home-step">
+              <p class="home-step__title">Llegeix-lo</p>
+              <p>I, si és un préstec, retorna'l quan l'acabis.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="stack" aria-labelledby="how-share-title">
+          <h3 id="how-share-title" class="home-how__title">Vols deixar anar algun llibre?</h3>
+          <ol class="home-steps">
+            <li class="home-step">
+              <p class="home-step__title">Publica el llibre</p>
+              <p>Fes-li una foto, afegeix-hi les dades i tria si el deixes o el regales.</p>
+            </li>
+            <li class="home-step">
+              <p class="home-step__title">Rep una sol·licitud</p>
+              <p>Algú de la teva zona te'l demana i tu decideixes si acceptes.</p>
+            </li>
+            <li class="home-step">
+              <p class="home-step__title">Queda i fes l'entrega</p>
+              <p>Acordeu el lloc per missatge i feu l'entrega en mà.</p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <!-- Llibres destacats -->
+    <section class="stack stack--lg" aria-labelledby="featured-title">
+      <div class="page-header">
+        <p class="home-eyebrow">Una selecció de llibres disponibles ara mateix</p>
+        <h2 id="featured-title">Llibres destacats</h2>
+        <p>Ja han fet feina en una prestatgeria. Ara volen viatjar.</p>
+      </div>
+
+      @if (books(); as books) {
+        <ul class="card-grid home-books">
+          @for (book of books; track book.id_book) {
+            <li><app-book-card [book]="book" [headingLevel]="3" /></li>
+          }
+        </ul>
+      } @else {
+        <p class="visually-hidden" role="status">Carregant els llibres…</p>
+        <div class="card-grid home-books" aria-hidden="true">
+          @for (item of [1, 2, 3]; track item) {
+            <span class="skeleton skeleton--box"></span>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- Crida final -->
+    <section class="home-closing" aria-labelledby="closing-title">
+      <div class="page-header">
+        <p class="home-eyebrow">Llegir més, malbaratar menys</p>
+        <h2 id="closing-title">Fes que els teus llibres tornin a circular</h2>
+        <p>
+          Cada llibre que passa a unes altres mans allarga la seva vida i pot evitar una compra nova.
+          Compartir el que ja tenim és una manera senzilla de consumir de forma més responsable i de fer barri.
+        </p>
+      </div>
+      <div class="actions home-closing__actions">
+        <a routerLink="/registre" class="btn btn--primary btn--block">
+          Crea un compte
+          <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
+        </a>
+        <a routerLink="/llibres" class="btn btn--tertiary btn--block">Explora el catàleg</a>
+      </div>
+      <p class="text-link">Ja tens compte? <a routerLink="/inici-sessio">Inicia la sessió</a></p>
+    </section>
+  </div>
+}

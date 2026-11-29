@@ -4,7 +4,12 @@
 
     <div class="book-card__info">
       <div class="book-card__text">
-        <h2 class="book-card__title">{{ book().title }}</h2>
+        <!-- Al catàleg la targeta penja de l'h1 (h2); a l'inici, d'una secció amb h2 (h3) -->
+        @if (headingLevel() === 3) {
+          <h3 class="book-card__title">{{ book().title }}</h3>
+        } @else {
+          <h2 class="book-card__title">{{ book().title }}</h2>
+        }
         <p class="book-card__author">{{ book().author }}</p>
       </div>
 

@@ -36,6 +36,11 @@
 
     <div class="site-footer__credits">
       <p>© {{ year }} Unshelf</p>
+      <!-- Crèdit de les fotos de l'inici: la llicència de Pexels no l'exigeix, però es cita l'autoria -->
+      <p>
+        Fotos de l'inici: <a href="https://www.pexels.com">Pexels</a>
+        (@for (credit of photoCredits; track credit.url; let last = $last) {<a [href]="credit.url">{{ credit.author }}</a>{{ last ? '' : ', ' }}}).
+      </p>
       <p>Màster en Desenvolupament de Llocs i Aplicacions Web, <i>UOC</i>, Judith Farré Bonet.</p>
     </div>
   </div>

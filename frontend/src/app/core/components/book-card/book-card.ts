@@ -16,6 +16,8 @@ import { BookCover } from '../book-cover/book-cover';
 })
 export class BookCard {
   readonly book = input.required<Book>();
+  /** Nivell del títol segons on es mostra la targeta (2 al catàleg, 3 dins d'una secció). */
+  readonly headingLevel = input<2 | 3>(2);
 
   protected readonly language = computed(() => LANGUAGE_LABELS[this.book().language]);
   protected readonly available = computed(() => (this.book().available_copies_count ?? 0) > 0);

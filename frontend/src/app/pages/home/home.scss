@@ -1,0 +1,290 @@
+@use 'abstracts' as *;
+
+// La pàgina d'inici té fons blanc (data: { surface: true } a la ruta): les targetes fan servir
+// el gris clar del fons general per destacar-hi, com a Figma.
+
+// Text petit sobre el títol de cada secció (Figma «Eyebrow»)
+.home-eyebrow {
+  @include type('body-small');
+  color: var(--color-text-secondary);
+}
+
+.home-link {
+  display: inline-block;
+  padding-block: var(--space-8);
+  @include type('label-medium');
+}
+
+.home-empty {
+  @include type('body-small');
+  color: var(--color-text-secondary);
+}
+
+// ===== Visitant =====
+
+.home {
+  @include from(md) {
+    gap: rem(64px); // més aire entre seccions a escriptori
+  }
+}
+
+// Presentació: text centrat i, a sota, la tira de fotos
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.home-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  max-width: rem(640px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.home-hero__title {
+  @include type('heading-large', 700);
+
+  @include from(md) {
+    font-size: rem(48px);
+    line-height: 1.15;
+  }
+}
+
+.home-hero__lead {
+  @include type('body-medium');
+  color: var(--color-text-secondary);
+}
+
+.home-hero__actions {
+  @include from(md) {
+    flex-direction: row;
+    justify-content: center;
+
+    .btn {
+      width: auto;
+      min-width: rem(220px);
+    }
+  }
+}
+
+// Tira de fotos: 2 al mòbil, 4 a partir de tauleta
+.home-hero__photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-12);
+  padding: 0;
+  list-style: none;
+
+  @include from(md) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-16);
+  }
+
+  li:nth-child(n + 3) {
+    display: none;
+
+    @include from(md) {
+      display: block;
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius-16);
+  }
+}
+
+// Tres maneres de compartir: una columna al mòbil, tres a escriptori
+.home-ways {
+  display: grid;
+  gap: var(--space-24);
+  padding: 0;
+  list-style: none;
+
+  @include from(md) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-16);
+  }
+}
+
+// Targeta amb la foto «emmarcada» que surt per baix (Figma «Feature card»)
+.home-way {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-24) var(--space-24) 0;
+  overflow: hidden;
+  border-radius: var(--radius-16);
+  background-color: var(--color-page-muted);
+
+  p {
+    @include type('body-small');
+    color: var(--color-text-secondary);
+  }
+}
+
+.home-way__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.home-way__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.home-way__title {
+  @include type('body-medium', 700);
+}
+
+.home-way__photo {
+  display: block;
+  width: 72%;
+  height: auto;
+  aspect-ratio: 1;
+  margin: auto auto 0; // enganxada a baix i centrada
+  object-fit: cover;
+  border: var(--space-8) solid var(--color-surface);
+  border-bottom: 0;
+  border-radius: var(--radius-16) var(--radius-16) 0 0;
+}
+
+// Com funciona: les dues llistes una sota l'altra; al costat a escriptori
+.home-how {
+  display: grid;
+  gap: var(--space-32);
+
+  @include from(lg) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-24);
+  }
+}
+
+.home-how__title {
+  @include type('heading-small');
+}
+
+// Passos numerats: el número el posa el CSS (l'<ol> ja l'anuncia als lectors de pantalla)
+.home-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.home-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  border-radius: var(--radius-16);
+  background-color: var(--color-page-muted);
+  counter-increment: step;
+
+  p {
+    @include type('body-small');
+    color: var(--color-text-secondary);
+  }
+}
+
+// Dins de .home-step perquè guanyi a la regla «.home-step p»
+.home-step .home-step__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  @include type('label-medium', 700);
+  color: var(--color-text);
+
+  &::before {
+    content: counter(step);
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: rem(28px);
+    height: rem(28px);
+    border-radius: var(--radius-full);
+    background-color: var(--color-action-primary);
+    @include type('label-small');
+    color: var(--color-on-primary);
+  }
+}
+
+// Crida final: centrada i més estreta a escriptori
+.home-closing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+
+  @include from(md) {
+    width: 100%;
+    max-width: rem(720px);
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+.home-closing__actions {
+  @include from(md) {
+    flex-direction: row;
+    justify-content: center;
+
+    .btn {
+      width: auto;
+      min-width: rem(220px);
+    }
+  }
+}
+
+// ===== Amb sessió =====
+
+.home-personal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.home-more {
+  @include from(md) {
+    align-self: center;
+    width: auto;
+    min-width: rem(280px);
+  }
+}
+
+// Sol·licituds per revisar + crida a publicar: al costat a partir de tauleta
+.home-aside {
+  display: grid;
+  gap: var(--space-24);
+
+  @include from(md) {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+}
+
+.home-pending {
+  padding: var(--space-24);
+
+  p {
+    @include type('body-small');
+    color: var(--color-text-secondary);
+  }
+}
+
+.home-pending__title {
+  @include type('heading-small');
+}
