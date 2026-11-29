@@ -132,7 +132,8 @@ class CopyController extends Controller
      */
     public function destroy(Copy $copy): Response|JsonResponse
     {
-        if (! $copy->isEditable()) {
+        // També es pot eliminar si l'ha retirat l'administració (status 'retirat')
+        if (! $copy->isEditable() && $copy->status !== 'retirat') {
             return $this->conflict('No pots retirar un exemplar reservat, en préstec o cedit.');
         }
 

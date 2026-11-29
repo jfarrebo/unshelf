@@ -26,6 +26,7 @@ class BookResource extends JsonResource
             'is_featured' => $this->is_featured,
             'genre' => new GenreResource($this->whenLoaded('genre')),
             'available_copies_count' => $this->whenCounted('available_copies_count'),
+            'copies_count' => $this->whenCounted('copies'),   // administració: tots els exemplars de la fitxa
             'copies' => CopyResource::collection($this->whenLoaded('copies')),
         ];
     }

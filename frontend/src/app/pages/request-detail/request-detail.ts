@@ -116,9 +116,11 @@ export class RequestDetail {
       case 'acceptada':
         return "Acceptada: l'exemplar queda reservat";
       case 'rebutjada':
-        return event.is_automatic ? "Rebutjada automàticament: s'ha acceptat una altra sol·licitud" : 'Rebutjada';
+        // Automàtica: s'ha acceptat una altra sol·licitud, o el propietari o l'administració han retirat l'exemplar
+        return event.is_automatic ? "Rebutjada automàticament: l'exemplar ja no està disponible" : 'Rebutjada';
       case 'cancellada':
-        return 'Cancel·lada';
+        // L'única cancel·lació automàtica és la de l'administració en retirar un exemplar reservat
+        return event.is_automatic ? "Cancel·lada automàticament: l'administració ha retirat l'exemplar" : 'Cancel·lada';
       case 'en_prestec':
         return 'Entregat: comença el préstec';
       case 'finalitzada':

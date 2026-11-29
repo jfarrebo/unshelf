@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\BookController as AdminBookController;
+use App\Http\Controllers\Api\Admin\CopyController as AdminCopyController;
+use App\Http\Controllers\Api\Admin\SummaryController as AdminSummaryController;
+use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BookController;
 use App\Http\Controllers\Api\BookRequestActionController;
@@ -70,5 +74,28 @@ Route::middleware(['auth:sanctum', 'not.blocked'])->group(function () {
     Route::middleware('admin')->prefix('admin')->group(function () {
         // Ruta temporal per comprovar el control de rols (PAC 2)
         Route::get('/ping', fn () => response()->json(['message' => "Accés d'administració correcte."]));
+
+        // F7: panell, usuaris i moderació de llibres i exemplars
+        Route::get('/summary', AdminSummaryController::class);
+
+        Route::controller(AdminUserController::class)->group(function () {
+            Route::get('/users', 'index');
+            Route::post('/users/{user}/block', 'block');
+            Route::post('/users/{user}/unblock', 'unblock');
+        });
+
+        // Els llibres s'identifiquen per l'id: les rutes públiques fan servir el slug
+        Route::controller(AdminBookController::class)->group(function () {
+            Route::get('/books', 'index');
+            Route::get('/books/{book:id_book}', 'show');
+            Route::put('/books/{book:id_book}', 'update');
+            Route::patch('/books/{book:id_book}/featured', 'featured');
+        });
+
+        Route::controller(AdminCopyController::class)->group(function () {
+            Route::get('/copies', 'index');
+            Route::post('/copies/{copy}/remove', 'remove');
+            Route::post('/copies/{copy}/restore', 'restore');
+        });
     });
 });

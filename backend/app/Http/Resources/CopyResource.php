@@ -21,6 +21,9 @@ class CopyResource extends JsonResource
             'status' => $this->status,
             'photo_url' => $this->photo_path ? Storage::disk('public')->url($this->photo_path) : null,
             'notes' => $this->notes,
+            // Retirat per l'administració: el propietari veu quan i per què (null si no ho està)
+            'moderated_at' => $this->moderated_at,
+            'moderation_reason' => $this->moderation_reason,
             'created_at' => $this->created_at,
             'book' => new BookResource($this->whenLoaded('book')),
             'owner' => new PublicUserResource($this->whenLoaded('owner')),

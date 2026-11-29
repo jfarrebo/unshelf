@@ -43,6 +43,7 @@ class Copy extends Model
     {
         return [
             'max_loan_weeks' => 'integer',
+            'moderated_at' => 'datetime',
         ];
     }
 
