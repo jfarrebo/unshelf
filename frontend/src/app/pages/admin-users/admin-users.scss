@@ -1,0 +1,43 @@
+@use 'abstracts' as *;
+
+// «Mostrant 3 de 131 usuaris»
+.admin-users__count {
+  @include type('caption');
+  color: var(--color-text-secondary);
+}
+
+// Targeta d'usuari (Figma): avatar + nom i correu, etiquetes, motiu del bloqueig i acció
+.admin-user {
+  gap: var(--space-12);
+  padding: var(--space-16);
+}
+
+.admin-user__person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.admin-user__text {
+  min-width: 0; // perquè un correu llarg es pugui partir
+}
+
+.admin-user__name {
+  @include type('heading-small');
+}
+
+.admin-user__email {
+  @include type('body-small');
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.admin-user__meta {
+  @include type('caption');
+  color: var(--color-text-secondary);
+}
+
+// El botó queda a baix de tot, encara que la targeta del costat sigui més alta
+.admin-user__actions {
+  margin-top: auto;
+}

@@ -89,6 +89,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/admin/admin').then((m) => m.Admin),
   },
   {
+    path: 'admin/usuaris',
+    title: "Gestió d'usuaris · Administració · Unshelf",
+    canActivate: [authGuard, adminGuard],
+    loadComponent: () => import('./pages/admin-users/admin-users').then((m) => m.AdminUsers),
+  },
+  {
     path: '**',
     title: 'Pàgina no trobada · Unshelf',
     loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),

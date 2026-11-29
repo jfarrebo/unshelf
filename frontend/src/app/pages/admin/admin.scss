@@ -1,0 +1,111 @@
+@use 'abstracts' as *;
+
+// Data del resum (Figma «Resum · 1 de novembre de 2026»): petita, com un subtítol
+.admin-summary__title {
+  @include type('caption');
+  color: var(--color-text-secondary);
+}
+
+// Tres comptadors en fila
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.admin-stats__item {
+  gap: var(--space-4);
+}
+
+.admin-stats__value {
+  @include type('heading-large');
+  color: var(--color-action-primary);
+}
+
+.admin-stats__label {
+  @include type('caption');
+  color: var(--color-text-secondary);
+}
+
+// Àrees de gestió: una sota l'altra al mòbil, al costat a partir de tauleta
+.admin-areas {
+  display: grid;
+  gap: var(--space-16);
+  padding: 0;
+  list-style: none;
+
+  @include from(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// Icona · títol i descripció · fletxa; el resum a sota
+.admin-area {
+  position: relative; // per a l'enllaç estirat
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--space-16);
+  row-gap: var(--space-16);
+  padding: var(--space-24) var(--space-16) var(--space-16);
+
+  &:hover {
+    background-color: var(--color-selection);
+  }
+
+  // L'anell de focus de l'enllaç es dibuixa a tota la targeta
+  &:has(.admin-area__link:focus-visible) {
+    @include focus-ring;
+  }
+}
+
+.admin-area__icon {
+  width: rem(32px);
+  height: rem(32px);
+  color: var(--color-text);
+}
+
+.admin-area__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.admin-area__title {
+  @include type('heading-small');
+}
+
+// Enllaç estirat: el ::after cobreix tota la targeta (zona tàctil gran),
+// però el nom accessible de l'enllaç és només el títol
+.admin-area__link {
+  color: var(--color-text);
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-16);
+  }
+
+  &:focus-visible {
+    outline: none; // l'anell el dibuixa la targeta
+  }
+}
+
+.admin-area__description {
+  @include type('body-small');
+  color: var(--color-text-secondary);
+}
+
+.admin-area__chevron {
+  color: var(--color-text);
+}
+
+.admin-area__meta {
+  grid-column: 1 / -1;
+  @include type('caption');
+  color: var(--color-text-secondary);
+}

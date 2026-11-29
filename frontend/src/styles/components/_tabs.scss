@@ -33,3 +33,17 @@
     background-color: var(--color-selection);
   }
 }
+
+// Variant de filtres en píndola (Figma «Tots / Actius / Bloquejats» a l'administració).
+// També són enllaços amb aria-current; la seleccionada té fons blau fosc i vora (no només color).
+.tabs--pills .tabs__link {
+  border: 1px solid var(--color-focus);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+
+  &[aria-current='page'] {
+    border: 1px solid var(--color-action-primary-pressed);
+    background-color: var(--color-action-primary-pressed);
+    color: var(--color-on-primary);
+  }
+}

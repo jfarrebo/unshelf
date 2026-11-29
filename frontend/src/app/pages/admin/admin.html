@@ -1,0 +1,94 @@
+<div class="page">
+  <p>
+    <a routerLink="/perfil" class="back-link">
+      <span class="icon icon--sm icon--chevron-left" aria-hidden="true"></span>
+      Tornar al meu espai
+    </a>
+  </p>
+
+  <div class="page-header">
+    <p class="admin-eyebrow">
+      <span class="icon icon--sm icon--shield" aria-hidden="true"></span>
+      Administració · Només admins
+    </p>
+    <h1>Administració</h1>
+    <p>Cuida la comunitat i els llibres que compartim.</p>
+  </div>
+
+  @if (loading()) {
+    <p class="visually-hidden" role="status">Carregant el resum…</p>
+    <div class="stack" aria-hidden="true">
+      <span class="skeleton skeleton--box"></span>
+      <span class="skeleton skeleton--box"></span>
+      <span class="skeleton skeleton--box"></span>
+    </div>
+  } @else if (failed()) {
+    <div class="notice notice--error" role="alert">
+      <span class="icon icon--alert-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">No hem pogut carregar el resum</p>
+        <p>Comprova la connexió i torna a carregar la pàgina.</p>
+      </div>
+    </div>
+  } @else if (summary(); as s) {
+    <!-- Comptadors: el número primer, com a Figma; el lector de pantalla llegeix «6 Usuaris actius» -->
+    <section class="stack" aria-labelledby="summary-title">
+      <h2 id="summary-title" class="admin-summary__title">Resum · {{ today | date: 'longDate' }}</h2>
+      <ul class="admin-stats">
+        <li class="card admin-stats__item">
+          <span class="admin-stats__value">{{ s.users.active }}</span>
+          <span class="admin-stats__label">Usuaris actius</span>
+        </li>
+        <li class="card admin-stats__item">
+          <span class="admin-stats__value">{{ s.books.total }}</span>
+          <span class="admin-stats__label">Llibres</span>
+        </li>
+        <li class="card admin-stats__item">
+          <span class="admin-stats__value">{{ s.copies.total }}</span>
+          <span class="admin-stats__label">Exemplars</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Àrees de gestió: tota la targeta és clicable, però l'enllaç és només el títol -->
+    <section class="stack" aria-labelledby="areas-title">
+      <h2 id="areas-title">Àrees de gestió</h2>
+      <ul class="admin-areas">
+        <li class="card admin-area">
+          <span class="icon icon--user admin-area__icon" aria-hidden="true"></span>
+          <div class="admin-area__text">
+            <h3 class="admin-area__title">
+              <a routerLink="/admin/usuaris" class="admin-area__link">Usuaris</a>
+            </h3>
+            <p class="admin-area__description">Cerca i estat dels comptes</p>
+          </div>
+          <span class="icon icon--chevron-right admin-area__chevron" aria-hidden="true"></span>
+          <p class="admin-area__meta">
+            {{ plural(s.users.active, 'actiu', 'actius') }} ·
+            {{ plural(s.users.blocked, 'bloquejat', 'bloquejats') }} ·
+            {{ plural(s.users.admins, 'admin', 'admins') }}
+          </p>
+        </li>
+        <li class="card admin-area">
+          <span class="icon icon--book-open admin-area__icon" aria-hidden="true"></span>
+          <div class="admin-area__text">
+            <h3 class="admin-area__title">
+              <a routerLink="/admin/llibres" class="admin-area__link">Llibres i exemplars</a>
+            </h3>
+            <p class="admin-area__description">Fitxes, destacats i moderació</p>
+          </div>
+          <span class="icon icon--chevron-right admin-area__chevron" aria-hidden="true"></span>
+          <p class="admin-area__meta">
+            {{ plural(s.books.total, 'llibre', 'llibres') }} · {{ plural(s.copies.total, 'exemplar', 'exemplars') }}<br />
+            {{ plural(s.books.featured, 'destacat', 'destacats') }} a l'inici ·
+            {{ plural(s.copies.removed, 'exemplar retirat', 'exemplars retirats') }}
+          </p>
+        </li>
+      </ul>
+    </section>
+  }
+
+  <p class="admin-note">
+    Àrea restringida al rol d'administrador. Els bloquejos i les retirades es desen amb el motiu i la data.
+  </p>
+</div>

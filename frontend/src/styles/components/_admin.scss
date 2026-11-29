@@ -1,0 +1,18 @@
+@use '../abstracts' as *;
+
+// Elements comuns de les pàgines d'administració (Figma «Administració · …»)
+
+// «Administració · Només admins»: indica a quina zona som (escut + text)
+.admin-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  @include type('caption');
+  color: var(--color-action-primary);
+}
+
+// Nota al peu de la pàgina (àrea restringida)
+.admin-note {
+  @include type('caption');
+  color: var(--color-text-secondary);
+}

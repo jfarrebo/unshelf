@@ -37,3 +37,14 @@
   background-color: var(--color-info-bg);
   color: var(--color-info-text);
 }
+
+// Estat d'un compte o d'un exemplar a l'administració (Figma «Actiu» / «Bloquejat»)
+.badge--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.badge--error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+}
