@@ -16,3 +16,73 @@
   @include type('caption');
   color: var(--color-text-secondary);
 }
+
+// Cada pestanya de la moderació és un component: fa la mateixa separació que .page
+.admin-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+
+  @include from(md) {
+    gap: var(--space-32);
+  }
+}
+
+// «Mostrant 3 de 86 llibres»
+.admin-count {
+  @include type('caption');
+  color: var(--color-text-secondary);
+}
+
+// Targeta d'un llibre o d'un exemplar (Figma): portada + títol (enllaç a la fitxa pública) i
+// subtítol, etiquetes, dades i accions
+.admin-item {
+  gap: var(--space-12);
+  padding: var(--space-16);
+}
+
+.admin-item__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.admin-item__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.admin-item__title {
+  @include type('heading-small');
+}
+
+// Títol + fletxa: zona tàctil de 44 px d'alçada com a mínim
+.admin-item__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--touch-target);
+  color: var(--color-text);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.admin-item__subtitle {
+  @include type('body-small');
+  color: var(--color-text-secondary);
+}
+
+.admin-item__meta {
+  @include type('caption');
+  color: var(--color-text-secondary);
+}
+
+// Els botons queden a baix de tot, encara que la targeta del costat sigui més alta
+.admin-item__actions {
+  margin-top: auto;
+}

@@ -13,10 +13,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Params, Router, RouterLink } from '@angular/router';
 import { Subject, catchError, combineLatest, map, of, startWith, switchMap } from 'rxjs';
 import { Pagination } from '../../core/components/pagination/pagination';
+import { ReasonDialog } from '../../core/components/reason-dialog/reason-dialog';
 import { AdminUser, AdminUserList, UserFilter } from '../../core/models/admin';
 import { initials } from '../../core/models/labels';
 import { LoadState } from '../../core/models/load-state';
@@ -33,13 +33,14 @@ const FILTERS: { value: UserFilter; label: string; count: keyof AdminUserList['c
  * Gestió d'usuaris (Figma «Administració · Usuaris»). Ruta /admin/usuaris?q=…&filtre=…&pagina=….
  *
  * - Cerca per nom o correu i filtres; tot va a la URL (enrere i compartir funcionen).
- * - Bloquejar demana el motiu en un diàleg; desbloquejar és directe (es pot desfer).
+ * - Bloquejar demana el motiu en un diàleg (ReasonDialog, compartit amb la retirada d'exemplars);
+ *   desbloquejar és directe (es pot desfer).
  * - Després de cada acció es torna a carregar la llista: l'usuari pot sortir del filtre actual
  *   i els comptadors canvien. El focus va a la confirmació.
  */
 @Component({
   selector: 'app-admin-users',
-  imports: [RouterLink, DatePipe, ReactiveFormsModule, Pagination],
+  imports: [RouterLink, DatePipe, Pagination, ReasonDialog],
   templateUrl: './admin-users.html',
   styleUrl: './admin-users.scss',
 })
@@ -99,14 +100,8 @@ export class AdminUsers {
   private readonly resultsTitle = viewChild<ElementRef<HTMLElement>>('resultsTitle');
 
   // --- Bloquejar (diàleg amb el motiu) ---
-  private readonly blockDialog = viewChild<ElementRef<HTMLDialogElement>>('blockDialog');
+  private readonly blockDialog = viewChild.required(ReasonDialog);
   protected readonly blocking = signal<AdminUser | null>(null);
-  protected readonly reason = new FormControl('', {
-    nonNullable: true,
-    validators: [Validators.required, Validators.maxLength(255)],
-  });
-  protected readonly reasonError = signal<string | null>(null);
-  protected readonly dialogError = signal<string | null>(null);
   protected readonly saving = signal(false);
   /** Usuari que s'està desbloquejant (per desactivar-ne el botó). */
   protected readonly unblockingId = signal<number | null>(null);
@@ -133,49 +128,29 @@ export class AdminUsers {
 
   protected openBlock(user: AdminUser): void {
     this.blocking.set(user);
-    this.reason.reset();
-    this.reasonError.set(null);
-    this.dialogError.set(null);
-    this.blockDialog()?.nativeElement.showModal();
+    this.blockDialog().open();
   }
 
-  protected closeBlock(): void {
-    this.blockDialog()?.nativeElement.close();
-  }
-
-  protected showReasonError(): boolean {
-    return (this.reason.invalid && this.reason.touched) || !!this.reasonError();
-  }
-
-  protected block(): void {
+  /** El diàleg ja ha validat el motiu. */
+  protected block(reason: string): void {
     const user = this.blocking();
-    if (!user || this.saving()) {
+    if (!user) {
       return;
     }
-    this.reasonError.set(null);
-    this.dialogError.set(null);
-    this.reason.markAsTouched();
-    if (this.reason.invalid || !this.reason.value.trim()) {
-      this.reason.setErrors({ required: true });
-      this.focusAfterRender('#block-reason');
-      return;
-    }
-
     this.saving.set(true);
-    this.admin.blockUser(user.id_user, this.reason.value.trim()).subscribe({
+    this.admin.blockUser(user.id_user, reason).subscribe({
       next: (updated) => {
         this.saving.set(false);
-        this.closeBlock();
+        this.blockDialog().close();
         this.done(`Has bloquejat ${updated.name}. S'han tancat totes les seves sessions.`);
       },
       error: (e: HttpErrorResponse) => {
         this.saving.set(false);
         if (e.status === 422 && e.error?.errors?.reason) {
-          this.reasonError.set(e.error.errors.reason[0]);
-          this.focusAfterRender('#block-reason');
+          this.blockDialog().showFieldError(e.error.errors.reason[0]);
         } else {
           // 409: és un administrador o ja estava bloquejat (l'API explica el motiu)
-          this.dialogError.set(e.error?.message ?? "No s'ha pogut bloquejar l'usuari. Torna-ho a provar.");
+          this.blockDialog().showError(e.error?.message ?? "No s'ha pogut bloquejar l'usuari. Torna-ho a provar.");
         }
       },
     });
@@ -206,9 +181,5 @@ export class AdminUsers {
     this.reload$.next();
     // El botó que s'ha fet servir pot desaparèixer (l'usuari surt del filtre): el focus va a la confirmació
     afterNextRender(() => this.notice()?.nativeElement.focus(), { injector: this.injector });
-  }
-
-  private focusAfterRender(selector: string): void {
-    afterNextRender(() => document.querySelector<HTMLElement>(selector)?.focus(), { injector: this.injector });
   }
 }

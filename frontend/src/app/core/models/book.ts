@@ -47,6 +47,9 @@ export interface Copy {
   /** Només a les respostes dels exemplars propis (publicar, editar, els meus exemplars). */
   book?: Book;
   pending_requests_count?: number;
+  /** Retirat per l'administració: quan i per què (null si no ho està). */
+  moderated_at?: string | null;
+  moderation_reason?: string | null;
 }
 
 export interface Book {
@@ -61,6 +64,8 @@ export interface Book {
   is_featured: boolean;
   genre?: Genre | null;
   available_copies_count?: number;
+  /** Tots els exemplars de la fitxa (només a l'administració). */
+  copies_count?: number;
   copies?: Copy[];
 }
 

@@ -1,0 +1,143 @@
+<!-- Cerca: el text va a la URL (?q=) -->
+<form class="search-field" role="search" (submit)="search($event, searchInput.value)">
+  <label for="admin-book-search" class="visually-hidden">Cerca llibres per títol, autoria o ISBN</label>
+  <span class="icon icon--sm icon--search" aria-hidden="true"></span>
+  <input #searchInput id="admin-book-search" class="field__control" type="search" name="q"
+         placeholder="Títol, autoria o ISBN" [value]="query()" />
+</form>
+
+<nav aria-label="Filtra els llibres">
+  <ul class="tabs tabs--pills">
+    @for (f of filters; track f.value) {
+      <li>
+        <a class="tabs__link" routerLink="/admin/llibres" [queryParams]="params({ filtre: f.value || null })"
+           [attr.aria-current]="filter() === f.value ? 'page' : null">
+          {{ f.label }} ({{ counts()[f.count] }})
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
+
+<!-- Confirmació de l'última acció; rep el focus perquè el llibre pot haver canviat de lloc -->
+<div role="status">
+  @if (lastAction()) {
+    <div #notice class="notice notice--success" tabindex="-1">
+      <span class="icon icon--check-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">{{ lastAction() }}</p>
+      </div>
+    </div>
+  }
+</div>
+@if (actionError()) {
+  <div class="notice notice--error" role="alert">
+    <span class="icon icon--alert-circle" aria-hidden="true"></span>
+    <div class="notice__content">
+      <p>{{ actionError() }}</p>
+    </div>
+  </div>
+}
+
+@if (loading()) {
+  <p class="visually-hidden" role="status">Carregant els llibres…</p>
+  <ul class="card-grid" aria-hidden="true">
+    @for (item of [1, 2, 3]; track item) {
+      <li>
+        <div class="card">
+          <span class="skeleton skeleton--title"></span>
+          <span class="skeleton skeleton--short"></span>
+          <span class="skeleton skeleton--button"></span>
+        </div>
+      </li>
+    }
+  </ul>
+} @else if (failed() && !list()) {
+  <div class="notice notice--error" role="alert">
+    <span class="icon icon--alert-circle" aria-hidden="true"></span>
+    <div class="notice__content">
+      <p class="notice__title">No hem pogut carregar els llibres</p>
+      <p>Comprova la connexió i torna-ho a provar.</p>
+    </div>
+    <button type="button" class="btn btn--tertiary" (click)="retry()">Torna-ho a provar</button>
+  </div>
+} @else if (list(); as page) {
+  <section class="stack" aria-labelledby="books-results-title">
+    <h2 id="books-results-title" #resultsTitle tabindex="-1" class="visually-hidden">Llibres</h2>
+    <p class="admin-count" role="status">
+      @if (page.meta.total === 0) {
+        @if (query()) {
+          Cap llibre coincideix amb «{{ query() }}».
+        } @else if (filter() === 'destacats') {
+          Encara no hi ha cap llibre destacat.
+        } @else {
+          Encara no hi ha cap llibre.
+        }
+      } @else {
+        Mostrant {{ books().length }} de {{ page.meta.total }} {{ page.meta.total === 1 ? 'llibre' : 'llibres' }}
+        · {{ counts().destacats }} {{ counts().destacats === 1 ? 'destacat' : 'destacats' }} a l'inici
+      }
+    </p>
+
+    @if (books().length) {
+      <ul class="card-grid">
+        @for (book of books(); track book.id_book) {
+          <li>
+            <article class="card admin-item" [attr.aria-labelledby]="'book-' + book.id_book">
+              <div class="admin-item__head">
+                <app-book-cover [src]="book.cover_url" />
+                <div class="admin-item__text">
+                  <!-- La fletxa obre la fitxa pública del llibre -->
+                  <h3 class="admin-item__title" [id]="'book-' + book.id_book">
+                    <a [routerLink]="['/llibres', book.slug]" class="admin-item__link">
+                      {{ book.title }}<span class="visually-hidden"> (fitxa pública)</span>
+                      <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
+                    </a>
+                  </h3>
+                  <p class="admin-item__subtitle">{{ book.author }}</p>
+                </div>
+              </div>
+
+              <ul class="badges">
+                <li>
+                  <span class="badge" [class.badge--info]="book.is_featured" [class.badge--secondary]="!book.is_featured">
+                    {{ book.is_featured ? "Destacat a l'inici" : 'No destacat' }}
+                  </span>
+                </li>
+              </ul>
+
+              <p class="admin-item__meta">
+                {{ book.copies_count ?? 0 }} {{ book.copies_count === 1 ? 'exemplar' : 'exemplars' }}
+                · {{ languageLabels[book.language] }}
+                @if (book.genre; as genre) {
+                  · {{ genre.name }}
+                }
+              </p>
+
+              <div class="admin-item__actions actions">
+                <a class="btn btn--secondary btn--block" [routerLink]="['/admin/llibres', book.id_book, 'editar']">
+                  Edita la fitxa <span class="visually-hidden">de «{{ book.title }}»</span>
+                </a>
+                <button type="button" class="btn btn--secondary btn--block"
+                        [disabled]="busyId() === book.id_book" [attr.aria-busy]="busyId() === book.id_book"
+                        (click)="toggleFeatured(book)">
+                  @if (busyId() === book.id_book) {
+                    Desant…
+                  } @else {
+                    {{ book.is_featured ? "Treu dels destacats de l'inici" : "Destaca a l'inici" }}
+                    <span class="visually-hidden">«{{ book.title }}»</span>
+                  }
+                </button>
+              </div>
+            </article>
+          </li>
+        }
+      </ul>
+
+      @if (page.meta.last_page > 1) {
+        <app-pagination [current]="page.meta.current_page" [last]="page.meta.last_page"
+                        [paramsFor]="paramsForPage" (pageChange)="onPageChange()" />
+      }
+    }
+  </section>
+}

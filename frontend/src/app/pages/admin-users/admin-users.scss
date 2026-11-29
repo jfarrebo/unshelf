@@ -1,11 +1,5 @@
 @use 'abstracts' as *;
 
-// «Mostrant 3 de 131 usuaris»
-.admin-users__count {
-  @include type('caption');
-  color: var(--color-text-secondary);
-}
-
 // Targeta d'usuari (Figma): avatar + nom i correu, etiquetes, motiu del bloqueig i acció
 .admin-user {
   gap: var(--space-12);

@@ -1,0 +1,176 @@
+<div class="page">
+  <p>
+    <a routerLink="/admin/llibres" class="back-link">
+      <span class="icon icon--sm icon--chevron-left" aria-hidden="true"></span>
+      Tornar a moderació
+    </a>
+  </p>
+
+  <div class="page-header">
+    <p class="admin-eyebrow">
+      <span class="icon icon--sm icon--shield" aria-hidden="true"></span>
+      Administració · Només admins
+    </p>
+    <h1>Edita la fitxa</h1>
+    <p>Corregeix les dades compartides d'aquest llibre.</p>
+  </div>
+
+  @if (loading()) {
+    <p class="visually-hidden" role="status">Carregant la fitxa…</p>
+    <div class="stack" aria-hidden="true">
+      <span class="skeleton skeleton--title"></span>
+      <span class="skeleton skeleton--box"></span>
+      <span class="skeleton skeleton--box"></span>
+    </div>
+  } @else if (notFound()) {
+    <div class="notice notice--error" role="alert">
+      <span class="icon icon--alert-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">No hem trobat aquest llibre</p>
+        <p>Torna a la llista i cerca'l de nou.</p>
+      </div>
+    </div>
+  } @else if (failed()) {
+    <div class="notice notice--error" role="alert">
+      <span class="icon icon--alert-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">No hem pogut carregar la fitxa</p>
+        <p>Comprova la connexió i torna a carregar la pàgina.</p>
+      </div>
+    </div>
+  } @else if (book(); as current) {
+    <form class="form-page" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <p class="form__required-note">
+        <a [routerLink]="['/llibres', current.slug]">{{ current.title }}</a>
+        · {{ current.copies_count ?? 0 }} {{ current.copies_count === 1 ? 'exemplar vinculat' : 'exemplars vinculats' }}<br />
+        * Camps obligatoris
+      </p>
+
+      <section class="form-section" aria-labelledby="book-data-title">
+        <div class="form-section__intro">
+          <h2 id="book-data-title">Dades del llibre</h2>
+          <p>Les veu tothom a la fitxa pública i als resultats del catàleg.</p>
+        </div>
+
+        <div class="form-section__fields">
+          <div class="field">
+            <label class="field__label" for="title">Títol <span aria-hidden="true">*</span></label>
+            <input class="field__control" id="title" type="text" formControlName="title" required
+                   [attr.aria-invalid]="showError('title')" aria-describedby="title-error" />
+            @if (showError('title')) {
+              <p class="field__error" id="title-error">{{ serverError('title') ?? 'Introdueix el títol.' }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="author">Autoria <span aria-hidden="true">*</span></label>
+            <input class="field__control" id="author" type="text" formControlName="author" required
+                   [attr.aria-invalid]="showError('author')" aria-describedby="author-error" />
+            @if (showError('author')) {
+              <p class="field__error" id="author-error">{{ serverError('author') ?? "Introdueix l'autor o autora." }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="isbn">ISBN (opcional)</label>
+            <input class="field__control" id="isbn" type="text" inputmode="numeric" autocomplete="off" formControlName="isbn"
+                   [attr.aria-invalid]="showError('isbn')" aria-describedby="isbn-help isbn-error" />
+            <p class="field__help" id="isbn-help">10 o 13 xifres, amb guions o sense.</p>
+            @if (showError('isbn')) {
+              <p class="field__error" id="isbn-error">{{ serverError('isbn') ?? 'Introdueix un ISBN de 10 o 13 xifres.' }}</p>
+            }
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="genre">Gènere <span aria-hidden="true">*</span></label>
+              <select class="select select--block" id="genre" formControlName="id_genre" required
+                      [attr.aria-invalid]="showError('id_genre')" aria-describedby="genre-error">
+                <option [ngValue]="null" disabled>Selecciona un gènere</option>
+                @for (genre of genres(); track genre.id_genre) {
+                  <option [ngValue]="genre.id_genre">{{ genre.name }}</option>
+                }
+              </select>
+              @if (showError('id_genre')) {
+                <p class="field__error" id="genre-error">{{ serverError('id_genre') ?? 'Tria el gènere del llibre.' }}</p>
+              }
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="language">Idioma <span aria-hidden="true">*</span></label>
+              <select class="select select--block" id="language" formControlName="language" required
+                      [attr.aria-invalid]="showError('language')" aria-describedby="language-error">
+                <option [ngValue]="null" disabled>Selecciona un idioma</option>
+                @for (option of languageOptions; track option[0]) {
+                  <option [ngValue]="option[0]">{{ option[1] }}</option>
+                }
+              </select>
+              @if (showError('language')) {
+                <p class="field__error" id="language-error">{{ serverError('language') ?? "Tria l'idioma del llibre." }}</p>
+              }
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="synopsis">Sinopsi (opcional)</label>
+            <textarea class="field__control" id="synopsis" rows="5" formControlName="synopsis" maxlength="2000"
+                      [attr.aria-invalid]="showError('synopsis')" aria-describedby="synopsis-error"></textarea>
+            @if (showError('synopsis')) {
+              <p class="field__error" id="synopsis-error">
+                {{ serverError('synopsis') ?? 'La sinopsi pot tenir com a màxim 2.000 caràcters.' }}
+              </p>
+            }
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" formControlName="is_featured" />
+            <span>Destaca aquest llibre a l'inici</span>
+          </label>
+
+          <div class="notice notice--info">
+            <span class="icon icon--info" aria-hidden="true"></span>
+            <div class="notice__content">
+              <p class="notice__title">Una fitxa compartida</p>
+              <p>
+                Els canvis s'aplicaran
+                {{ current.copies_count === 1 ? "a l'exemplar vinculat" : 'als ' + (current.copies_count ?? 0) + ' exemplars vinculats' }}.
+                No es modificaran les dades de cada propietari.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-page__footer">
+        <!-- Resultat de desar: s'anuncia sense moure el focus -->
+        <div role="status">
+          @if (saved()) {
+            <div class="notice notice--success">
+              <span class="icon icon--check-circle" aria-hidden="true"></span>
+              <div class="notice__content">
+                <p class="notice__title">S'han desat els canvis</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        @if (error()) {
+          <div class="notice notice--error" role="alert">
+            <span class="icon icon--alert-circle" aria-hidden="true"></span>
+            <div class="notice__content">
+              <p class="notice__title">No s'ha pogut completar l'acció</p>
+              <p>{{ error() }}</p>
+            </div>
+          </div>
+        }
+
+        <div class="actions">
+          <button class="btn btn--primary btn--block" type="submit" [disabled]="saving()" [attr.aria-busy]="saving()">
+            {{ saving() ? 'Desant…' : 'Desa els canvis' }}
+          </button>
+          <a class="btn btn--tertiary btn--block" routerLink="/admin/llibres">Cancel·la i torna als llibres</a>
+        </div>
+      </div>
+    </form>
+  }
+</div>

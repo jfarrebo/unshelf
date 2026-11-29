@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, Injector, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { BookCover } from '../../core/components/book-cover/book-cover';
@@ -12,21 +12,12 @@ import { LANGUAGE_LABELS } from '../../core/models/labels';
 import { AuthService } from '../../core/services/auth.service';
 import { CatalogService } from '../../core/services/catalog.service';
 import { CopyService, NewBookData, PublishData } from '../../core/services/copy.service';
+import { isbnValidator, normalizeIsbn } from '../../core/validators/isbn';
 
 /** D'on surten les dades del llibre: encara cap, trobat per ISBN o escrites a mà. */
 type BookSource = 'none' | 'found' | 'manual';
 type LookupStatus = 'idle' | 'searching' | 'not-found' | 'error';
 type BookField = 'title' | 'author' | 'language' | 'id_genre' | 'synopsis';
-
-/** ISBN-10 o ISBN-13, sense guions ni espais (com el normalitza l'API). */
-function normalizeIsbn(value: string): string {
-  return value.replace(/[^0-9Xx]/g, '').toUpperCase();
-}
-
-function isbnValidator(control: AbstractControl<string>): ValidationErrors | null {
-  const isbn = normalizeIsbn(control.value ?? '');
-  return isbn === '' || /^(\d{9}[\dX]|\d{13})$/.test(isbn) ? null : { isbn: true };
-}
 
 /**
  * Publica un llibre (Figma «Llibres · Publica un llibre · Cerca ISBN»).

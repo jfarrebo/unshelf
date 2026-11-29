@@ -1,0 +1,50 @@
+<div class="page">
+  <p>
+    <a routerLink="/admin" class="back-link">
+      <span class="icon icon--sm icon--chevron-left" aria-hidden="true"></span>
+      Tornar a administració
+    </a>
+  </p>
+
+  <div class="page-header">
+    <p class="admin-eyebrow">
+      <span class="icon icon--sm icon--shield" aria-hidden="true"></span>
+      Administració · Només admins
+    </p>
+    <h1>Moderació</h1>
+    <p>
+      {{ tab() === 'exemplars'
+        ? 'Revisa la visibilitat de cada exemplar.'
+        : "Revisa les fitxes i tria els llibres destacats de l'inici." }}
+    </p>
+  </div>
+
+  <!-- Pestanyes: enllaços (cada una és una URL); en canviar, es comença de zero (sense cerca ni filtre) -->
+  <nav aria-label="Què vols moderar">
+    <ul class="tabs">
+      <li>
+        <a class="tabs__link" routerLink="/admin/llibres" [attr.aria-current]="tab() === 'llibres' ? 'page' : null">
+          Llibres
+          @if (summary(); as s) {
+            ({{ s.books.total }})
+          }
+        </a>
+      </li>
+      <li>
+        <a class="tabs__link" routerLink="/admin/llibres" [queryParams]="{ pestanya: 'exemplars' }"
+           [attr.aria-current]="tab() === 'exemplars' ? 'page' : null">
+          Exemplars
+          @if (summary(); as s) {
+            ({{ s.copies.total }})
+          }
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  @if (tab() === 'exemplars') {
+    <app-copies-tab [q]="q()" [filtre]="filtre()" [pagina]="pagina()" />
+  } @else {
+    <app-books-tab [q]="q()" [filtre]="filtre()" [pagina]="pagina()" />
+  }
+</div>

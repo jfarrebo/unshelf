@@ -82,7 +82,7 @@
     <section class="stack" aria-labelledby="results-title">
       <h2 id="results-title" #resultsTitle tabindex="-1" class="visually-hidden">Usuaris</h2>
       <!-- S'anuncia en canviar la cerca o el filtre -->
-      <p class="admin-users__count" role="status">
+      <p class="admin-count" role="status">
         @if (page.meta.total === 0) {
           @if (query()) {
             Cap usuari coincideix amb «{{ query() }}».
@@ -167,51 +167,11 @@
   </p>
 
   <!-- Bloquejar: cal indicar el motiu -->
-  <dialog #blockDialog class="sheet" aria-labelledby="block-title" aria-describedby="block-description">
-    <form class="sheet__form" (submit)="$event.preventDefault(); block()" novalidate>
-      <div class="sheet__header">
-        <div class="sheet__title-row">
-          <h2 id="block-title">Bloqueja l'usuari</h2>
-          <button type="button" class="icon-button" (click)="closeBlock()">
-            <span class="icon icon--x" aria-hidden="true"></span>
-            <span class="visually-hidden">Tanca</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="sheet__body">
-        <p id="block-description">
-          <strong>{{ blocking()?.name }}</strong> no podrà iniciar la sessió, es tancaran les sessions que tingui obertes
-          i els seus exemplars deixaran de sortir al catàleg.
-        </p>
-
-        <div class="field">
-          <label class="field__label" for="block-reason">Motiu</label>
-          <textarea id="block-reason" class="field__control" rows="3" maxlength="255" required
-                    [formControl]="reason" [attr.aria-invalid]="showReasonError()"
-                    aria-describedby="block-reason-help block-reason-error"></textarea>
-          <p class="field__help" id="block-reason-help">Es desa amb la data. Màxim 255 caràcters.</p>
-          @if (showReasonError()) {
-            <p class="field__error" id="block-reason-error">{{ reasonError() ?? 'Escriu el motiu.' }}</p>
-          }
-        </div>
-
-        @if (dialogError()) {
-          <div class="notice notice--error" role="alert">
-            <span class="icon icon--alert-circle" aria-hidden="true"></span>
-            <div class="notice__content">
-              <p>{{ dialogError() }}</p>
-            </div>
-          </div>
-        }
-      </div>
-
-      <div class="sheet__footer actions">
-        <button type="submit" class="btn btn--destructive btn--block" [disabled]="saving()" [attr.aria-busy]="saving()">
-          {{ saving() ? 'Bloquejant…' : "Bloqueja l'usuari" }}
-        </button>
-        <button type="button" class="btn btn--tertiary btn--block" (click)="closeBlock()">Cancel·la</button>
-      </div>
-    </form>
-  </dialog>
+  <app-reason-dialog heading="Bloqueja l'usuari" confirmLabel="Bloqueja l'usuari" busyLabel="Bloquejant…"
+                     [saving]="saving()" (confirmed)="block($event)">
+    <p>
+      <strong>{{ blocking()?.name }}</strong> no podrà iniciar la sessió, es tancaran les sessions que tingui obertes
+      i els seus exemplars deixaran de sortir al catàleg.
+    </p>
+  </app-reason-dialog>
 </div>

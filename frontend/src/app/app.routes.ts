@@ -95,6 +95,20 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/admin-users/admin-users').then((m) => m.AdminUsers),
   },
   {
+    // Pestanyes Llibres i Exemplars (?pestanya=exemplars)
+    path: 'admin/llibres',
+    title: 'Moderació · Administració · Unshelf',
+    canActivate: [authGuard, adminGuard],
+    loadComponent: () => import('./pages/admin-moderation/admin-moderation').then((m) => m.AdminModeration),
+  },
+  {
+    // El títol definitiu (amb el nom del llibre) el posa la pàgina en carregar la fitxa
+    path: 'admin/llibres/:id/editar',
+    title: 'Edita la fitxa · Administració · Unshelf',
+    canActivate: [authGuard, adminGuard],
+    loadComponent: () => import('./pages/admin-book-edit/admin-book-edit').then((m) => m.AdminBookEdit),
+  },
+  {
     path: '**',
     title: 'Pàgina no trobada · Unshelf',
     loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),

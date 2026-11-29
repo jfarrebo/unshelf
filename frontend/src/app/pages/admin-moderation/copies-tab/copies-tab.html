@@ -1,0 +1,167 @@
+<!-- Cerca: el text va a la URL (?q=) -->
+<form class="search-field" role="search" (submit)="search($event, searchInput.value)">
+  <label for="admin-copy-search" class="visually-hidden">Cerca exemplars pel títol, el propietari o la referència</label>
+  <span class="icon icon--sm icon--search" aria-hidden="true"></span>
+  <input #searchInput id="admin-copy-search" class="field__control" type="search" name="q"
+         placeholder="Títol, propietari o referència" [value]="query()" />
+</form>
+
+<nav aria-label="Filtra els exemplars">
+  <ul class="tabs tabs--pills">
+    @for (f of filters; track f.value) {
+      <li>
+        <a class="tabs__link" routerLink="/admin/llibres" [queryParams]="params({ filtre: f.value || null })"
+           [attr.aria-current]="filter() === f.value ? 'page' : null">
+          {{ f.label }} ({{ counts()[f.count] }})
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
+
+<!-- Confirmació de l'última acció; rep el focus perquè el botó pot haver desaparegut -->
+<div role="status">
+  @if (lastAction()) {
+    <div #notice class="notice notice--success" tabindex="-1">
+      <span class="icon icon--check-circle" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">{{ lastAction() }}</p>
+      </div>
+    </div>
+  }
+</div>
+@if (actionError()) {
+  <div class="notice notice--error" role="alert">
+    <span class="icon icon--alert-circle" aria-hidden="true"></span>
+    <div class="notice__content">
+      <p>{{ actionError() }}</p>
+    </div>
+  </div>
+}
+
+@if (loading()) {
+  <p class="visually-hidden" role="status">Carregant els exemplars…</p>
+  <ul class="card-grid" aria-hidden="true">
+    @for (item of [1, 2, 3]; track item) {
+      <li>
+        <div class="card">
+          <span class="skeleton skeleton--title"></span>
+          <span class="skeleton skeleton--short"></span>
+          <span class="skeleton skeleton--button"></span>
+        </div>
+      </li>
+    }
+  </ul>
+} @else if (failed() && !list()) {
+  <div class="notice notice--error" role="alert">
+    <span class="icon icon--alert-circle" aria-hidden="true"></span>
+    <div class="notice__content">
+      <p class="notice__title">No hem pogut carregar els exemplars</p>
+      <p>Comprova la connexió i torna-ho a provar.</p>
+    </div>
+    <button type="button" class="btn btn--tertiary" (click)="retry()">Torna-ho a provar</button>
+  </div>
+} @else if (list(); as page) {
+  <section class="stack" aria-labelledby="copies-results-title">
+    <h2 id="copies-results-title" #resultsTitle tabindex="-1" class="visually-hidden">Exemplars</h2>
+    <p class="admin-count" role="status">
+      @if (page.meta.total === 0) {
+        @if (query()) {
+          Cap exemplar coincideix amb «{{ query() }}».
+        } @else if (filter() === 'retirats') {
+          No hi ha cap exemplar retirat.
+        } @else {
+          Encara no hi ha cap exemplar.
+        }
+      } @else {
+        Mostrant {{ copies().length }} de {{ page.meta.total }} {{ page.meta.total === 1 ? 'exemplar' : 'exemplars' }}
+      }
+    </p>
+
+    @if (copies().length) {
+      <ul class="card-grid">
+        @for (copy of copies(); track copy.id_copy) {
+          <li>
+            <article class="card admin-item" [attr.aria-labelledby]="'copy-' + copy.id_copy">
+              <div class="admin-item__head">
+                <app-book-cover [src]="copy.photo_url ?? copy.book?.cover_url ?? null" />
+                <div class="admin-item__text">
+                  <!-- La fletxa obre la fitxa pública del llibre -->
+                  <h3 class="admin-item__title" [id]="'copy-' + copy.id_copy">
+                    @if (copy.book; as book) {
+                      <a [routerLink]="['/llibres', book.slug]" class="admin-item__link">
+                        {{ book.title }}<span class="visually-hidden"> (fitxa pública)</span>
+                        <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
+                      </a>
+                    }
+                  </h3>
+                  <p class="admin-item__subtitle">{{ copy.owner?.name }} · {{ copy.owner?.city }}</p>
+                </div>
+              </div>
+
+              <ul class="badges">
+                <li><span class="badge" [class]="statusTone(copy.status)">{{ statusLabels[copy.status] }}</span></li>
+              </ul>
+
+              <p class="admin-item__meta">{{ reference(copy.id_copy) }} · {{ modeLabels[copy.mode] }}</p>
+              @if (copy.status === 'retirat') {
+                <p class="admin-item__meta">
+                  Retirat el {{ copy.moderated_at | date: 'dd/MM/yyyy' }} · {{ copy.moderation_reason }}
+                </p>
+              }
+
+              <div class="admin-item__actions">
+                @if (copy.status === 'retirat') {
+                  <button type="button" class="btn btn--secondary btn--block"
+                          [disabled]="restoringId() === copy.id_copy" [attr.aria-busy]="restoringId() === copy.id_copy"
+                          (click)="restore(copy)">
+                    {{ restoringId() === copy.id_copy ? 'Restaurant…' : "Restaura l'exemplar" }}
+                    <span class="visually-hidden">{{ reference(copy.id_copy) }}</span>
+                  </button>
+                } @else if (canRemove(copy)) {
+                  <button type="button" class="btn btn--destructive btn--block" (click)="openRemove(copy)">
+                    Retira l'exemplar <span class="visually-hidden">{{ reference(copy.id_copy) }}</span>
+                  </button>
+                } @else if (copy.status === 'en_prestec') {
+                  <p class="admin-item__meta">En préstec: no es pot retirar fins que el lector el retorni.</p>
+                } @else {
+                  <p class="admin-item__meta">Cedit: ja no és al catàleg.</p>
+                }
+              </div>
+            </article>
+          </li>
+        }
+      </ul>
+
+      @if (page.meta.last_page > 1) {
+        <app-pagination [current]="page.meta.current_page" [last]="page.meta.last_page"
+                        [paramsFor]="paramsForPage" (pageChange)="onPageChange()" />
+      }
+    }
+  </section>
+}
+
+<!-- Avís de Figma -->
+<div class="notice notice--info">
+  <span class="icon icon--info" aria-hidden="true"></span>
+  <div class="notice__content">
+    <p class="notice__title">Retirar no és eliminar</p>
+    <p>L'exemplar deixa de ser visible al catàleg. El pots restaurar quan s'hagi resolt el motiu.</p>
+  </div>
+</div>
+
+<!-- Retirar: cal indicar el motiu -->
+<app-reason-dialog heading="Retira l'exemplar" confirmLabel="Retira l'exemplar" busyLabel="Retirant…"
+                   [saving]="saving()" (confirmed)="remove($event)">
+  @if (removing(); as copy) {
+    <p>
+      <strong>{{ copy.book?.title }}</strong> ({{ reference(copy.id_copy) }}, de {{ copy.owner?.name }})
+      deixarà de sortir al catàleg. El propietari veurà el motiu.
+    </p>
+    @if (copy.status === 'reservat') {
+      <p>Està reservat: la reserva es cancel·larà i el lector ho veurà a la sol·licitud.</p>
+    } @else {
+      <p>Si té sol·licituds pendents, es rebutjaran automàticament.</p>
+    }
+  }
+</app-reason-dialog>
