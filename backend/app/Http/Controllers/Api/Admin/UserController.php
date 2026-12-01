@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\ChangeRoleRequest;
 use App\Http\Requests\Admin\ListUsersRequest;
 use App\Http\Requests\Admin\ModerationReasonRequest;
 use App\Http\Resources\AdminUserResource;
@@ -12,7 +13,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 /**
- * Gestió d'usuaris (Figma «Administració · Usuaris»): cercar, bloquejar i desbloquejar.
+ * Gestió d'usuaris (Figma «Administració · Usuaris»): cercar, bloquejar, desbloquejar i canviar el rol.
  */
 class UserController extends Controller
 {
@@ -80,6 +81,33 @@ class UserController extends Controller
         $user->is_blocked = false;
         $user->blocked_at = null;
         $user->block_reason = null;
+        $user->save();
+
+        return new AdminUserResource($user->loadCount('copies'));
+    }
+
+    /**
+     * POST /api/admin/users/{user}/role – fer administrador o tornar a usuari (F7.02).
+     * - No es pot canviar el rol propi: així sempre queda almenys un administrador.
+     * - Un compte bloquejat no pot ser administrador (cal desbloquejar-lo abans).
+     * El middleware admin comprova el rol a cada petició: el canvi té efecte de seguida, sense tancar sessions.
+     */
+    public function role(ChangeRoleRequest $request, User $user): AdminUserResource|JsonResponse
+    {
+        $role = $request->validated('role');
+
+        if ($user->is($request->user())) {
+            return $this->conflict('No pots canviar el teu propi rol.');
+        }
+        if ($user->role === $role) {
+            return $this->conflict($role === 'admin' ? 'Aquest usuari ja és administrador.' : 'Aquest usuari ja no és administrador.');
+        }
+        if ($role === 'admin' && $user->is_blocked) {
+            return $this->conflict("Desbloqueja el compte abans de fer-lo administrador.");
+        }
+
+        // Camp fora de $fillable (només el canvia l'administració): s'assigna explícitament
+        $user->role = $role;
         $user->save();
 
         return new AdminUserResource($user->loadCount('copies'));

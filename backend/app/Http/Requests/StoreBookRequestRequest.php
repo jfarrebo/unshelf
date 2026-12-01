@@ -30,7 +30,7 @@ class StoreBookRequestRequest extends FormRequest
         return [
             'id_copy' => ['required', 'integer', Rule::exists('copies', 'id_copy')->whereNull('deleted_at')],
             'loan_weeks' => ['nullable', 'integer', Rule::in([2, 4, 8])],
-            'message' => ['required', 'string', 'max:1000'],
+            'message' => ['nullable', 'string', 'max:1000'], // opcional: també es pot escriure després pel xat
         ];
     }
 

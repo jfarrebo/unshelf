@@ -21,6 +21,7 @@ import { AdminUser, AdminUserList, UserFilter } from '../../core/models/admin';
 import { initials } from '../../core/models/labels';
 import { LoadState } from '../../core/models/load-state';
 import { AdminService } from '../../core/services/admin.service';
+import { AuthService } from '../../core/services/auth.service';
 import { queryParam } from '../../core/utils/query-param';
 
 /** Filtres en píndola (Figma «Tots / Actius / Bloquejats»). */
@@ -36,6 +37,8 @@ const FILTERS: { value: UserFilter; label: string; count: keyof AdminUserList['c
  * - Cerca per nom o correu i filtres; tot va a la URL (enrere i compartir funcionen).
  * - Bloquejar demana el motiu en un diàleg (ReasonDialog, compartit amb la retirada d'exemplars);
  *   desbloquejar és directe (es pot desfer).
+ * - Canviar el rol (F7.02) demana confirmació en un diàleg natiu. El compte propi no es pot canviar
+ *   (així sempre queda almenys un administrador) i un compte bloquejat no es pot fer administrador.
  * - Després de cada acció es torna a carregar la llista: l'usuari pot sortir del filtre actual
  *   i els comptadors canvien. El focus va a la confirmació.
  */
@@ -49,6 +52,7 @@ export class AdminUsers {
   private readonly admin = inject(AdminService);
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
+  private readonly auth = inject(AuthService);
 
   /** Paràmetres de la URL (withComponentInputBinding). */
   readonly q = input('', { transform: queryParam });
@@ -107,7 +111,19 @@ export class AdminUsers {
   /** Usuari que s'està desbloquejant (per desactivar-ne el botó). */
   protected readonly unblockingId = signal<number | null>(null);
 
+  // --- Canviar el rol (diàleg de confirmació) ---
+  private readonly roleDialog = viewChild<ElementRef<HTMLDialogElement>>('roleDialog');
+  /** Usuari al qual es canvia el rol (el diàleg en mostra el nom i què canvia). */
+  protected readonly roleChanging = signal<AdminUser | null>(null);
+  protected readonly roleSaving = signal(false);
+  protected readonly roleError = signal<string | null>(null);
+
   protected initials = initials;
+
+  /** El compte de l'administrador que ha iniciat la sessió: no en pot canviar el rol. */
+  protected isSelf(user: AdminUser): boolean {
+    return user.id_user === this.auth.user()?.id_user;
+  }
 
   /** Paràmetres de la URL; els buits no hi surten. */
   protected params(extra: Params = {}): Params {
@@ -172,6 +188,41 @@ export class AdminUsers {
         this.unblockingId.set(null);
         this.actionError.set(e.error?.message ?? "No s'ha pogut desbloquejar l'usuari. Torna-ho a provar.");
         this.reload$.next();
+      },
+    });
+  }
+
+  protected openRole(user: AdminUser): void {
+    this.roleChanging.set(user);
+    this.roleError.set(null);
+    this.roleDialog()?.nativeElement.showModal();
+  }
+
+  protected closeRole(): void {
+    this.roleDialog()?.nativeElement.close();
+  }
+
+  protected confirmRole(): void {
+    const user = this.roleChanging();
+    if (!user || this.roleSaving()) {
+      return;
+    }
+    const role = user.role === 'admin' ? 'user' : 'admin';
+    this.roleSaving.set(true);
+    this.admin.changeRole(user.id_user, role).subscribe({
+      next: (updated) => {
+        this.roleSaving.set(false);
+        this.closeRole();
+        this.done(
+          updated.role === 'admin'
+            ? `${updated.name} ara és administrador.`
+            : `${updated.name} ja no és administrador.`,
+        );
+      },
+      error: (e: HttpErrorResponse) => {
+        this.roleSaving.set(false);
+        // 409: el compte propi, un compte bloquejat o el rol ja era aquest (l'API explica el motiu)
+        this.roleError.set(e.error?.message ?? "No s'ha pogut canviar el rol. Torna-ho a provar.");
       },
     });
   }

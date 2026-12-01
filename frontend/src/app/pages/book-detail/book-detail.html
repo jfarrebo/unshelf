@@ -160,7 +160,7 @@
           <div class="notice__content">
             <p class="notice__title">Vols sol·licitar un exemplar?</p>
             <p>Inicia la sessió o crea un compte per sol·licitar-ne un. És gratuït.</p>
-            <a routerLink="/acces" class="btn btn--primary notice__action">
+            <a routerLink="/acces" [queryParams]="accessParams()" class="btn btn--primary notice__action">
               Accedeix al teu compte
               <span class="icon icon--sm icon--chevron-right" aria-hidden="true"></span>
             </a>

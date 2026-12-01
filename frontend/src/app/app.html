@@ -3,6 +3,13 @@
 <app-header />
 
 <main id="contingut" class="site-main container" tabindex="-1">
+  <!-- «Enrere» només al mòbil i a la tauleta (a escriptori es fa servir el del navegador) -->
+  @if (showBack()) {
+    <button type="button" class="link-button back-button" (click)="goBack()">
+      <span class="icon icon--sm icon--chevron-left" aria-hidden="true"></span>
+      Enrere
+    </button>
+  }
   <router-outlet />
 </main>
 

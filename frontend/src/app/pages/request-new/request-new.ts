@@ -98,7 +98,7 @@ export class RequestNew {
 
   protected readonly form = new FormGroup({
     loan_weeks: new FormControl<number | null>(null),
-    message: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(1000)] }),
+    message: new FormControl('', { nonNullable: true, validators: Validators.maxLength(1000) }), // opcional
   });
 
   protected readonly saving = signal(false);
@@ -131,7 +131,7 @@ export class RequestNew {
       .create({
         id_copy: copy.id_copy,
         loan_weeks: this.isLoan() ? value.loan_weeks : null,
-        message: value.message.trim(),
+        message: value.message.trim() || null,
       })
       .subscribe({
         next: (request) =>

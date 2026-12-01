@@ -96,10 +96,14 @@ class BookRequestController extends Controller
             ]);
 
             $bookRequest->events()->create(['status' => 'pendent', 'is_automatic' => false]);
-            $bookRequest->messages()->create([
-                'id_user_sender' => $user->id_user,
-                'body' => $request->validated('message'),
-            ]);
+            // El missatge és opcional: si n'hi ha, és el primer del xat (si no, el xat comença buit)
+            $message = trim((string) $request->validated('message'));
+            if ($message !== '') {
+                $bookRequest->messages()->create([
+                    'id_user_sender' => $user->id_user,
+                    'body' => $message,
+                ]);
+            }
 
             return (new BookRequestResource($this->loadDetail($bookRequest->refresh())))
                 ->response()

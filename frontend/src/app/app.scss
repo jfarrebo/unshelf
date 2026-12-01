@@ -1,3 +1,5 @@
+@use 'abstracts' as *;
+
 // Estructura de la pàgina: capçalera, contingut i peu; el peu queda a baix encara que hi hagi poc contingut
 :host {
   display: flex;
@@ -17,5 +19,20 @@
   // El focus hi arriba des de «Salta al contingut»; no cal mostrar-ne l'anell
   &:focus {
     outline: none;
+  }
+}
+
+// «Enrere» (mòbil i tauleta): mateix aspecte que els enllaços de tornada de les pàgines (.back-link),
+// amb una zona tàctil de 44 px. A escriptori s'amaga.
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--touch-target);
+  margin-top: var(--space-8);
+  padding-block: 0;
+
+  @include from(lg) {
+    display: none;
   }
 }

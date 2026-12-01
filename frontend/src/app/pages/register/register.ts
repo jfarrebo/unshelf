@@ -1,9 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { PasswordToggle } from '../../core/components/password-toggle/password-toggle';
 import { AuthService } from '../../core/services/auth.service';
+import { queryParam } from '../../core/utils/query-param';
+import { returnUrlParams, safeReturnUrl } from '../../core/utils/return-url';
 
 type Field = 'name' | 'email' | 'password' | 'city' | 'postal_code' | 'accepted_privacy';
 
@@ -16,6 +18,11 @@ export class Register {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+
+  /** Pàgina on tornar després de registrar-se (?returnUrl=…, p. ex. la fitxa d'un llibre). */
+  readonly returnUrl = input('', { transform: queryParam });
+  /** Es manté a l'enllaç cap a l'inici de sessió. */
+  protected readonly returnParams = computed(() => returnUrlParams(this.returnUrl()));
 
   readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.maxLength(100)]],
@@ -42,7 +49,7 @@ export class Register {
 
     const value = this.form.getRawValue();
     this.auth.register({ ...value, postal_code: value.postal_code || null }).subscribe({
-      next: () => this.router.navigate(['/']),
+      next: () => this.router.navigateByUrl(safeReturnUrl(this.returnUrl())),
       error: (e: HttpErrorResponse) => {
         this.loading.set(false);
         if (e.status === 422 && e.error?.errors) {

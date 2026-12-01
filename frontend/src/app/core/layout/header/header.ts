@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { AuthService } from '../../services/auth.service';
+import { returnUrlParams } from '../../utils/return-url';
 
 /** Pàgines d'accés: la icona d'usuari es mostra activa. */
 const ACCESS_PAGES = ['/acces', '/inici-sessio', '/registre'];
@@ -38,6 +39,8 @@ export class Header {
 
   protected readonly isAccessPage = computed(() => ACCESS_PAGES.some((page) => this.url().startsWith(page)));
   protected readonly isProfilePage = computed(() => this.url().startsWith('/perfil'));
+  /** La icona d'accés (sense sessió) recorda la pàgina actual per tornar-hi després d'entrar. */
+  protected readonly accessParams = computed(() => returnUrlParams(this.url()));
   protected readonly menuOpen = signal(false);
   /** Desplegable de la icona de perfil (patró «disclosure»: un botó amb aria-expanded). */
   protected readonly userMenuOpen = signal(false);

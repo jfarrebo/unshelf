@@ -70,7 +70,10 @@
       }
       @default {
         <form class="form-page" novalidate [formGroup]="form" (submit)="submit($event)">
-          <p class="form__required-note">* Camps obligatoris</p>
+          <!-- Només la durada del préstec és obligatòria: en una donació no hi ha cap camp obligatori -->
+          @if (isLoan()) {
+            <p class="form__required-note">* Camps obligatoris</p>
+          }
 
           <!-- 1. L'exemplar -->
           <section class="form-section" aria-labelledby="copy-title">
@@ -112,18 +115,18 @@
           <section class="form-section" aria-labelledby="message-title">
             <div class="form-section__intro">
               <h2 id="message-title">Missatge</h2>
-              <p>Presenta't i proposa quan us podríeu trobar. Serà el primer missatge del vostre xat.</p>
+              <p>Presenta't i proposa quan us podríeu trobar. Serà el primer missatge del vostre xat; si ho prefereixes, pots escriure més endavant.</p>
             </div>
             <div class="form-section__fields">
               <div class="field">
                 <label class="field__label" for="message">
-                  Comença a parlar amb {{ ownerName() }} per enviar la teva sol·licitud <span aria-hidden="true">*</span>
+                  Missatge per a {{ ownerName() }} (opcional)
                 </label>
-                <textarea class="field__control" id="message" formControlName="message" maxlength="1000" required
+                <textarea class="field__control" id="message" formControlName="message" maxlength="1000"
                           [placeholder]="messagePlaceholder()"
                           [attr.aria-invalid]="showError('message')" aria-describedby="message-error"></textarea>
                 @if (showError('message')) {
-                  <p class="field__error" id="message-error">{{ serverError('message') ?? 'Escriu un missatge per presentar-te.' }}</p>
+                  <p class="field__error" id="message-error">{{ serverError('message') ?? 'El missatge pot tenir com a màxim 1.000 caràcters.' }}</p>
                 }
               </div>
             </div>

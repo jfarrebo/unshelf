@@ -9,7 +9,7 @@ import { BookRequest, RequestAction, RequestList, RequestTab } from '../models/b
 export interface NewRequestData {
   id_copy: number;
   loan_weeks: number | null; // només en préstec
-  message: string; // primer missatge al propietari
+  message: string | null; // primer missatge al propietari (opcional)
 }
 
 /**

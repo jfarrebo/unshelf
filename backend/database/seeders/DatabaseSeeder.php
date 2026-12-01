@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
         User::firstOrCreate(
             ['email' => 'test@unshelf.test'],
             [
-                'name' => 'Usuari de proves',
+                'name' => 'Arnau Vidal', // nom realista: es mostra a altres usuaris («Arnau vol llegir…»)
                 'password' => 'password',
                 'city' => 'Barcelona',
             ]

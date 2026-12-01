@@ -82,6 +82,7 @@ Route::middleware(['auth:sanctum', 'not.blocked'])->group(function () {
             Route::get('/users', 'index');
             Route::post('/users/{user}/block', 'block');
             Route::post('/users/{user}/unblock', 'unblock');
+            Route::post('/users/{user}/role', 'role');   // F7.02: usuari ↔ administrador
         });
 
         // Els llibres s'identifiquen per l'id: les rutes públiques fan servir el slug

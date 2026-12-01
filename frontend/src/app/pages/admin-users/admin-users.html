@@ -133,8 +133,10 @@
                   </p>
                 }
 
-                <div class="admin-user__actions">
-                  @if (user.role === 'admin') {
+                <div class="admin-user__actions actions">
+                  @if (isSelf(user)) {
+                    <p class="admin-user__meta">És el teu compte: no en pots canviar el rol.</p>
+                  } @else if (user.role === 'admin') {
                     <p class="admin-user__meta">Els comptes d'administració no es poden bloquejar.</p>
                   } @else if (user.is_blocked) {
                     <button type="button" class="btn btn--secondary btn--block"
@@ -146,6 +148,14 @@
                   } @else {
                     <button type="button" class="btn btn--destructive btn--block" (click)="openBlock(user)">
                       Bloqueja l'usuari <span class="visually-hidden">{{ user.name }}</span>
+                    </button>
+                  }
+
+                  <!-- Canvi de rol (F7.02): no al compte propi ni als comptes bloquejats -->
+                  @if (!isSelf(user) && !user.is_blocked) {
+                    <button type="button" class="btn btn--tertiary btn--block" (click)="openRole(user)">
+                      {{ user.role === 'admin' ? "Treu el rol d'administrador" : 'Fes administrador' }}
+                      <span class="visually-hidden">{{ user.name }}</span>
                     </button>
                   }
                 </div>
@@ -164,6 +174,7 @@
 
   <p class="admin-note">
     Bloquejar un compte tanca totes les seves sessions i treu els seus exemplars del catàleg. Es pot desfer.
+    El rol d'administrador el pot donar o treure qualsevol altre administrador; el teu, no el pots canviar tu.
   </p>
 
   <!-- Bloquejar: cal indicar el motiu -->
@@ -175,3 +186,47 @@
     </p>
   </app-reason-dialog>
 </div>
+
+<!-- Canviar el rol: cal confirmar-ho (dona o treu l'accés a l'administració) -->
+<dialog #roleDialog class="sheet" aria-labelledby="role-title" aria-describedby="role-text">
+  @if (roleChanging(); as user) {
+    <div class="sheet__header">
+      <div class="sheet__title-row">
+        <h2 id="role-title">{{ user.role === 'admin' ? "Treu el rol d'administrador" : 'Fes administrador' }}</h2>
+        <button type="button" class="icon-button" (click)="closeRole()">
+          <span class="icon icon--x" aria-hidden="true"></span>
+          <span class="visually-hidden">Tanca</span>
+        </button>
+      </div>
+    </div>
+    <div class="sheet__body">
+      <p id="role-text">
+        @if (user.role === 'admin') {
+          <strong>{{ user.name }}</strong> deixarà d'accedir a l'administració. Els seus llibres i sol·licituds no canvien.
+        } @else {
+          <strong>{{ user.name }}</strong> podrà bloquejar usuaris, retirar exemplars, editar fitxes i canviar rols.
+          El canvi té efecte de seguida.
+        }
+      </p>
+      @if (roleError()) {
+        <div class="notice notice--error" role="alert">
+          <span class="icon icon--alert-circle" aria-hidden="true"></span>
+          <div class="notice__content">
+            <p>{{ roleError() }}</p>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="sheet__footer actions">
+      <button type="button" class="btn btn--primary btn--block" (click)="confirmRole()"
+              [disabled]="roleSaving()" [attr.aria-busy]="roleSaving()">
+        @if (roleSaving()) {
+          Desant…
+        } @else {
+          {{ user.role === 'admin' ? "Sí, treu-li el rol" : 'Sí, fes-lo administrador' }}
+        }
+      </button>
+      <button type="button" class="btn btn--tertiary btn--block" (click)="closeRole()">Cancel·la</button>
+    </div>
+  }
+</dialog>

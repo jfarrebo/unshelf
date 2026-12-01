@@ -10,6 +10,7 @@ import { LANGUAGE_LABELS } from '../../core/models/labels';
 import { LoadState } from '../../core/models/load-state';
 import { AuthService } from '../../core/services/auth.service';
 import { CatalogService } from '../../core/services/catalog.service';
+import { returnUrlParams } from '../../core/utils/return-url';
 import { CopyCard } from './copy-card/copy-card';
 
 /** A partir d'aquesta llargada, la sinopsi es retalla i apareix «Llegir més». */
@@ -32,6 +33,9 @@ export class BookDetail {
   private readonly title = inject(Title);
 
   readonly slug = input.required<string>();
+
+  /** «Accedeix al teu compte»: després d'iniciar la sessió o registrar-se, es torna a aquesta fitxa. */
+  protected readonly accessParams = computed(() => returnUrlParams(`/llibres/${this.slug()}`));
 
   /**
    * En arribar des de «Publica un llibre», la pàgina ho rep a l'estat de la navegació

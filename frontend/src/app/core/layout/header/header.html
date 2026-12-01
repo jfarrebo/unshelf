@@ -82,7 +82,7 @@
         </div>
       } @else {
         <!-- Porta a la pàgina d'accés (crear compte o iniciar sessió); activa a les tres pàgines d'accés, com a Figma -->
-        <a routerLink="/acces" ariaCurrentWhenActive="page" routerLinkActive="is-active"
+        <a routerLink="/acces" [queryParams]="accessParams()" ariaCurrentWhenActive="page" routerLinkActive="is-active"
            class="icon-button" [class.is-active]="isAccessPage()">
           <span class="icon icon--user" aria-hidden="true"></span>
           <span class="visually-hidden">Accedeix al teu compte</span>

@@ -1,9 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { PasswordToggle } from '../../core/components/password-toggle/password-toggle';
 import { AuthService } from '../../core/services/auth.service';
+import { queryParam } from '../../core/utils/query-param';
+import { returnUrlParams, safeReturnUrl } from '../../core/utils/return-url';
 
 @Component({
   selector: 'app-login',
@@ -14,7 +16,11 @@ export class Login {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
+
+  /** Pàgina on tornar després d'iniciar la sessió (?returnUrl=…, p. ex. la fitxa d'un llibre). */
+  readonly returnUrl = input('', { transform: queryParam });
+  /** Es manté a l'enllaç cap al registre. */
+  protected readonly returnParams = computed(() => returnUrlParams(this.returnUrl()));
 
   readonly form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -34,8 +40,7 @@ export class Login {
 
     this.auth.login(this.form.getRawValue()).subscribe({
       next: () => {
-        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/';
-        this.router.navigateByUrl(returnUrl);
+        this.router.navigateByUrl(safeReturnUrl(this.returnUrl()));
       },
       error: (e: HttpErrorResponse) => {
         this.loading.set(false);

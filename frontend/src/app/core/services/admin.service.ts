@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { UserRole } from '../models/user';
 import {
   AdminBookList,
   AdminCopyList,
@@ -39,6 +40,13 @@ export class AdminService {
   blockUser(id: number, reason: string): Observable<AdminUser> {
     return this.http
       .post<{ data: AdminUser }>(`${this.api}/users/${id}/block`, { reason })
+      .pipe(map((response) => response.data));
+  }
+
+  /** F7.02: fer administrador o tornar a usuari. L'API no deixa canviar el rol propi (409). */
+  changeRole(id: number, role: UserRole): Observable<AdminUser> {
+    return this.http
+      .post<{ data: AdminUser }>(`${this.api}/users/${id}/role`, { role })
       .pipe(map((response) => response.data));
   }
 

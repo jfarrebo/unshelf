@@ -11,7 +11,7 @@ export const routes: Routes = [
   {
     path: 'llibres',
     title: 'Catàleg · Unshelf',
-    data: { surface: true }, // fons blanc
+    data: { surface: true, back: true }, // fons blanc; «Enrere» al mòbil
     loadComponent: () => import('./pages/catalog/catalog').then((m) => m.Catalog),
   },
   {
@@ -54,24 +54,28 @@ export const routes: Routes = [
   },
   {
     path: 'acces',
+    data: { back: true }, // «Enrere» al mòbil: la pàgina no té enllaç de tornada propi
     title: 'Accés · Unshelf',
     canActivate: [guestGuard],
     loadComponent: () => import('./pages/access/access').then((m) => m.Access),
   },
   {
     path: 'inici-sessio',
+    data: { back: true }, // «Enrere» al mòbil: la pàgina no té enllaç de tornada propi
     title: 'Inicia la sessió · Unshelf',
     canActivate: [guestGuard],
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),
   },
   {
     path: 'registre',
+    data: { back: true }, // «Enrere» al mòbil: la pàgina no té enllaç de tornada propi
     title: "Crea el teu compte · Unshelf",
     canActivate: [guestGuard],
     loadComponent: () => import('./pages/register/register').then((m) => m.Register),
   },
   {
     path: 'perfil',
+    data: { back: true }, // «Enrere» al mòbil: la pàgina no té enllaç de tornada propi
     title: 'El meu espai · Unshelf',
     canActivate: [authGuard],
     loadComponent: () => import('./pages/profile/profile').then((m) => m.Profile),
@@ -112,26 +116,30 @@ export const routes: Routes = [
   {
     path: 'com-funciona',
     title: 'Com funciona · Unshelf',
-    data: { surface: true }, // fons blanc, com l'inici: els passos numerats tenen fons gris
+    data: { surface: true, back: true }, // fons blanc, com l'inici (els passos tenen fons gris); «Enrere» al mòbil
     loadComponent: () => import('./pages/how-it-works/how-it-works').then((m) => m.HowItWorks),
   },
   {
     path: 'contacte',
+    data: { back: true }, // «Enrere» al mòbil: la pàgina no té enllaç de tornada propi
     title: 'Contacte · Unshelf',
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
   },
   {
     path: 'avis-legal',
+    data: { back: true }, // «Enrere» al mòbil: la pàgina no té enllaç de tornada propi
     title: 'Avís legal · Unshelf',
     loadComponent: () => import('./pages/legal-notice/legal-notice').then((m) => m.LegalNotice),
   },
   {
     path: 'privacitat',
+    data: { back: true }, // «Enrere» al mòbil: la pàgina no té enllaç de tornada propi
     title: 'Política de privacitat · Unshelf',
     loadComponent: () => import('./pages/privacy/privacy').then((m) => m.Privacy),
   },
   {
     path: '**',
+    data: { back: true }, // «Enrere» al mòbil: la pàgina no té enllaç de tornada propi
     title: 'Pàgina no trobada · Unshelf',
     loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
   },
