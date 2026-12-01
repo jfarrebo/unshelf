@@ -1,0 +1,92 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Política de privacitat</h1>
+    <p class="prose__updated">Darrera actualització: {{ site.legalUpdated | date: 'longDate' }}</p>
+  </div>
+
+  <div class="prose">
+    <p>
+      Aquí t'expliquem quines dades personals recull Unshelf, per a què les fa servir i quins drets tens.
+      Només demanem les dades imprescindibles perquè puguis compartir llibres.
+    </p>
+
+    <h2>Responsable del tractament</h2>
+    <p>
+      {{ site.owner }}, titular d'Unshelf (projecte acadèmic de la UOC). Contacte:
+      <a [href]="'mailto:' + site.contactEmail">{{ site.contactEmail }}</a>.
+    </p>
+
+    <h2>Quines dades recollim</h2>
+    <ul>
+      <li><strong>Compte:</strong> nom, correu electrònic i contrasenya (desada xifrada; ningú no la pot llegir).</li>
+      <li><strong>Ubicació:</strong> ciutat i codi postal.</li>
+      <li><strong>Foto de perfil</strong>, si en puges una.</li>
+      <li><strong>Exemplars</strong> que publiques, amb les seves fotos.</li>
+      <li>
+        <strong>Sol·licituds</strong>: qui demana què, la durada del préstec, els canvis d'estat i els missatges del xat.
+      </li>
+    </ul>
+
+    <h2>Per a què les fem servir</h2>
+    <ul>
+      <li>Crear i gestionar el teu compte i iniciar la sessió.</li>
+      <li>Mostrar els teus exemplars al catàleg i gestionar els préstecs i les donacions.</li>
+      <li>Ensenyar-te llibres a prop teu (amb el codi postal).</li>
+      <li>Permetre que parlis amb l'altra persona d'una sol·licitud.</li>
+      <li>Moderar la plataforma: retirar exemplars o bloquejar comptes que no respectin les normes.</li>
+    </ul>
+    <p>No fem servir les dades per a publicitat ni per crear perfils comercials.</p>
+
+    <h2>Base legal</h2>
+    <p>
+      El consentiment que dones en crear el compte, quan acceptes aquesta política, i la necessitat de tractar
+      les dades per oferir-te el servei que demanes. Pots retirar el consentiment quan vulguis demanant que
+      esborrem el compte.
+    </p>
+
+    <h2>Qui veu les teves dades</h2>
+    <dl>
+      <div>
+        <dt>Tothom</dt>
+        <dd>El nom, la ciutat i la foto de perfil, al costat dels teus exemplars.</dd>
+      </div>
+      <div>
+        <dt>L'altra persona d'una sol·licitud</dt>
+        <dd>Els missatges del xat d'aquella sol·licitud. Ningú més no els pot llegir.</dd>
+      </div>
+      <div>
+        <dt>L'equip d'administració</dt>
+        <dd>El nom, el correu i la ciutat, per poder moderar. No té accés als missatges del xat.</dd>
+      </div>
+    </dl>
+    <p>
+      El correu electrònic i el codi postal no es mostren mai a les altres persones usuàries.
+      No cedim dades a tercers. Les dades es desen al servidor on s'allotja Unshelf.
+    </p>
+
+    <h2>Galetes i emmagatzematge local</h2>
+    <p>
+      Unshelf no fa servir galetes de publicitat ni d'analítica. Quan inicies la sessió, el navegador desa una clau
+      de sessió (emmagatzematge local) perquè no hagis d'entrar cada vegada; s'esborra quan tanques la sessió.
+      Les tipografies i les imatges se serveixen des del mateix lloc, sense serveis externs.
+    </p>
+
+    <h2>Quant de temps les conservem</h2>
+    <p>
+      Mentre tinguis el compte. Si demanes que l'esborrem, eliminarem les teves dades, excepte les que calgui
+      conservar per obligació legal.
+    </p>
+
+    <h2>Els teus drets</h2>
+    <p>
+      Pots accedir a les teves dades, rectificar-les, demanar que les esborrem, oposar-t'hi, limitar-ne el
+      tractament i demanar-ne una còpia (portabilitat). Algunes les pots canviar tu mateix a
+      <a routerLink="/perfil/editar">Edita el perfil</a>; per a la resta, escriu-nos a
+      <a [href]="'mailto:' + site.contactEmail">{{ site.contactEmail }}</a>.
+    </p>
+    <p>
+      Si creus que no hem tractat bé les teves dades, pots presentar una reclamació a l'Agència Espanyola de
+      Protecció de Dades (<a href="https://www.aepd.es">www.aepd.es</a>).
+    </p>
+  </div>
+</div>

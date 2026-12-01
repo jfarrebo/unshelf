@@ -1,9 +1,19 @@
 @use 'abstracts' as *;
 
-// Enllaços de text de la pàgina (Figma «Text Link»): «Edita el perfil», sol·licituds pendents
+// «Edita el perfil» i «Tanca la sessió», l'un al costat de l'altre
+.profile-account {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-24);
+}
+
+// Enllaços de text de la pàgina (Figma «Text Link»): «Edita el perfil», «Tanca la sessió»,
+// sol·licituds pendents. Alçada tàctil de 44 px
 .profile-link {
-  display: inline-block;
-  padding-block: var(--space-8);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding-block: 0;
   @include type('label-medium');
 }
 

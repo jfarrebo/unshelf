@@ -11,6 +11,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { CatalogService } from '../../core/services/catalog.service';
 import { RequestService } from '../../core/services/request.service';
 import { CopyCard } from '../book-detail/copy-card/copy-card';
+import { queryParam } from '../../core/utils/query-param';
 
 /** Durades que accepta l'API; el propietari en fixa el màxim. */
 const LOAN_WEEKS = [2, 4, 8];
@@ -37,8 +38,8 @@ export class RequestNew {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /** Paràmetres de la URL (?llibre=…&exemplar=…), com a inputs (withComponentInputBinding). */
-  readonly llibre = input<string>('');
-  readonly exemplar = input<string>('');
+  readonly llibre = input('', { transform: queryParam });
+  readonly exemplar = input('', { transform: queryParam });
 
   private readonly state = toSignal(
     toObservable(this.llibre).pipe(

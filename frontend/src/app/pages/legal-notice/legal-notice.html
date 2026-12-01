@@ -1,0 +1,66 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Avís legal</h1>
+    <p class="prose__updated">Darrera actualització: {{ site.legalUpdated | date: 'longDate' }}</p>
+  </div>
+
+  <div class="prose">
+    <h2>Qui som</h2>
+    <dl>
+      <div>
+        <dt>Titular</dt>
+        <dd>{{ site.owner }}</dd>
+      </div>
+      <div>
+        <dt>Naturalesa del projecte</dt>
+        <dd>
+          Treball Final del Màster en Desenvolupament de Llocs i Aplicacions Web de la Universitat Oberta de
+          Catalunya (UOC). És un projecte acadèmic, sense ànim de lucre ni activitat comercial.
+        </dd>
+      </div>
+      <div>
+        <dt>Contacte</dt>
+        <dd><a [href]="'mailto:' + site.contactEmail">{{ site.contactEmail }}</a></dd>
+      </div>
+    </dl>
+
+    <h2>Objecte</h2>
+    <p>
+      Unshelf és una plataforma perquè particulars es prestin i es regalin llibres. Unshelf no ven ni compra
+      llibres, no cobra cap comissió i no intervé en les entregues: només posa en contacte les persones usuàries.
+    </p>
+
+    <h2>Condicions d'ús</h2>
+    <p>En fer servir Unshelf, et comprometes a:</p>
+    <ul>
+      <li>donar dades certes en registrar-te i mantenir-les al dia;</li>
+      <li>publicar només exemplars que siguin teus i descriure'n l'estat amb honestedat;</li>
+      <li>no demanar ni oferir diners per cap préstec o donació;</li>
+      <li>tractar amb respecte les altres persones, també al xat;</li>
+      <li>retornar els llibres prestats dins del termini acordat.</li>
+    </ul>
+    <p>
+      L'equip d'administració pot retirar exemplars del catàleg i bloquejar comptes que incompleixin aquestes
+      condicions. La decisió es registra amb el motiu i es pot revisar si ens escrius.
+    </p>
+
+    <h2>Responsabilitat</h2>
+    <p>
+      Les entregues i els retorns són acords entre particulars. Unshelf no es fa responsable de l'estat dels
+      llibres, dels retards ni de les pèrdues, ni del que publiquen les persones usuàries. Si veus un contingut
+      inadequat, fes-nos-ho saber a <a routerLink="/contacte">contacte</a>.
+    </p>
+
+    <h2>Propietat intel·lectual</h2>
+    <p>
+      El codi i el disseny d'Unshelf són obra de la titular. Les fotos de la pàgina d'inici provenen de Pexels i
+      se citen al peu de pàgina. Les fotos dels exemplars són de les persones que les publiquen, i només s'han de pujar
+      fotos fetes per elles mateixes.
+    </p>
+
+    <h2>Dades personals</h2>
+    <p>
+      Com tractem les teves dades s'explica a la <a routerLink="/privacitat">política de privacitat</a>.
+    </p>
+  </div>
+</div>

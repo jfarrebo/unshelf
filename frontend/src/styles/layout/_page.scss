@@ -25,6 +25,16 @@
   }
 }
 
+// Pàgines llargues amb blocs molt diferents (inici amb sessió, «Com funciona»): més aire entre apartats.
+// Les mides no tenen token (l'escala d'espais acaba a 32 px).
+.page--spaced {
+  gap: rem(48px);
+
+  @include from(md) {
+    gap: rem(64px);
+  }
+}
+
 // Pàgines d'accés (inici de sessió, registre): columna estreta, més llegible a escriptori
 .page--narrow {
   width: 100%;

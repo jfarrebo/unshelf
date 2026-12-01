@@ -1,0 +1,59 @@
+@use '../abstracts' as *;
+
+// Passos numerats (Figma «Com funciona?»): a l'inici i a /com-funciona.
+// El número el posa el CSS; l'<ol> ja l'anuncia als lectors de pantalla.
+// Fons gris clar: pensat per a pàgines amb fons blanc (data: { surface: true }).
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+// Dues columnes a partir de tauleta (pàgina «Com funciona», on cada llista té més passos)
+.steps--columns {
+  @include from(md) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  border-radius: var(--radius-16);
+  background-color: var(--color-page-muted);
+  counter-increment: step;
+
+  p {
+    @include type('body-small');
+    color: var(--color-text-secondary);
+  }
+}
+
+// Dins de .step perquè guanyi a la regla «.step p»
+.step .step__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  @include type('label-medium', 700);
+  color: var(--color-text);
+
+  &::before {
+    content: counter(step);
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: rem(28px);
+    height: rem(28px);
+    border-radius: var(--radius-full);
+    background-color: var(--color-action-primary);
+    @include type('label-small');
+    color: var(--color-on-primary);
+  }
+}

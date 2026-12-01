@@ -141,6 +141,37 @@
   gap: var(--space-8);
 }
 
+// A partir de tauleta, els botons fan la mida del text (mínim 220 px) en lloc d'ocupar tota
+// l'amplada, l'un al costat de l'altre i alineats a l'esquerra. Al mòbil continuen a tota l'amplada.
+.actions--inline {
+  @include from(md) {
+    flex-direction: row;
+
+    .btn {
+      width: auto;
+      min-width: rem(220px);
+    }
+  }
+}
+
+// A escriptori, cap botó no ocupa tota l'amplada de la pàgina. Els estats buits i els peus de
+// formulari són a l'amplada de la pàgina: a partir de tauleta, els seus botons fan la mida del text
+// (com .actions--inline). Dins de targetes, diàlegs i columnes estretes, .btn--block continua
+// ocupant l'amplada del contenidor.
+@include from(md) {
+  .empty-state .actions,
+  .form-page__footer .actions {
+    flex-direction: row;
+  }
+
+  .empty-state .btn--block,
+  .form-page__footer .actions .btn--block {
+    align-self: flex-start; // en una columna flex, «stretch» l'estiraria igualment
+    width: auto;
+    min-width: rem(220px);
+  }
+}
+
 .text-link {
   @include type('label-medium');
   color: var(--color-text-secondary);
@@ -150,6 +181,13 @@
     display: inline-block;
     padding-block: var(--space-12); // àrea tàctil de 44 px
     color: var(--color-link);
+  }
+}
+
+// Alineat a l'esquerra a partir de tauleta (p. ex. sota uns botons .actions--inline)
+.text-link--start {
+  @include from(md) {
+    text-align: left;
   }
 }
 

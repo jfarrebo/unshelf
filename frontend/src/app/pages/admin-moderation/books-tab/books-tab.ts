@@ -21,6 +21,7 @@ import { Book } from '../../../core/models/book';
 import { LANGUAGE_LABELS } from '../../../core/models/labels';
 import { LoadState } from '../../../core/models/load-state';
 import { AdminService } from '../../../core/services/admin.service';
+import { queryParam } from '../../../core/utils/query-param';
 
 const FILTERS: { value: BookFilter; label: string; count: keyof AdminBookList['counts'] }[] = [
   { value: '', label: 'Tots', count: 'tots' },
@@ -45,9 +46,9 @@ export class BooksTab {
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
 
-  readonly q = input<string>('');
-  readonly filtre = input<string>('');
-  readonly pagina = input<string>('');
+  readonly q = input('', { transform: queryParam });
+  readonly filtre = input('', { transform: queryParam });
+  readonly pagina = input('', { transform: queryParam });
 
   protected readonly filters = FILTERS;
   protected readonly languageLabels = LANGUAGE_LABELS;

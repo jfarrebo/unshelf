@@ -1,8 +1,10 @@
 @use 'abstracts' as *;
 
-// A la graella, totes les targetes d'una fila tenen la mateixa alçada
+// A la graella, totes les targetes d'una fila tenen la mateixa alçada i ocupen tota la columna
+// (el <li> de .card-grid és flex: sense flex: 1, el component s'encongeix fins al contingut)
 :host {
   display: flex;
+  flex: 1;
 }
 
 .request-card {

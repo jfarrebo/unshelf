@@ -1,0 +1,41 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Contacte</h1>
+    <p>Tens un dubte, has trobat un error o vols comentar-nos alguna cosa? Escriu-nos.</p>
+  </div>
+
+  <div class="prose">
+    <section class="stack" aria-labelledby="email-title">
+      <h2 id="email-title">Correu electrònic</h2>
+      <p>
+        <a [href]="'mailto:' + site.contactEmail">{{ site.contactEmail }}</a>
+      </p>
+      <p>Intentem respondre en un termini de tres dies feiners.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="topics-title">
+      <h2 id="topics-title">Per a què ens pots escriure</h2>
+      <ul>
+        <li>Problemes amb el teu compte, per exemple si està bloquejat i creus que és un error.</li>
+        <li>Un exemplar o una persona que no respecta les normes de la comunitat.</li>
+        <li>Errors a la fitxa d'un llibre (títol, autoria, ISBN…).</li>
+        <li>
+          Exercir els teus drets sobre les dades personals, com demanar que esborrem el compte
+          (consulta la <a routerLink="/privacitat">política de privacitat</a>).
+        </li>
+        <li>Propostes per millorar Unshelf.</li>
+      </ul>
+    </section>
+
+    <div class="notice notice--info">
+      <span class="icon icon--info" aria-hidden="true"></span>
+      <div class="notice__content">
+        <p class="notice__title">Dubtes sobre una sol·licitud</p>
+        <p>
+          Per acordar una entrega o un retorn, escriu directament a l'altra persona pel xat de la sol·licitud,
+          a <a routerLink="/sollicituds">Les meves sol·licituds</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

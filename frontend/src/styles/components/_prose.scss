@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+// Text llarg (avís legal, privacitat, contacte): línies d'uns 70 caràcters, més fàcils de llegir
+// (WCAG 1.4.8, recomanació), i separació clara entre apartats.
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 70ch;
+
+  h2 {
+    margin-top: var(--space-16);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-left: var(--space-24);
+    list-style: disc;
+  }
+
+  // Parelles terme–descripció (p. ex. «Responsable: …»)
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  dt {
+    font-weight: 700;
+  }
+}
+
+// «Darrera actualització: …»
+.prose__updated {
+  @include type('caption');
+  color: var(--color-text-secondary);
+}

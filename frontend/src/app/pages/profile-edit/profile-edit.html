@@ -161,7 +161,7 @@
         <div class="field">
           <label class="field__label" for="current_password">Contrasenya actual</label>
           <div class="field__group">
-            <input #currentPwd class="field__control" id="current_password" type="password"
+            <input #currentPwd class="field__control" id="current_password" type="password" placeholder="••••••••"
                    formControlName="current_password" autocomplete="current-password" required
                    [attr.aria-invalid]="showPasswordError('current_password')" aria-describedby="current-password-error" />
             <app-password-toggle [input]="currentPwd" />
@@ -176,7 +176,7 @@
         <div class="field">
           <label class="field__label" for="new_password">Contrasenya nova</label>
           <div class="field__group">
-            <input #newPwd class="field__control" id="new_password" type="password"
+            <input #newPwd class="field__control" id="new_password" type="password" placeholder="••••••••"
                    formControlName="password" autocomplete="new-password" required
                    [attr.aria-invalid]="showPasswordError('password')" aria-describedby="new-password-hint new-password-error" />
             <app-password-toggle [input]="newPwd" />
@@ -192,7 +192,7 @@
         <div class="field">
           <label class="field__label" for="password_confirmation">Repeteix la contrasenya nova</label>
           <div class="field__group">
-            <input #confirmPwd class="field__control" id="password_confirmation" type="password"
+            <input #confirmPwd class="field__control" id="password_confirmation" type="password" placeholder="••••••••"
                    formControlName="password_confirmation" autocomplete="new-password" required
                    [attr.aria-invalid]="showPasswordError('password_confirmation')" aria-describedby="confirm-password-error" />
             <app-password-toggle [input]="confirmPwd" />

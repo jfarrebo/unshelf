@@ -19,7 +19,11 @@
         <p class="profile-person__city">{{ user.city }}</p>
       </div>
     </div>
-    <p><a routerLink="/perfil/editar" class="profile-link">Edita el perfil</a></p>
+    <!-- Accions del compte: també són al desplegable de la icona de perfil de la capçalera -->
+    <p class="profile-account">
+      <a routerLink="/perfil/editar" class="profile-link">Edita el perfil</a>
+      <button type="button" class="link-button profile-link" (click)="logout()">Tanca la sessió</button>
+    </p>
   }
 
   @if (loading()) {
@@ -191,8 +195,4 @@
       </ul>
     </section>
   }
-
-  <p>
-    <button type="button" class="link-button" (click)="logout()">Tanca la sessió</button>
-  </p>
 </div>

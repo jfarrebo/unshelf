@@ -9,10 +9,12 @@
 // (logotip → menú → navegació → cercador → usuari).
 .site-header__inner {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  // Mòbil (Figma «Header»): la primera columna fa l'amplada del botó de menú (44 px), perquè el botó
+  // quedi a l'esquerra i el cercador ocupi la resta de la fila; el logotip ocupa les dues primeres columnes.
+  grid-template-columns: var(--touch-target) 1fr auto;
   // La navegació no té àrea al mòbil: ocupa una fila implícita només quan és oberta
   grid-template-areas:
-    'logo    .       actions'
+    'logo    logo    actions'
     'menu    search  search';
   align-items: center;
   column-gap: rem(10px); // excepció observada a Figma
@@ -145,4 +147,90 @@
     background-color: var(--color-nav-active-bg);
     color: var(--color-nav-active-text);
   }
+}
+
+// ===== Desplegable del compte (icona de perfil amb sessió) =====
+// Ancorat a la dreta de la icona; per sobre del contingut de la pàgina.
+
+.user-menu {
+  position: relative;
+}
+
+.user-menu__panel {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: max-content;
+  min-width: rem(240px);
+  max-width: calc(100vw - var(--space-32)); // a 320 px no surt de la pantalla
+  padding: var(--space-8);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-12);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+// Nom i correu: per saber amb quin compte s'ha iniciat la sessió
+.user-menu__who {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-12) var(--space-12);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.user-menu__name {
+  @include type('label-medium', 700);
+}
+
+.user-menu__email {
+  @include type('caption');
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.user-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+// Opció del desplegable: mateix aspecte que els enllaços de la navegació
+.user-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-8) var(--space-12);
+  border: 0;
+  border-radius: var(--radius-8);
+  background: transparent;
+  @include type('label-medium');
+  color: var(--color-text);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-selection);
+    color: var(--color-nav-active-text);
+  }
+
+  &.is-active {
+    background-color: var(--color-nav-active-bg);
+    color: var(--color-nav-active-text);
+  }
+}
+
+// Tancar la sessió, separat de la resta d'opcions
+.user-menu__logout {
+  border-top: 1px solid var(--color-border-subtle);
+  border-radius: 0 0 var(--radius-8) var(--radius-8);
 }

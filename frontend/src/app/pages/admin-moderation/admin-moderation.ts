@@ -5,6 +5,7 @@ import { catchError, of } from 'rxjs';
 import { AdminService } from '../../core/services/admin.service';
 import { BooksTab } from './books-tab/books-tab';
 import { CopiesTab } from './copies-tab/copies-tab';
+import { queryParam } from '../../core/utils/query-param';
 
 /**
  * Moderació de llibres i exemplars (Figma «Administració · Llibres» i «Administració · Exemplars»).
@@ -20,10 +21,10 @@ import { CopiesTab } from './copies-tab/copies-tab';
 })
 export class AdminModeration {
   /** Paràmetres de la URL (withComponentInputBinding). */
-  readonly pestanya = input<string>('');
-  readonly q = input<string>('');
-  readonly filtre = input<string>('');
-  readonly pagina = input<string>('');
+  readonly pestanya = input('', { transform: queryParam });
+  readonly q = input('', { transform: queryParam });
+  readonly filtre = input('', { transform: queryParam });
+  readonly pagina = input('', { transform: queryParam });
 
   protected readonly tab = computed(() => (this.pestanya() === 'exemplars' ? 'exemplars' : 'llibres'));
 

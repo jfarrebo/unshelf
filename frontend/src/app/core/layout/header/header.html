@@ -33,9 +33,6 @@
                 <a routerLink="/admin" routerLinkActive="is-active" ariaCurrentWhenActive="page" class="site-nav__link">Admin</a>
               </li>
             }
-            <li>
-              <button type="button" class="site-nav__link" (click)="logout()">Tanca la sessió</button>
-            </li>
           }
         </ul>
       </nav>
@@ -47,11 +44,42 @@
       </form>
 
     <div class="site-header__actions">
-      @if (auth.isLoggedIn()) {
-        <a routerLink="/perfil" routerLinkActive="is-active" ariaCurrentWhenActive="page" class="icon-button">
-          <span class="icon icon--user" aria-hidden="true"></span>
-          <span class="visually-hidden">El meu perfil</span>
-        </a>
+      @if (auth.user(); as user) {
+        <!-- Desplegable del compte (patró «disclosure»): el botó diu si és obert amb aria-expanded.
+             Es tanca amb Escape, amb un clic fora, quan el focus en surt i en canviar de pàgina. -->
+        <div #userMenu class="user-menu" (focusout)="onUserMenuFocusOut($event)">
+          <button #userButton type="button" class="icon-button" [class.is-active]="isProfilePage()"
+                  [attr.aria-expanded]="userMenuOpen()" aria-controls="menu-compte" (click)="toggleUserMenu()">
+            <span class="icon icon--user" aria-hidden="true"></span>
+            <span class="visually-hidden">El meu compte</span>
+          </button>
+
+          <div id="menu-compte" class="user-menu__panel" [hidden]="!userMenuOpen()">
+            <div class="user-menu__who">
+              <p class="user-menu__name">{{ user.name }}</p>
+              <p class="user-menu__email">{{ user.email }}</p>
+            </div>
+            <ul class="user-menu__list">
+              <li>
+                <a routerLink="/perfil" class="user-menu__item" ariaCurrentWhenActive="page"
+                   routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
+                  <span class="icon icon--sm icon--user" aria-hidden="true"></span>
+                  El meu espai
+                </a>
+              </li>
+              <li>
+                <a routerLink="/perfil/editar" class="user-menu__item" ariaCurrentWhenActive="page" routerLinkActive="is-active">
+                  <span class="icon icon--sm icon--edit" aria-hidden="true"></span>
+                  Edita el perfil
+                </a>
+              </li>
+            </ul>
+            <button type="button" class="user-menu__item user-menu__logout" (click)="logout()">
+              <span class="icon icon--sm icon--log-out" aria-hidden="true"></span>
+              Tanca la sessió
+            </button>
+          </div>
+        </div>
       } @else {
         <!-- Porta a la pàgina d'accés (crear compte o iniciar sessió); activa a les tres pàgines d'accés, com a Figma -->
         <a routerLink="/acces" ariaCurrentWhenActive="page" routerLinkActive="is-active"

@@ -3,12 +3,6 @@
 // La pàgina d'inici té fons blanc (data: { surface: true } a la ruta): les targetes fan servir
 // el gris clar del fons general per destacar-hi, com a Figma.
 
-// Text petit sobre el títol de cada secció (Figma «Eyebrow»)
-.home-eyebrow {
-  @include type('body-small');
-  color: var(--color-text-secondary);
-}
-
 .home-link {
   display: inline-block;
   padding-block: var(--space-8);
@@ -171,109 +165,12 @@
   }
 }
 
-.home-how__title {
-  @include type('heading-small');
-}
-
-// Passos numerats: el número el posa el CSS (l'<ol> ja l'anuncia als lectors de pantalla)
-.home-steps {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-
-.home-step {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  padding: var(--space-24);
-  border-radius: var(--radius-16);
-  background-color: var(--color-page-muted);
-  counter-increment: step;
-
-  p {
-    @include type('body-small');
-    color: var(--color-text-secondary);
-  }
-}
-
-// Dins de .home-step perquè guanyi a la regla «.home-step p»
-.home-step .home-step__title {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-  @include type('label-medium', 700);
-  color: var(--color-text);
-
-  &::before {
-    content: counter(step);
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: rem(28px);
-    height: rem(28px);
-    border-radius: var(--radius-full);
-    background-color: var(--color-action-primary);
-    @include type('label-small');
-    color: var(--color-on-primary);
-  }
-}
-
-// Crida final: centrada i més estreta a escriptori
-.home-closing {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-24);
-
-  @include from(md) {
-    width: 100%;
-    max-width: rem(720px);
-    margin-inline: auto;
-    text-align: center;
-  }
-}
-
-.home-closing__actions {
-  @include from(md) {
-    flex-direction: row;
-    justify-content: center;
-
-    .btn {
-      width: auto;
-      min-width: rem(220px);
-    }
-  }
-}
-
 // ===== Amb sessió =====
-
+// Tot en una columna: llibres a prop, sol·licituds per revisar i crida a publicar
 .home-personal {
   display: flex;
   flex-direction: column;
   gap: var(--space-32);
-}
-
-.home-more {
-  @include from(md) {
-    align-self: center;
-    width: auto;
-    min-width: rem(280px);
-  }
-}
-
-// Sol·licituds per revisar + crida a publicar: al costat a partir de tauleta
-.home-aside {
-  display: grid;
-  gap: var(--space-24);
-
-  @include from(md) {
-    grid-template-columns: repeat(2, 1fr);
-    align-items: start;
-  }
 }
 
 .home-pending {
@@ -287,4 +184,14 @@
 
 .home-pending__title {
   @include type('heading-small');
+}
+
+// «Explora tot el catàleg» (amb sessió) i «Saber-ne més» (visitant): centrats i de la mida del text
+// a partir de tauleta
+.home-more {
+  @include from(md) {
+    align-self: center;
+    width: auto;
+    min-width: rem(280px);
+  }
 }

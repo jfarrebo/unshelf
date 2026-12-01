@@ -118,7 +118,7 @@
                 <a class="btn btn--secondary btn--block" [routerLink]="['/admin/llibres', book.id_book, 'editar']">
                   Edita la fitxa <span class="visually-hidden">de «{{ book.title }}»</span>
                 </a>
-                <button type="button" class="btn btn--secondary btn--block"
+                <button type="button" class="btn btn--tertiary btn--block"
                         [disabled]="busyId() === book.id_book" [attr.aria-busy]="busyId() === book.id_book"
                         (click)="toggleFeatured(book)">
                   @if (busyId() === book.id_book) {

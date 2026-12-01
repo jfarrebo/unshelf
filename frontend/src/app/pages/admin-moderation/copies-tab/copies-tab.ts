@@ -23,6 +23,7 @@ import { Copy, CopyStatus } from '../../../core/models/book';
 import { MODE_LABELS, STATUS_LABELS } from '../../../core/models/labels';
 import { LoadState } from '../../../core/models/load-state';
 import { AdminService } from '../../../core/services/admin.service';
+import { queryParam } from '../../../core/utils/query-param';
 
 const FILTERS: { value: CopyFilter; label: string; count: keyof AdminCopyList['counts'] }[] = [
   { value: '', label: 'Tots', count: 'tots' },
@@ -51,9 +52,9 @@ export class CopiesTab {
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
 
-  readonly q = input<string>('');
-  readonly filtre = input<string>('');
-  readonly pagina = input<string>('');
+  readonly q = input('', { transform: queryParam });
+  readonly filtre = input('', { transform: queryParam });
+  readonly pagina = input('', { transform: queryParam });
 
   protected readonly filters = FILTERS;
   protected readonly statusLabels = STATUS_LABELS;

@@ -36,7 +36,7 @@
       <div class="field">
         <label class="field__label" for="password">Contrasenya <span aria-hidden="true">*</span></label>
         <div class="field__group">
-          <input #pwd class="field__control" id="password" type="password" formControlName="password" autocomplete="current-password" required
+          <input #pwd class="field__control" id="password" type="password" placeholder="••••••••" formControlName="password" autocomplete="current-password" required
                  [attr.aria-invalid]="showError('password')" aria-describedby="password-error" />
           <app-password-toggle [input]="pwd" />
         </div>

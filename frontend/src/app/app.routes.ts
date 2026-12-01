@@ -108,6 +108,28 @@ export const routes: Routes = [
     canActivate: [authGuard, adminGuard],
     loadComponent: () => import('./pages/admin-book-edit/admin-book-edit').then((m) => m.AdminBookEdit),
   },
+  // Pàgines informatives i legals (enllaçades des de la capçalera, el peu i el registre)
+  {
+    path: 'com-funciona',
+    title: 'Com funciona · Unshelf',
+    data: { surface: true }, // fons blanc, com l'inici: els passos numerats tenen fons gris
+    loadComponent: () => import('./pages/how-it-works/how-it-works').then((m) => m.HowItWorks),
+  },
+  {
+    path: 'contacte',
+    title: 'Contacte · Unshelf',
+    loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
+  },
+  {
+    path: 'avis-legal',
+    title: 'Avís legal · Unshelf',
+    loadComponent: () => import('./pages/legal-notice/legal-notice').then((m) => m.LegalNotice),
+  },
+  {
+    path: 'privacitat',
+    title: 'Política de privacitat · Unshelf',
+    loadComponent: () => import('./pages/privacy/privacy').then((m) => m.Privacy),
+  },
   {
     path: '**',
     title: 'Pàgina no trobada · Unshelf',

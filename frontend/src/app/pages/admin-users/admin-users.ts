@@ -21,6 +21,7 @@ import { AdminUser, AdminUserList, UserFilter } from '../../core/models/admin';
 import { initials } from '../../core/models/labels';
 import { LoadState } from '../../core/models/load-state';
 import { AdminService } from '../../core/services/admin.service';
+import { queryParam } from '../../core/utils/query-param';
 
 /** Filtres en píndola (Figma «Tots / Actius / Bloquejats»). */
 const FILTERS: { value: UserFilter; label: string; count: keyof AdminUserList['counts'] }[] = [
@@ -50,9 +51,9 @@ export class AdminUsers {
   private readonly injector = inject(Injector);
 
   /** Paràmetres de la URL (withComponentInputBinding). */
-  readonly q = input<string>('');
-  readonly filtre = input<string>('');
-  readonly pagina = input<string>('');
+  readonly q = input('', { transform: queryParam });
+  readonly filtre = input('', { transform: queryParam });
+  readonly pagina = input('', { transform: queryParam });
 
   protected readonly filters = FILTERS;
   protected readonly filter = computed<UserFilter>(() =>

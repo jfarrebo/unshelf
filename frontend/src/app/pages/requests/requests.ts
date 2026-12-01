@@ -25,6 +25,7 @@ import {
 } from '../../core/models/book-request';
 import { LoadState } from '../../core/models/load-state';
 import { RequestService } from '../../core/services/request.service';
+import { queryParam } from '../../core/utils/query-param';
 
 /**
  * Les meves sol·licituds (Figma «Sol·licituds · Enviades / Rebudes»). Ruta /sollicituds?tipus=…&pagina=….
@@ -44,8 +45,8 @@ export class Requests {
   private readonly injector = inject(Injector);
 
   /** Paràmetres de la URL (withComponentInputBinding). */
-  readonly tipus = input<string>('');
-  readonly pagina = input<string>('');
+  readonly tipus = input('', { transform: queryParam });
+  readonly pagina = input('', { transform: queryParam });
 
   protected readonly tab = computed<RequestTab>(() => (this.tipus() === 'rebudes' ? 'rebudes' : 'enviades'));
   private readonly page = computed(() => Math.max(1, Number(this.pagina()) || 1));
