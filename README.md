@@ -97,12 +97,62 @@ docker compose up -d frontend
 
 ### Usuaris de prova
 
-| Rol           | Correu              | Contrasenya |
-| ------------- | ------------------- | ----------- |
-| Administrador | `admin@unshelf.cat` | `secret`    |
-| Usuari        | `test@unshelf.test` | `password`  |
+Només en local (el seeder no els crea a producció):
+
+| Rol           | Correu               | Contrasenya                               |
+| ------------- | -------------------- | ----------------------------------------- |
+| Administrador | `admin@unshelf.test` | la d'`ADMIN_PASSWORD` del `backend/.env`  |
+| Usuari        | `test@unshelf.test`  | `password` (Arnau Vidal)                  |
+| Usuària       | `marta@unshelf.test` | `contrasenya123` (catàleg de demostració) |
 
 ---
+
+## Desplegament (producció)
+
+A producció, un sol servidor fa servir `docker-compose.prod.yml` amb tres contenidors:
+
+- **web** (Nginx, port 80): el front-end compilat, `/api` cap a Laravel i `/storage` per a les fotos pujades;
+- **app** (PHP-FPM): Laravel amb el codi dins la imatge; en arrencar, espera la base de dades, aplica les migracions i desa en caché la configuració, les rutes i les vistes;
+- **db** (MySQL): sense cap port obert; les dades i les fotos, en volums de Docker.
+
+El front-end crida l'API amb un camí relatiu (`/api`) i les fotos tenen URL relatives (`/storage/...`): l'aplicació funciona encara que la IP del servidor canviï.
+
+### Passos
+
+1. Copia `backend/.env.production.example` a `backend/.env.production` i omple els valors marcats amb «CANVIA»:
+   - `APP_KEY`: `docker compose exec app php artisan key:generate --show` (amb l'entorn de desenvolupament);
+   - `DB_PASSWORD` i `ADMIN_PASSWORD`: contrasenyes llargues i noves (la d'administració, de 12 caràcters com a mínim).
+     Aquest fitxer no es puja mai al repositori.
+
+2. Construeix les imatges d'una en una i arrenca:
+
+   ```powershell
+   docker compose -f docker-compose.prod.yml --env-file backend/.env.production build web
+   docker compose -f docker-compose.prod.yml --env-file backend/.env.production build app
+   docker compose -f docker-compose.prod.yml --env-file backend/.env.production up -d
+   ```
+
+   La imatge `web` compila Angular durant la construcció (`npm ci` i `ng build`). S'ha comprovat que compila amb 768 MB de memòria i sense swap, però és millor no construir les dues imatges alhora en un servidor petit (`up --build` les construeix en paral·lel). Si no hi ha prou memòria, es pot afegir un fitxer d'intercanvi (swap) al servidor o construir les imatges en un altre ordinador i portar-les-hi amb `docker save` i `docker load`.
+
+3. Només la primera vegada, crea els gèneres i el compte d'administració:
+
+   ```powershell
+   docker compose -f docker-compose.prod.yml --env-file backend/.env.production exec app php artisan db:seed --force
+   ```
+
+   A producció no es crea l'usuari de proves ni el catàleg de demostració.
+
+   **Catàleg de demostració (opcional, només si es vol):** carrega usuaris, llibres amb portada, exemplars i una sol·licitud. Abans, posa una `DEMO_PASSWORD` de 12 caràcters o més a `backend/.env.production` (és la contrasenya dels usuaris de demostració). No s'executa mai sol en arrencar:
+
+   ```powershell
+   docker compose -f docker-compose.prod.yml --env-file backend/.env.production exec app php artisan db:seed --class=DemoCatalogSeeder --force
+   ```
+
+   Usuaris: `marta@unshelf.test`, `jordi@unshelf.test`, `laia@unshelf.test`, `pau@unshelf.test` i `test@unshelf.test`, tots amb la `DEMO_PASSWORD`. Les portades són pròpies, generades per codi (`node scripts/demo-covers/generate.mjs`).
+
+4. Per actualitzar després d'un canvi al codi, torna a executar el pas 2. Les migracions noves s'apliquen soles en arrencar.
+
+## Registres: `docker compose -f docker-compose.prod.yml --env-file backend/.env.production logs app web`.
 
 ## API
 
@@ -125,4 +175,4 @@ La col·lecció de Postman amb totes les peticions és a `docs/Unshelf.postman_c
 
 ## Llicència
 
-[PENDENT: triar la llicència del codi, p. ex. MIT]
+MIT

@@ -1,0 +1,3 @@
+# Els scripts de shell s'executen a Linux (contenidors): sempre amb salts de línia LF,
+# encara que Git a Windows faci servir CRLF (core.autocrlf).
+*.sh text eol=lf

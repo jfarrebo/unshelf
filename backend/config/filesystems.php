@@ -41,7 +41,9 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            // A producció, FILESYSTEM_PUBLIC_URL=/storage: URL relatives (el front-end i l'API comparteixen
+            // servidor i la IP pot canviar). En local es fa servir APP_URL, com sempre.
+            'url' => env('FILESYSTEM_PUBLIC_URL', rtrim(env('APP_URL', 'http://localhost'), '/').'/storage'),
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

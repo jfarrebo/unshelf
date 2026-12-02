@@ -1,0 +1,48 @@
+# Laravel a producció: el codi i les dependències (sense les de desenvolupament) són dins la imatge.
+# Context de construcció: l'arrel del projecte (docker-compose.prod.yml).
+
+# 1. Dependències de Composer, en una etapa a part (la imatge final no necessita git ni la memòria cau)
+FROM composer:2 AS vendor
+WORKDIR /app
+COPY backend/composer.json backend/composer.lock ./
+RUN composer install --no-dev --no-interaction --prefer-dist --no-scripts --no-autoloader --ignore-platform-reqs
+
+# 2. Imatge final
+FROM php:8.4-fpm
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libonig-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install pdo_mysql mbstring zip gd bcmath opcache \
+    && rm -rf /var/lib/apt/lists/*
+
+# Fotos de fins a 10 MB; PHP no anuncia la versió a les capçaleres
+RUN printf "upload_max_filesize=10M\npost_max_size=12M\nexpose_php=Off\n" > "$PHP_INI_DIR/conf.d/unshelf.ini" \
+    && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+
+# OPcache sense comprovar si els fitxers canvien: el codi no canvia fins a la imatge següent
+RUN printf "opcache.enable=1\nopcache.memory_consumption=128\nopcache.max_accelerated_files=20000\nopcache.validate_timestamps=0\n" > "$PHP_INI_DIR/conf.d/opcache-prod.ini"
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+ENV COMPOSER_HOME=/tmp/composer
+# Tinker (manteniment) desa la configuració a /tmp: www-data no pot escriure a /var/www
+ENV XDG_CONFIG_HOME=/tmp/.config
+
+WORKDIR /var/www/html
+COPY backend/ ./
+COPY --from=vendor /app/vendor ./vendor
+
+# Autoload optimitzat i descoberta de paquets; carpetes on Laravel ha de poder escriure
+RUN composer dump-autoload --optimize --no-dev \
+    && php artisan package:discover --ansi \
+    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views \
+                storage/logs storage/app/public bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+# Script d'arrencada (sense salts de línia de Windows, per si de cas)
+COPY docker/php/entrypoint.prod.sh /usr/local/bin/unshelf-entrypoint
+RUN sed -i 's/\r$//' /usr/local/bin/unshelf-entrypoint && chmod +x /usr/local/bin/unshelf-entrypoint
+
+USER www-data
+ENTRYPOINT ["unshelf-entrypoint"]
+CMD ["php-fpm"]

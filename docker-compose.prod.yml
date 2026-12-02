@@ -1,0 +1,60 @@
+# Unshelf – producció (Cloudtime). L'entorn de desenvolupament continua sent docker-compose.yml.
+#
+# Tres serveis; només «web» té un port obert:
+#   web → Nginx: el front-end compilat (Angular), /api → Laravel i /storage → fotos pujades
+#   app → PHP-FPM amb Laravel (el codi és dins la imatge; en arrencar, migra i desa la configuració en caché)
+#   db  → MySQL (sense port obert; les dades, en un volum)
+#
+# Primera posada en marxa (des de l'arrel del projecte):
+#   docker compose -f docker-compose.prod.yml --env-file backend/.env.production up -d --build
+#   docker compose -f docker-compose.prod.yml --env-file backend/.env.production exec app php artisan db:seed --force
+#
+# backend/.env.production no es puja mai al repositori: es crea a partir de backend/.env.production.example.
+
+name: unshelf-prod
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile.prod
+    env_file:
+      - ${ENV_FILE:-backend/.env.production}
+    volumes:
+      - storage_public:/var/www/html/storage/app/public   # fotos pujades (es comparteixen amb Nginx)
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile.prod
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    volumes:
+      - storage_public:/var/www/storage-public:ro
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"   # l'aplicació no fa servir root
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  storage_public:
