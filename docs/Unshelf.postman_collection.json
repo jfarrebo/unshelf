@@ -1,312 +1,2656 @@
 {
-  "info": {
-    "_postman_id": "6f220d95-a373-43ab-9d94-b2f323e2455e",
-    "name": "Unshelf",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "50556989"
-  },
-  "item": [
-    {
-      "name": "Registre",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "   pm.collectionVariables.set(\"token\", pm.response.json().data.token);"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "   {\r\n     \"name\": \"Test\",\r\n     \"email\": \"test1@test.cat\",\r\n     \"password\": \"password123\",\r\n     \"city\": \"Barcelona\",\r\n     \"accepted_privacy\": true\r\n   }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "{{base_url}}/register",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "register"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Inici sessió (incorrecte)",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "   pm.collectionVariables.set(\"token\", pm.response.json().data.token);"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "   {\r\n     \"email\": \"test1@test.cat\",\r\n     \"password\": \"secret1\"\r\n   }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "{{base_url}}/login",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "login"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Inici sessió (correcte)",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "   pm.collectionVariables.set(\"token\", pm.response.json().data.token);"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "   {\r\n     \"email\": \"test1@test.cat\",\r\n     \"password\": \"password123\"\r\n   }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "{{base_url}}/login",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "login"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Dades",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json",
-            "type": "text"
-          }
-        ],
-        "url": {
-          "raw": "{{base_url}}/me",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "me"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Edit",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "   { \"city\": \"Girona\" }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "{{base_url}}/me",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "me"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Tancar sessió",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/logout",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "logout"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Inici sessió (admin)",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "   pm.collectionVariables.set(\"token\", pm.response.json().data.token);"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "   {\r\n     \"email\": \"admin@unshelf.cat\",\r\n     \"password\": \"secret\"\r\n   }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "{{base_url}}/login",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "login"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Admin",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json",
-            "type": "text"
-          }
-        ],
-        "url": {
-          "raw": "{{base_url}}/admin/ping",
-          "host": [
-            "{{base_url}}"
-          ],
-          "path": [
-            "admin",
-            "ping"
-          ]
-        }
-      },
-      "response": []
-    }
-  ],
-  "auth": {
-    "type": "bearer",
-    "bearer": [
-      {
-        "key": "token",
-        "value": "{{token}}",
-        "type": "string"
-      }
-    ]
-  },
-  "event": [
-    {
-      "listen": "prerequest",
-      "script": {
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
-    },
-    {
-      "listen": "test",
-      "script": {
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
-    }
-  ],
-  "variable": [
-    {
-      "key": "base_url",
-      "value": ""
-    },
-    {
-      "key": "token",
-      "value": ""
-    }
-  ]
+	"info": {
+		"_postman_id": "6f220d95-a373-43ab-9d94-b2f323e2455e",
+		"name": "Unshelf",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50556989"
+	},
+	"item": [
+		{
+			"name": "Registre",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"   pm.collectionVariables.set(\"token\", pm.response.json().data.token);"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "   {\r\n     \"name\": \"Test\",\r\n     \"email\": \"test1@test.cat\",\r\n     \"password\": \"contrasenya123\",\r\n     \"city\": \"Barcelona\",\r\n     \"accepted_privacy\": true\r\n   }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/register",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Inici sessió (incorrecte)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"   pm.collectionVariables.set(\"token\", pm.response.json().data.token);"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "   {\r\n     \"email\": \"test1@test.cat\",\r\n     \"password\": \"secret1\"\r\n   }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Inici sessió (correcte)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"   pm.collectionVariables.set(\"token\", pm.response.json().data.token);"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "   {\r\n     \"email\": \"test1@test.cat\",\r\n     \"password\": \"contrasenya123\"\r\n   }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Dades",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/me",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"me"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "   { \"city\": \"Girona\" }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/me",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"me"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Editar el perfil amb un correu d'una altra persona (422)",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"admin@unshelf.test\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/me",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"me"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Pujar la foto del perfil",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/me/avatar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"me",
+						"avatar"
+					]
+				},
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "avatar",
+							"type": "file",
+							"src": []
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Canviar la contrasenya",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"current_password\": \"password\",\n  \"password\": \"una-contrasenya-nova\",\n  \"password_confirmation\": \"una-contrasenya-nova\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/me/password",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"me",
+						"password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Canviar la contrasenya amb l'actual incorrecta (422)",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"current_password\": \"no-es-aquesta\",\n  \"password\": \"una-contrasenya-nova\",\n  \"password_confirmation\": \"una-contrasenya-nova\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/me/password",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"me",
+						"password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Tancar sessió",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/logout",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"logout"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Inici sessió (admin)",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"// La contrasenya d'admin no es desa a la col·lecció: posa-la al «Current value» de la variable admin_password",
+							"// (Variables de la col·lecció). És el valor d'ADMIN_PASSWORD del backend/.env.",
+							"if (!pm.collectionVariables.get(\"admin_password\")) {",
+							"    throw new Error(\"Falta la contrasenya d'admin: posa-la al Current value de la variable admin_password (és ADMIN_PASSWORD del .env).\");",
+							"}"
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"   pm.collectionVariables.set(\"token\", pm.response.json().data.token);"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"{{admin_email}}\",\n    \"password\": \"{{admin_password}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"login"
+					]
+				},
+				"description": "Inicia la sessió amb el compte d'administració (seeder). Correu i contrasenya surten de les variables admin_email i admin_password; la contrasenya només es posa com a «Current value», que Postman no exporta."
+			},
+			"response": []
+		},
+		{
+			"name": "Admin",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/admin/ping",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"admin",
+						"ping"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Catàleg",
+			"item": [
+				{
+					"name": "Gèneres",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/genres",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"genres"
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Llibres",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Llibres: cerca per text",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?q=rodoreda",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "rodoreda"
+								}
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Llibres: cerca per zona (ciutat)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?location=Girona",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "location",
+									"value": "Girona"
+								}
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Llibres: cerca per zona (codi postal)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?location=080",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "location",
+									"value": "080"
+								}
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Llibres: filtres combinats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?condition[]=com_nou&condition[]=bon_estat&mode[]=prestec&language[]=catala&genre[]=novella",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "condition[]",
+									"value": "com_nou"
+								},
+								{
+									"key": "condition[]",
+									"value": "bon_estat"
+								},
+								{
+									"key": "mode[]",
+									"value": "prestec"
+								},
+								{
+									"key": "language[]",
+									"value": "catala"
+								},
+								{
+									"key": "genre[]",
+									"value": "novella"
+								}
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Llibres: ordre per títol, pàgina 2",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?sort=titol&page=2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "sort",
+									"value": "titol"
+								},
+								{
+									"key": "page",
+									"value": "2"
+								}
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Llibres: ordre no vàlid (422)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books?sort=x",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "sort",
+									"value": "x"
+								}
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cerca per ISBN",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books/lookup?isbn=978 84 8256 899 0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books",
+								"lookup"
+							],
+							"query": [
+								{
+									"key": "isbn",
+									"value": "978 84 8256 899 0"
+								}
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cerca per text",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books/lookup?q=rodoreda",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books",
+								"lookup"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "rodoreda"
+								}
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cerca sense paràmetres (422)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books/lookup",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books",
+								"lookup"
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fitxa del llibre",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books/{{book_slug}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books",
+								"{{book_slug}}"
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fitxa amb sessió (my_request)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books/la-placa-del-diamant",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books",
+								"la-placa-del-diamant"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fitxa inexistent (404)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/books/no-existeix",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"books",
+								"no-existeix"
+							]
+						},
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Exemplars",
+			"item": [
+				{
+					"name": "Publicar exemplar (llibre nou)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/copies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"copies"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"book\": {\n    \"title\": \"Mirall trencat\",\n    \"author\": \"Mercè Rodoreda\",\n    \"isbn\": \"978-84-8256-899-0\",\n    \"id_genre\": 1,\n    \"language\": \"catala\"\n  },\n  \"condition\": \"bon_estat\",\n  \"mode\": \"prestec\",\n  \"max_loan_weeks\": 4\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.collectionVariables.set(\"copy_id\", pm.response.json().data.id_copy);",
+									"pm.collectionVariables.set(\"book_slug\", pm.response.json().data.book.slug);"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Publicar exemplar (ISBN repetit, reaprofita la fitxa)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/copies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"copies"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"book\": {\n    \"title\": \"Mirall trencat\",\n    \"author\": \"Mercè Rodoreda\",\n    \"isbn\": \"9788482568990\",\n    \"id_genre\": 1,\n    \"language\": \"catala\"\n  },\n  \"condition\": \"bon_estat\",\n  \"mode\": \"donacio\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Publicar donació amb durada (422)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/copies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"copies"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id_book\": 1,\n  \"condition\": \"com_nou\",\n  \"mode\": \"donacio\",\n  \"max_loan_weeks\": 4\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Els meus exemplars",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/me/copies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"me",
+								"copies"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultar un exemplar propi (editar)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/copies/{{copy_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"copies",
+								"{{copy_id}}"
+							]
+						},
+						"description": "Dades per omplir el formulari d'edició: l'exemplar amb el llibre i pending_requests_count. Només el propietari (si no, 403)."
+					}
+				},
+				{
+					"name": "Consultar un exemplar d'una altra persona (403)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/copies/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"copies",
+								"1"
+							]
+						},
+						"description": "Amb la sessió d'un usuari que no n'és el propietari: 403."
+					}
+				},
+				{
+					"name": "Editar exemplar",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/copies/{{copy_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"copies",
+								"{{copy_id}}"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"condition\": \"acceptable\",\n  \"mode\": \"prestec\",\n  \"max_loan_weeks\": 8,\n  \"notes\": \"Té el llom una mica gastat.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pausar exemplar",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/copies/{{copy_id}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"copies",
+								"{{copy_id}}",
+								"status"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"pausat\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reactivar exemplar",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/copies/{{copy_id}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"copies",
+								"{{copy_id}}",
+								"status"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"disponible\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Estat no permès (422)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/copies/{{copy_id}}/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"copies",
+								"{{copy_id}}",
+								"status"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"cedit\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pujar foto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/copies/{{copy_id}}/photo",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"copies",
+								"{{copy_id}}",
+								"photo"
+							]
+						},
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "photo",
+									"type": "file",
+									"src": []
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Retirar exemplar",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/copies/{{copy_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"copies",
+								"{{copy_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Sol·licituds",
+			"item": [
+				{
+					"name": "Sol·licitar un exemplar (préstec)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests"
+							]
+						},
+						"description": "Amb la sessió de test@unshelf.test. request_copy_id: un exemplar disponible en préstec d'una altra persona. Crea la sol·licitud (pendent), el primer esdeveniment i el primer missatge. 201.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id_copy\": \"{{request_copy_id}}\",\n  \"loan_weeks\": 2,\n  \"message\": \"Hola! M'agradaria llegir-lo. Puc passar dissabte?\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('201', () => pm.response.to.have.status(201));",
+									"pm.collectionVariables.set('request_id', pm.response.json().data.id_book_request);"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Sol·licitar el mateix exemplar un altre cop (409)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests"
+							]
+						},
+						"description": "Ja hi ha una sol·licitud activa d'aquest usuari: 409.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id_copy\": \"{{request_copy_id}}\",\n  \"loan_weeks\": 2,\n  \"message\": \"Un altre cop\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sol·licitar un exemplar propi (403)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests"
+							]
+						},
+						"description": "copy_id: un exemplar de l'usuari de la sessió (el de «Publicar exemplar»). 403.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id_copy\": \"{{copy_id}}\",\n  \"loan_weeks\": 2,\n  \"message\": \"Hola\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sol·licitar amb una durada superior al màxim (422)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests"
+							]
+						},
+						"description": "loan_weeks més gran que el max_loan_weeks del propietari: 422.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id_copy\": \"{{request_copy_id}}\",\n  \"loan_weeks\": 8,\n  \"message\": \"Hola\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sol·licitar sense missatge (422)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests"
+							]
+						},
+						"description": "El primer missatge és obligatori: 422.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id_copy\": \"{{request_copy_id}}\",\n  \"loan_weeks\": 2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Les meves sol·licituds",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests"
+							]
+						},
+						"description": "Enviades i rebudes, de la més recent a la més antiga (paginades de 20)."
+					},
+					"response": []
+				},
+				{
+					"name": "Sol·licituds enviades",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests?type=enviades",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "enviades"
+								}
+							]
+						},
+						"description": "Les que he fet com a lector (role = lector)."
+					},
+					"response": []
+				},
+				{
+					"name": "Sol·licituds rebudes pendents",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests?type=rebudes&status[]=pendent",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "rebudes"
+								},
+								{
+									"key": "status[]",
+									"value": "pendent"
+								}
+							]
+						},
+						"description": "Sobre els meus exemplars i pendents de resposta (role = propietari)."
+					},
+					"response": []
+				},
+				{
+					"name": "Tipus no vàlid (422)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests?type=totes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "totes"
+								}
+							]
+						},
+						"description": "type només admet «enviades» o «rebudes»: 422."
+					},
+					"response": []
+				},
+				{
+					"name": "Detall d'una sol·licitud",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/{{request_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"{{request_id}}"
+							]
+						},
+						"description": "Exemplar amb el llibre, lector i propietari (dades públiques) i historial d'estats."
+					},
+					"response": []
+				},
+				{
+					"name": "Detall d'una sol·licitud inexistent (404)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/999999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"999999"
+							]
+						},
+						"description": "404 amb missatge en català."
+					},
+					"response": []
+				},
+				{
+					"name": "Acceptar (propietari)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/{{request_id}}/accept",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"{{request_id}}",
+								"accept"
+							]
+						},
+						"description": "Amb la sessió del propietari de l'exemplar (p. ex. laia@unshelf.test si request_copy_id = 20). pendent → acceptada; l'exemplar passa a reservat i les altres sol·licituds pendents es rebutgen automàticament (is_automatic)."
+					},
+					"response": []
+				},
+				{
+					"name": "Acceptar un altre cop (409)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/{{request_id}}/accept",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"{{request_id}}",
+								"accept"
+							]
+						},
+						"description": "Ja no està pendent: 409."
+					},
+					"response": []
+				},
+				{
+					"name": "Entregar (propietari)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/{{request_id}}/deliver",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"{{request_id}}",
+								"deliver"
+							]
+						},
+						"description": "Amb la sessió del propietari de l'exemplar (p. ex. laia@unshelf.test si request_copy_id = 20). Préstec: acceptada → en_prestec, due_date = avui + loan_weeks, exemplar en_prestec. Donació: acceptada → finalitzada, exemplar cedit."
+					},
+					"response": []
+				},
+				{
+					"name": "Confirmar el retorn (propietari)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/{{request_id}}/return",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"{{request_id}}",
+								"return"
+							]
+						},
+						"description": "Amb la sessió del propietari de l'exemplar (p. ex. laia@unshelf.test si request_copy_id = 20). en_prestec → finalitzada; l'exemplar torna a disponible."
+					},
+					"response": []
+				},
+				{
+					"name": "Rebutjar amb missatge (propietari)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/{{request_id}}/reject",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"{{request_id}}",
+								"reject"
+							]
+						},
+						"description": "Amb la sessió del propietari de l'exemplar (p. ex. laia@unshelf.test si request_copy_id = 20). pendent → rebutjada. El missatge (opcional) es desa al xat.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"message\": \"Ho sento, ja l'he promès a una altra persona.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel·lar amb missatge",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/{{request_id}}/cancel",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"{{request_id}}",
+								"cancel"
+							]
+						},
+						"description": "Lector: pendent o acceptada. Propietari: només acceptada (si està pendent, 409: cal rebutjar-la). Si estava acceptada, l'exemplar torna a disponible. El missatge (opcional) es desa al xat.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"message\": \"No t'has presentat a la cita.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Acció d'una persona que no és el propietari (403)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/{{request_id}}/accept",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"{{request_id}}",
+								"accept"
+							]
+						},
+						"description": "Amb la sessió del lector o d'una tercera persona: 403."
+					},
+					"response": []
+				},
+				{
+					"name": "Sol·licituds actives enviades (com la pàgina)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests?type=enviades&page=1&status[]=pendent&status[]=acceptada&status[]=en_prestec",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "enviades"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "status[]",
+									"value": "pendent"
+								},
+								{
+									"key": "status[]",
+									"value": "acceptada"
+								},
+								{
+									"key": "status[]",
+									"value": "en_prestec"
+								}
+							]
+						},
+						"description": "La crida que fa /sollicituds per a les seccions pendents i en curs. Inclou counts (enviades en curs i rebudes pendents) per a les pestanyes, i message (missatge de presentació) a cada sol·licitud."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Xat",
+			"item": [
+				{
+					"name": "Conversa d'una sol·licitud",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/{{request_id}}/messages",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"{{request_id}}",
+								"messages"
+							]
+						},
+						"description": "Missatges del més antic al més recent. is_mine: l'ha enviat l'usuari de la sessió; read_at: l'altra persona ja l'ha llegit. Només el lector i el propietari (si no, 403)."
+					},
+					"response": []
+				},
+				{
+					"name": "Enviar un missatge",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/{{request_id}}/messages",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"{{request_id}}",
+								"messages"
+							]
+						},
+						"description": "201. Només si la sol·licitud està pendent, acceptada o en préstec; si ja s'ha tancat, 409 (conversa només de lectura). Màxim 30 per minut (429).",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"body\": \"Hola! Et va bé dissabte a les 11 a la plaça?\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Enviar un missatge buit (422)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/{{request_id}}/messages",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"{{request_id}}",
+								"messages"
+							]
+						},
+						"description": "Un missatge només d'espais compta com a buit: 422.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"body\": \"   \"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Marcar com a llegits",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/requests/{{request_id}}/messages/read",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"requests",
+								"{{request_id}}",
+								"messages",
+								"read"
+							]
+						},
+						"description": "204. Marca els missatges de l'altra persona (mai els propis); unread_count de la llista baixa a 0."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Administració",
+			"description": "Cal iniciar la sessió amb el compte d'administració («Inici sessió (admin)») i desar-ne el token a la variable token.",
+			"item": [
+				{
+					"name": "Resum del panell",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"summary"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Usuaris: cerca",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users?q=marta",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"users"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "marta"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Usuaris bloquejats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users?filtre=bloquejats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"users"
+							],
+							"query": [
+								{
+									"key": "filtre",
+									"value": "bloquejats"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Bloquejar un usuari",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{admin_user_id}}/block",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"users",
+								"{{admin_user_id}}",
+								"block"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reason\": \"Ús inadequat del xat\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Canviar el rol: fer administrador",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{admin_user_id}}/role",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"users",
+								"{{admin_user_id}}",
+								"role"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"role\": \"admin\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "F7.02. 200 amb l'usuari actualitzat. 409 si és el compte propi, si ja és administrador o si està bloquejat."
+					},
+					"response": []
+				},
+				{
+					"name": "Canviar el rol: tornar a usuari",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{admin_user_id}}/role",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"users",
+								"{{admin_user_id}}",
+								"role"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"role\": \"user\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "F7.02. 200 amb l'usuari actualitzat. 409 si és el compte propi o si ja és usuari. Amb un rol que no sigui user/admin: 422."
+					},
+					"response": []
+				},
+				{
+					"name": "Bloquejar sense motiu (422)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{admin_user_id}}/block",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"users",
+								"{{admin_user_id}}",
+								"block"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reason\": \"\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Desbloquejar un usuari",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/users/{{admin_user_id}}/unblock",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"users",
+								"{{admin_user_id}}",
+								"unblock"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Llibres: cerca per títol, autoria o ISBN",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/books?q=rodoreda",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"books"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "rodoreda"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Llibres destacats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/books?filtre=destacats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"books"
+							],
+							"query": [
+								{
+									"key": "filtre",
+									"value": "destacats"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fitxa d'un llibre",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/books/{{admin_book_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"books",
+								"{{admin_book_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar la fitxa",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/books/{{admin_book_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"books",
+								"{{admin_book_id}}"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"La plaça del Diamant\",\n  \"author\": \"Mercè Rodoreda\",\n  \"isbn\": null,\n  \"id_genre\": 1,\n  \"language\": \"catala\",\n  \"synopsis\": null,\n  \"is_featured\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Destacar a la pàgina d'inici",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/books/{{admin_book_id}}/featured",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"books",
+								"{{admin_book_id}}",
+								"featured"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"is_featured\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Exemplars: cerca per títol, propietari o referència",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/copies?q=EX-0004",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"copies"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "EX-0004"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Exemplars retirats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/copies?filtre=retirats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"copies"
+							],
+							"query": [
+								{
+									"key": "filtre",
+									"value": "retirats"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Retirar un exemplar",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/copies/{{admin_copy_id}}/remove",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"copies",
+								"{{admin_copy_id}}",
+								"remove"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reason\": \"Fotografia inadequada\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Retirar un exemplar en préstec (409)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/copies/13/remove",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"copies",
+								"13",
+								"remove"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reason\": \"Prova\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Restaurar un exemplar",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/copies/{{admin_copy_id}}/restore",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"copies",
+								"{{admin_copy_id}}",
+								"restore"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": ""
+		},
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "copy_id",
+			"value": ""
+		},
+		{
+			"key": "book_slug",
+			"value": ""
+		},
+		{
+			"key": "request_copy_id",
+			"value": "20"
+		},
+		{
+			"key": "request_id",
+			"value": ""
+		},
+		{
+			"key": "admin_user_id",
+			"value": "4",
+			"type": "string"
+		},
+		{
+			"key": "admin_book_id",
+			"value": "2",
+			"type": "string"
+		},
+		{
+			"key": "admin_copy_id",
+			"value": "4",
+			"type": "string"
+		},
+		{
+			"key": "admin_email",
+			"value": "admin@unshelf.test",
+			"type": "string"
+		},
+		{
+			"key": "admin_password",
+			"value": "",
+			"type": "secret",
+			"description": "Contrasenya d'admin (ADMIN_PASSWORD del .env). Posa-la només al Current value: no s'exporta."
+		}
+	]
 }
